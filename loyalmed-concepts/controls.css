@@ -1,0 +1,40 @@
+/* One motion vocabulary for the six pages and the comparison.
+   A direction belongs to the arrow. The hit area and label stay still on hover. */
+:root {
+  --ease-out:cubic-bezier(.22,.68,.26,1);
+  --ease-reveal:cubic-bezier(.26,.16,.20,1);
+  --ease-surface:cubic-bezier(.23,.36,.19,1);
+  --control-time:180ms;
+  --control-ease:var(--control-time) var(--ease-out);
+  --control-color:background-color var(--control-ease),color var(--control-ease),border-color var(--control-ease);
+}
+:where(button,a,summary) {touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) :where(button,a,summary,input) {
+    transition:var(--control-color),translate var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(.primary,button.expand,.bot-link,.task-links a,.cards a,.clip,.frame) {
+    transition:var(--control-color),translate var(--control-ease),box-shadow var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(
+    button:not(.frame),.primary,.actions a,.bot-link,.voices-link,.underlined,.company-links a,.conditions a,
+    .map-link a,.records a,.legal a,.task-links a,.cards a,.clip,.review a,nav .last,.open,.pages a,summary,
+    .head .source,.fontrow .source,footer a:has(.direction),.board-top>a,.study-links a
+  ):not(:disabled):active {
+    translate:0 1px;
+    transition-duration:90ms;
+  }
+  :root:not([data-keyboard]) :where(
+    a .lucide,button .lucide,summary .lucide,.direction,.task-icon,.cards .illustration,.task-links .illustration,.menu .illustration
+  ) {transition:transform var(--control-ease)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) {
+    :is(a,button):hover :is(.lucide-arrow-down,.to-down) {transform:translateY(3px)}
+    :is(a,button):hover .to-up {transform:translateY(-3px)}
+    :is(a,button):hover :is(.lucide-arrow-right,.to-right) {transform:translateX(3px)}
+    :is(a,button):hover :is(.lucide-arrow-left,.to-left) {transform:translateX(-3px)}
+    :is(a,button):hover :is(.lucide-arrow-up-right,.to-external) {transform:translate(2px,-2px)}
+    #replay:hover svg {transform:rotate(-45deg)}
+  }
+}

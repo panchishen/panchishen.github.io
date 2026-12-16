@@ -1,0 +1,82 @@
+/* Position the city labels in the coordinate system of the original map. */
+.map {container-type:inline-size;--map-zoom:1.018}
+.map .atlas {display:block;position:relative}
+.map-overlay {position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.map-overlay .landmark {
+  position:absolute;left:var(--x);top:var(--tag-y);height:calc(var(--y) - var(--tag-y));
+  --line-color:#286ace;--spot:#ffb32c;--edge-color:white;--ring:#1f71e6;
+}
+.petersburg {--tag-y:11.5%;--nudge:max(0px, 71px - 15cqi)}
+.moscow {--tag-y:38%;--nudge:3cqi}
+.ekaterinburg {--tag-y:17%;--nudge:2cqi}
+.krasnoyarsk {--tag-y:28%}
+.vladivostok {--tag-y:54%;--nudge:-2cqi}
+.stem,.beacon,.town {position:absolute}
+.stem {
+  inset:0 auto 0 -.75px;width:1.5px;background:var(--line-color);
+  transform-origin:bottom;z-index:1
+}
+.beacon {
+  bottom:0;translate:-50% 50%;display:grid;place-items:center;z-index:2;
+  width:clamp(11px,2.4cqi,17px);aspect-ratio:1;border-radius:50%;
+  border:2px solid var(--edge-color);background:var(--spot);
+  box-shadow:0 0 0 1.5px var(--line-color),0 3px 8px #082b7438;
+}
+.beacon:before,.beacon:after {content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ring);opacity:0}
+.town {
+  z-index:3;left:var(--nudge,0px);translate:-50% -50%;white-space:nowrap;
+  font-size:clamp(11px,2.08cqi,15px);font-weight:620;line-height:1.2;
+  padding:.42em .7em;border-radius:7px;color:#103771;
+  border:1px solid #a6c8f4;box-shadow:0 3px 10px #3266b91a;background:white;
+}
+.sweep {position:absolute;inset:0 auto 0 0;width:30%;opacity:0;
+  background:linear-gradient(90deg,transparent 0%,#fff5 35%,#fff9 49%,#659afa8c 50%,transparent 51%)}
+.warm .landmark {--spot:#ff814f;--line-color:#9c4a34;--ring:#eb6d41}
+.warm .stem {background:repeating-linear-gradient(0deg,#93402d 0 3px,transparent 3px 6px)}
+.warm .town {color:#352953;border-color:#fff9e9;background:#fff9e9;border-radius:2em;box-shadow:0 3px 0 #e7a36f}
+.warm .beacon {box-shadow:0 2px 3px #8f362e5c,0 0 0 1px #da532f}
+.warm .sweep {background:radial-gradient(ellipse at center,#ffe46877,transparent 70%)}
+.neon .landmark {--spot:#c5ffff;--edge-color:#58edff;--line-color:#8ceaff;--ring:#a5fbff}
+.neon .stem {width:1px;left:-.5px;box-shadow:0 0 4px #23d1ff}
+.neon .beacon {background:white;box-shadow:0 0 4px 2px #40f7ff,0 0 16px 6px #0adbff9c,0 0 28px 8px #039aff61}
+.neon .town {color:#effcff;background:#081d4df5;border:1px solid #71cdffbd;
+  box-shadow:0 0 17px #1bb5ff44,inset 0 1px 5px #1280fa75;border-radius:9px}
+.neon .sweep {
+  background:linear-gradient(100deg,transparent 9%,#1bbaff30 37%,#59e5ff78 49%,#bcfaffad 50%,#1fcaff25 52%,transparent 73%);
+  mix-blend-mode:screen
+}
+@container (max-width:535px) {
+  .map-overlay .town {padding:.37em .6em;font-size:clamp(10px,2.95cqi,12px)}
+  .petersburg {--tag-y:10.9%;--nudge:max(0px, 68px - 15cqi)}
+  .ekaterinburg {--tag-y:38.5%;--nudge:2cqi}
+  .krasnoyarsk {--tag-y:15%;--nudge:3cqi}
+  .vladivostok {--tag-y:40%;--nudge:min(0px, 9.7cqi - clamp(59px,15cqi,66px))}
+  .map-overlay .moscow {--nudge:-10cqi;top:var(--y);height:calc(74% - var(--y))}
+  .map-overlay .moscow .town {top:100%;padding-inline:.28em}
+  .moscow .beacon {bottom:100%}
+  .moscow .stem {transform-origin:top;transform:skewX(-47deg)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .map.map-wait:not(:focus-within) .landmark {opacity:0}
+  .map.in-view .sweep {animation:map-pass 2700ms cubic-bezier(.36,.22,.58,.9)}
+  .map.in-view .beacon {animation:place-dot 630ms var(--wake) var(--ease-surface) backwards}
+  .map.in-view .beacon:before {animation:locate 1040ms calc(var(--wake) + 60ms) var(--ease-surface)}
+  .map.in-view .stem {animation:point-line 550ms calc(var(--wake) + 120ms) var(--ease-reveal) backwards}
+  .map.in-view .town {animation:place-tag 640ms calc(var(--wake) + 350ms) var(--ease-reveal) backwards}
+  .warm .map.in-view .town {animation-name:warm-tag;animation-duration:810ms}
+  .warm .map.in-view .beacon {animation-name:drop-pin;animation-duration:820ms}
+  .neon .map.in-view .beacon:after {animation:locate 1350ms calc(var(--wake) + 270ms) var(--ease-surface)}
+  .neon .map.in-view .town {animation-name:light-tag;animation-duration:760ms}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .map .atlas {transition:transform 670ms var(--ease-surface)}
+  .map:hover .atlas {transform:scale(var(--map-zoom))}
+}
+@keyframes map-pass {from{transform:translateX(-104%)} 17%,82%{opacity:1} to{transform:translateX(344%)}}
+@keyframes point-line {from{scale:1 0;opacity:0}}
+@keyframes place-tag {from{opacity:0;transform:translateY(6px)}}
+@keyframes warm-tag {from{opacity:0;transform:translateY(5px) rotate(-4deg) scale(.93)} 68%{transform:translateY(-1px) rotate(1deg)}}
+@keyframes light-tag {from{opacity:0;transform:scale(.94)}}
+@keyframes place-dot {from{transform:scale(.35);opacity:0} 62%{transform:scale(1.12)}}
+@keyframes drop-pin {from{transform:translateY(-1em) scale(.65);opacity:0} 64%{transform:translateY(1px) scale(1.12,.93)}}
+@keyframes locate {from{transform:scale(.62);opacity:.92} to{transform:scale(2.4);opacity:0}}

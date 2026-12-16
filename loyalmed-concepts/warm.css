@@ -1,0 +1,213 @@
+:root {
+  --ink:#23234a;--text:#42425c;--muted:#60596a;--line:#e4d7cc;--edge:#92899a;--paper:#fffdf8;
+  --wash:#fff2e5;--mast:transparent;--accent:#155fc5;--cta:#1664d8;--hover:#184db5;
+  --stroke:2;--corner:32px;--button:100px;--input:16px;--weight:695;--wire:#b75934
+}
+body {background:linear-gradient(112deg,#fff8eb 20%,#ffede3 54%,#ffe4d5) top /100% 1100px no-repeat,var(--paper)}
+.mast {border:0;backdrop-filter:none;padding-top:16px;pointer-events:none}
+.mast .bar {padding:0 20px 0 28px;background:#fffffffa;box-shadow:0 8px 30px #a950370e;border-radius:100px;position:relative;pointer-events:auto}
+.menu {border:0;box-shadow:0 26px 48px #894f3524}
+.menu a {padding-inline:19px;border-radius:20px}
+.menu a[aria-current],.menu a:hover {background:#e5f6ff}
+.primary {box-shadow:0 5px 0 #154ba9}
+.bar .primary {box-shadow:none;padding-inline:24px}
+.hero {padding-top:clamp(50px,5vw,86px);padding-bottom:clamp(120px,11vw,190px);position:relative;isolation:isolate}
+.hero:after,#demo:after {content:"";position:absolute;inset:auto 0 -1px;height:min(14vw,230px);background:url(art/wave.svg) center/100% 100% no-repeat;z-index:-1}
+.hero .wrap {grid-template-columns:48% 52%;gap:0}
+.eyebrow {color:#824227;font-weight:590}
+.eyebrow svg {color:#bc5027}
+h1 {font-size:clamp(46px,4.7vw,68px);line-height:1.04}
+h1 em {color:#195fc0;position:relative;width:fit-content}
+h1 em:after {content:"";position:absolute;width:93%;left:5%;top:96%;height:.18em;border-radius:50%;border-top:.078em solid #ff9274;transform:rotate(-1.5deg)}
+#intro .lead {margin-top:33px;max-width:44ch}
+.actions a:last-child {color:#284371}
+.stage {height:76cqw}
+.stage>.patient {width:67%;right:-6%;top:-5%}
+.chat,.record {font-size:2.55cqw;border-radius:4cqw;padding:3cqw 3.5cqw;box-shadow:0 15px 34px #9246281c,0 2px 6px #9246280a}
+.chat {top:8%;width:47%;background:linear-gradient(143deg,#f3fcff,#c5f2ff);border-bottom-right-radius:.6cqw;border:2px solid #fff}
+.caption i {background:#56ccf2;color:#12366d}
+.answer {background:#1967d8}
+.answer:hover {background:#154ba9}
+.record {width:60%;left:13%;bottom:3%;background:white}
+.record .caption svg {color:#1f61c3}
+.slot {margin-top:1.8cqw;gap:2.5cqw}
+#result {background:#fff2e5;border-radius:2.5cqw;min-height:4em;padding:.6em .8em;flex:1}
+[data-step=result] #result {color:#104ca8;background:#d9f3ff}
+.thread circle {fill:#fa7157}
+.chat {transform-origin:90% 92%}
+@media(min-width:941px){.chat {transform-origin:10% 92%}}
+@media(prefers-reduced-motion:no-preference){
+ .warm #scene.play:not(.intro-scene) .chat {animation:message .75s var(--ease-reveal)}
+ #scene.play .profile {animation:look 1.45s var(--lead-in) var(--ease-surface)}
+ #scene.play .finger {animation:reach .57s calc(.88s + var(--lead-in)) ease-in-out}
+ #scene.play .sound {animation:notify .71s calc(.12s + var(--lead-in)) var(--ease-surface) backwards}
+ #scene[data-step=pending] .handset {animation:touch-phone .34s ease-out}
+ #scene[data-step=pending] .sound {animation:swing .46s var(--ease-out)}
+ #scene.confirmed .glints {animation:twinkle .6s var(--ease-out)}
+ #scene.confirmed .record .caption svg {animation:acknowledge .46s var(--ease-out)}
+}
+@keyframes message {
+ from {transform:translateY(16px) scale(.93);opacity:.2}
+ 65% {transform:translateY(-2px) scale(1.02);opacity:1}
+}
+@keyframes look {0%,100% {transform:none} 38%,72% {transform:rotate(-3deg)}}
+@keyframes reach {0%,100% {transform:none} 58% {transform:rotate(8deg)} 91% {transform:rotate(-1deg)}}
+@keyframes notify {from {opacity:0;transform:translate(5px,8px) scale(.91)} 48% {opacity:1;transform:translate(-3px,-6px) scale(1.1)}}
+@keyframes touch-phone {40% {transform:rotate(-2.2deg)} 75% {transform:rotate(.7deg)}}
+
+
+figcaption {background:#fff6e8ed;border-radius:80px;width:fit-content;padding:0 20px;margin:1.5cqw 0 0 18%;gap:14px}
+#messages,#faq,#related {background:var(--paper)}
+#messages {padding-top:calc(var(--pad)*.5)}
+#messages h2,#related h2 {text-align:center;max-width:16em;margin:auto}
+#messages h2 em {color:#b34837}
+#messages ol {gap:24px}
+#messages li {padding:22px clamp(23px,2.4vw,36px) 40px;border-radius:44px;background:#ffedcd;text-align:center}
+#messages li:nth-child(2) {background:#dff5ff;transform:translateY(25px)}
+#messages li:last-child {background:#ffe5df}
+.motif {height:10em}
+.date-card,.clock,.notification {background:#fff9ef;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.date-card {border-top:14px solid #fc816e;outline:2.5px solid var(--ink);transform:rotate(-9deg);box-shadow:0 5px 0 var(--ink);padding:.6em .85em}
+.date-card:before {content:"";position:absolute;top:-23px;left:20%;width:55%;height:18px;border-inline:4px solid var(--ink)}
+.notification {transform:rotate(9deg);background:#7dd6ff}
+.notification i {background:#ffc459;border:2px solid}
+.clock {background:#ffbf55}
+.motif:before,.motif:after {content:"";width:20px;height:30px;position:absolute;top:24%;left:14%;background:#f27763;clip-path:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%)}
+.motif:after {top:60%;left:82%;background:#2666cc;transform:scale(.6)}
+#launch {background:var(--paper);padding:26px 0 0}
+#launch .wrap {background:var(--wash);padding:clamp(38px,5vw,75px);border-radius:54px;gap:36px 6%}
+.scheme {align-self:center}
+.scheme i {border:2px solid;border-radius:50%;box-shadow:0 3px var(--ink);background:#ffcf77;color:var(--ink);margin-bottom:13px}
+.scheme div:last-child i {background:#99e5ff}
+.scheme div {color:var(--ink)}
+.scheme span,.scheme img {margin-top:-30px}
+.scheme span svg {background:var(--wash)}
+.key,.task-icon {border-radius:50%;background:#ffc368;color:var(--ink);width:48px;height:48px}
+.conditions li {gap:18px}
+.conditions li+li .key {background:#83dcff}
+.key svg {width:25px;height:25px}
+.conditions a {margin-left:66px;color:var(--accent)}
+#faq {display:block;max-width:900px}
+#faq h2 {max-width:16em;text-align:center;margin:0 auto var(--gap)}
+#faq details {background:white;border:1px solid var(--line);border-radius:26px;margin-top:12px;padding:0 30px}
+#faq summary svg {width:38px;height:38px;padding:8px;border-radius:50%;background:var(--wash);color:var(--ink)}
+#faq summary {padding-block:20px}
+#faq [open] {background:#e5f6ff;border-color:#e5f6ff}
+#faq [open] summary svg {background:#fff}
+#demo {background:linear-gradient(140deg,#ffe4d6,#fff0cf);padding-bottom:min(15vw,220px);border-radius:64px 64px 0 0}
+#demo .wrap {align-items:center;grid-template-columns:41% 52%}
+#demo .sheet {box-shadow:0 15px 44px #b0774717}
+#demo .invitation img {width:94%;margin:26px auto 0}
+#demo .invitation .lead {font-weight:550}
+#demo .after-request {max-width:42ch}
+form button {justify-self:start;min-width:60%}
+.modal-form button[type=submit] {justify-self:stretch}
+#related {padding-top:calc(var(--pad)*.55)}
+.cards a {border:0;display:grid;grid-template-columns:1fr auto;background:#ffe6dd;border-radius:36px}
+.cards a>div {grid-column:1/-1;grid-row:2}
+.cards a:last-child {background:#def4ff}
+.cards a:last-child .task-icon {background:#8dddff}
+.cards a>.lucide {color:var(--ink);margin:10px}
+footer {background:#fff2e5;border:0;border-radius:52px 52px 0 0}
+@media(min-width:941px) and (max-width:1160px){
+  .chat,.record {font-size:3cqw}
+  .chat {width:50%;top:1%}
+  .record {width:69%;left:9%}
+  .stage {height:85cqw}
+  .stage>.patient {top:2%}
+  .scheme i {width:60px;height:60px}
+}
+@media(max-width:1160px) {
+  nav {border-radius:26px;top:calc(100% + 6px);padding:12px 24px 20px}
+}
+@media(max-width:940px) {
+  .mast {padding-top:10px}
+  .mast .bar {padding:0 14px 0 19px}
+  .hero {padding-block:50px 90px}
+  #intro .lead {margin:25px auto 0}
+  h1 {font-size:clamp(36px,6.65vw,58px)}
+  h1 em {display:block;margin:auto}
+  #scene {margin-top:37px}
+  #messages ol {gap:13px}
+  #messages li {padding:8px 14px 24px;border-radius:30px}
+  #launch .wrap {padding:34px}
+  #demo .wrap {grid-template-columns:1fr}
+  #demo .invitation img {max-width:310px;margin-bottom:-40px}
+  #demo {border-radius:38px}
+  .motif:before {left:4%}
+  .motif:after {left:90%}
+}
+@media(max-width:700px) {
+  .hero {padding-block:36px 85px}
+  #scene {margin-top:20px}
+  .stage {height:max(88cqw,345px)}
+  .chat {font-size:max(3.1cqw,14px);width:52%;top:5%}
+  .record {width:76%;left:6%;bottom:3%;font-size:15px}
+  .stage>.patient {width:69%;right:-8%;top:0}
+
+  figcaption {margin:0 auto;gap:14px}
+  .hero:after,#demo:after {height:100px}
+  .bar .primary {padding-inline:13px}
+  .mast .bar {width:95%;padding:0 8px 0 12px}
+  .bar img {width:27vw}
+  #messages ol {gap:18px}
+  #messages li {padding:14px 25px 30px}
+  #messages li:nth-child(2) {transform:none}
+  .motif {height:8em}
+  .motif:before {left:15%}
+  .motif:after {left:80%}
+  #launch .wrap {padding:30px 21px;border-radius:34px}
+  .conditions li {display:block}
+  .conditions a {margin-left:0}
+  .key {margin-bottom:14px}
+  #faq details {padding:0 17px;border-radius:19px}
+  #faq summary {gap:12px}
+  #faq summary svg {width:30px;height:30px;padding:6px}
+  #demo {padding-bottom:110px}
+  #demo .invitation img {max-width:240px}
+  #demo .sheet,dialog {border-radius:24px}
+  form button {justify-self:stretch}
+  footer {border-radius:30px 30px 0 0}
+}
+@media(max-width:500px){
+  h1 {font-size:9.55vw}
+  #intro .lead {margin-top:18px}
+  .hero {padding-top:21px}
+  .actions {gap:6px}
+  .stage {height:max(87cqw,302px)}
+  .stage>.patient {top:4%;width:68%;right:-11%}
+  .chat {top:1%;width:55%;font-size:13px}
+  .chat p {margin-block:10px}
+  .caption {gap:6px}
+  .record {width:86%;left:9%}
+
+  .scheme {gap:3%}
+  .scheme div {width:24%}
+  .scheme i {width:48px;height:48px}
+  .scheme div svg {width:24px;height:24px}
+  #result {font-size:13px}
+}
+@media(max-width:370px){.chat {width:59%}.record {width:93%;left:5%}.stage>.patient {top:11%;right:-13%}.bar img {width:94px}.bar .primary {padding-inline:9px}}
+@media(min-width:941px){
+  .stage>.patient {transform:scaleX(-1);left:-5%;width:70%;top:0}
+  .chat {right:-2%;border-radius:4cqw 4cqw 4cqw 0;top:5%}
+  .record {left:auto;right:4%;bottom:1%}
+
+  figcaption {margin-left:auto;margin-right:8%}
+  #intro .lead {max-width:41ch}
+}
+@media(min-width:941px) and (max-width:1160px){.stage>.patient {left:-7%;top:3%}.chat {right:-3%;top:1%}}
+@media(max-width:500px){
+  #scene {margin-top:12px}
+
+  .record {bottom:1%}
+  .stage>.patient {top:0}
+  .eyebrow {margin-bottom:10px}
+  .mast .bar {height:56px}
+  .mast {padding-top:7px}
+}
+@media(max-width:370px){.stage>.patient {top:10%}}
+@media(max-width:370px){
+  figcaption {padding-inline:8px;gap:12px}
+  figcaption,#replay {font-size:12px;white-space:nowrap}
+}

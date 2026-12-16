@@ -1,0 +1,163 @@
+/* The same two events on all screens. On phones the hub moves above the two rows. */
+#start {overflow:clip;position:relative;isolation:isolate;padding:clamp(44px,4.2vw,70px) 0 34px}
+#start .wrap {position:relative}
+#intro {text-align:center}
+#intro h1 {font-size:clamp(40px,4.25vw,68px);max-width:100%;margin:auto;line-height:1.04}
+#intro h1 em {display:block;margin:auto}
+#intro .lead {max-width:66ch;margin:21px auto 0;text-wrap:balance}
+#intro .actions {justify-content:center;flex-direction:row;margin:26px auto 0}
+#intro .actions .primary {min-width:0}
+.vignette {position:absolute;inset:0;pointer-events:none;z-index:-1}
+.vignette .drawing {position:absolute;width:18%;top:9%}
+.vignette .drawing:first-child {left:-2%}
+.vignette .drawing:last-child {right:-2%}
+#network figcaption {position:relative;min-height:44px}
+#network .event svg,#network .outcome svg {color:var(--accent)}
+#network .track::before {opacity:.48}
+#network {
+  --bridge: clamp(280px,31vw,400px);
+  --diameter: 224px;
+  --badge: 52px;
+  --tile: 70px;
+  --space: 14px;
+  max-width: 1100px;
+  margin: clamp(50px,5vw,82px) auto 0;
+}
+#network figcaption {justify-content:center;margin:0 auto;width:fit-content;padding:0;background:none}
+#network .connections { position: relative; padding-bottom: 60px }
+#network .flow-head, #network .flow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) var(--bridge) minmax(0,1fr);
+}
+.flow-head span { align-self: center; text-align: center; font-size: 19px; font-weight: 610; line-height: 1.3 }
+.flow-head span:last-child { grid-column: 3 }
+.event svg, .outcome svg { width: 23px; height: 23px; flex: none }
+#network .flow { margin-top: var(--space) }
+.event, .outcome {
+  display: flex; align-items: center; gap: 12px; line-height: 1.3;
+  min-height: var(--tile); padding: 10px 18px; font-size: 16px; font-weight: 530;
+  border-radius: 14px; text-wrap: pretty;
+}
+.event { background: var(--wash) }
+#network[data-pending] .event { opacity: .88 }
+#network[data-pending] .outcome { opacity: .82 }
+.outcome { background: white; border: 1px solid var(--line); text-wrap: balance }
+#network .track { position: relative; display: flex; justify-content: flex-end; align-items: center; overflow: clip; color: var(--accent) }
+#network .track::before { content: ''; height: 1px; background: currentColor; flex: 1 }
+#network .track svg { width: 19px; height: 19px; margin-left: -6px; stroke-width: 1.8 }
+.signal { position: absolute; width: 100%; height: 10px; opacity: 0 }
+.signal::after { content: ''; display: block; width: 10px; height: 100%; margin-left: auto; background: var(--accent);box-shadow:0 0 16px 3px var(--accent); border-radius: 50% }
+.hub, .hub-center, .mark { display: grid; place-items: center; border-radius: 50%; background: white }
+.hub {
+  width: var(--diameter); aspect-ratio: 1; position: absolute; z-index: 1;
+  left: 50%; bottom: calc(60px + var(--tile) + var(--space) / 2);
+  transform: translate(-50%,50%); pointer-events: none; background: transparent;
+}
+.orbit, .orbit::before { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #b6bec7 }
+.orbit::before { content: ''; inset: 13%; border-color: var(--line) }
+.orbit-slot { position: absolute; width: var(--badge); height: var(--badge); transform: translate(-50%,-50%) }
+.orbit-slot:nth-child(1) { left: 25%; top: 6.7% }
+.orbit-slot:nth-child(2) { left: 0; top: 50% }
+.orbit-slot:nth-child(3) { left: 25%; top: 93.3% }
+.orbit-slot:nth-child(4) { left: 75%; top: 6.7% }
+.orbit-slot:nth-child(5) { left: 100%; top: 50% }
+.orbit-slot:nth-child(6) { left: 75%; top: 93.3% }
+.hub-center, .mark { border: 1px solid #e1e4e9; box-shadow: 0 3px 12px #242b3712 }
+.mark { width: 100%; height: 100% }
+.mark img { width: 66%; aspect-ratio: 1; object-fit: contain; border-radius: 23% }
+.hub-center { width: 53%; position: relative; aspect-ratio: 1 }
+.hub-center img { width: 62% }
+@media (max-width: 1060px) {
+  #network { --diameter: 178px; --badge: 40px; --bridge: 29vw; --tile: 72px }
+  .flow-head span { font-size: 17px }
+  .event, .outcome { gap: 10px; padding: 8px 12px; font-size: 15px }
+  #network .connections { padding-bottom: 38px }
+  .hub { bottom: calc(38px + var(--tile) + var(--space) / 2) }
+}
+@media (max-width: 820px) {
+  #start { padding-block: 32px 12px }
+  #intro h1 { font-size: clamp(29px,6.1vw,40px); text-wrap: balance }
+  #intro .lead { margin-top: 14px }
+  #intro .actions { margin-top: 18px }
+  #network { --diameter: 160px; --bridge: 46px; --badge: 36px; --tile: 64px; --space: 10px; margin-top: 34px }
+  #network .connections { padding-bottom: 4px }
+  .hub { position: relative; inset: auto; margin: 0 auto 30px; transform: none }
+  #network .track { color: var(--muted) }
+  #network .track::before { height: 2px }
+  #network .track svg { width: 24px; height: 24px; margin-left: -5px; stroke-width: 2 }
+}
+@media (max-width: 560px) {
+  #start { padding-block: 26px 8px }
+  #intro h1 { font-size: clamp(25px,7vw,34px); }
+  #intro .lead { font-size: 16px; line-height: 1.42; text-wrap: pretty; margin-top: 12px }
+  #intro .actions { gap: 8px 18px; font-size: 14px; margin-top: 16px }
+  #intro .actions a.primary { width: auto; min-height: 46px; padding-inline: 16px; font-size: 15px }
+  #network { --diameter: 136px; --bridge: 32px; --badge: 33px; --tile: 60px; --space: 9px; margin-top: 30px }
+  .hub { margin-bottom: 26px }
+  .flow-head span { font-size: 15px; line-height: 1.22 }
+  .event, .outcome { padding: 10px; font-size: 14px; line-height: 1.27; border-radius: 10px; gap: 8px }
+  .event svg, .outcome svg { width: 18px; height: 18px }
+}
+@media (max-width: 460px) {
+  .event, .outcome { flex-direction: column; justify-content: center; gap: 5px; text-align: center; padding: 9px 6px; text-wrap: balance }
+}
+@media (max-width: 380px) {
+  #intro .actions { gap: 8px 12px }
+  #intro .actions a.primary { padding-inline: 11px; font-size: 14px }
+  #network { --bridge: 26px }
+  .flow-head span { font-size: 14px }
+}
+@media(min-width:821px) and (max-width:1240px) {
+  #intro .lead {max-width:min(66ch,60%)}
+}
+@media(min-width:821px) and (max-width:940px){
+ #start .wrap {width:95%}
+ #network {--bridge:26vw;--diameter:152px;--badge:36px}
+ .event,.outcome {font-size:14px}
+ .vignette .drawing {width:14%;top:18%}
+ .vignette .drawing:first-child {left:0}
+ .vignette .drawing:last-child {right:0}
+}
+@media(max-width:820px) {
+  #network {position:relative}
+  .vignette .drawing {width:min(24%,155px);top:22px}
+  .vignette .drawing:first-child {left:3%}
+  .vignette .drawing:last-child {right:3%}
+  #intro h1 em {display:inline}
+  #network figcaption {margin-top:5px}
+}
+@media(max-width:560px) {
+  #intro h1 {font-size:clamp(27px,7.9vw,38px);line-height:1.06}
+  #intro .lead {text-wrap:balance;font-size:15px}
+  .vignette .drawing:first-child {left:-2%}
+  .vignette .drawing:last-child {right:-2%}
+  #network {--tile:54px}
+  .vignette .drawing {width:26%}
+  .flow-head span {font-weight:650}
+}
+@media(max-width:360px) {
+  .vignette .drawing {width:23%}
+  #intro .actions {gap:4px 10px;font-size:13px}
+  #intro .actions a.primary {padding:8px 10px;gap:6px}
+  .event,.outcome {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce) {
+ #network figcaption {min-height:0}
+}
+
+/* Moving highlights are clipped to their own row; they never cover the text. */
+.event,.outcome {position:relative;overflow:clip;isolation:isolate}
+.event {transform-origin:left center}
+.outcome {transform-origin:left center}
+.warm .outcome {transform-origin:bottom right}
+.cue {position:absolute;inset:0;pointer-events:none;opacity:0;z-index:-1;background:linear-gradient(100deg,transparent 11%,#fdb44355 50%,transparent 89%)}
+.outcome .cue {background:linear-gradient(100deg,transparent 15%,#fff5 50%,transparent 85%)}
+.neon .cue {background:linear-gradient(110deg,transparent 24%,#00aaff50 46%,#73fbff5c 50%,#3b83ff30 56%,transparent 76%)}
+.ping {position:absolute;inset:0;border-radius:50%;border:2px solid #62a2ff;opacity:0}
+.warm .ping {border-color:#ff8259;border-width:3px}
+.neon .ping {border:1px solid #9af9ff;box-shadow:0 0 16px #009dff,inset 0 0 8px #00c3ff}
+.warm .signal:after {background:#f96b52;box-shadow:0 0 0 2px #fff3e9,-12px 0 0 -2px #ff9a5d,-21px 0 0 -3px #f7b348}
+@media(max-width:820px) {
+  .neon #network .signal:after {width:15px}
+  .warm .signal:after {width:8px;height:8px;box-shadow:-9px 0 0 -1px #ff9a5d,-16px 0 0 -2px #f7b348}
+}

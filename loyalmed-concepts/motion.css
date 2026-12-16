@@ -1,0 +1,150 @@
+@import "controls.css";
+
+/* Surface and illustration treatments belong to the concept. */
+:where(.cards,.task-links) a {position:relative}
+@media (hover:hover) and (pointer:fine) {
+  .primary:not(:disabled):hover {background:var(--hover);box-shadow:0 7px 21px #09279c2b}
+  .blue .primary:not(:disabled):hover {box-shadow:0 5px 16px #de79002e,inset 0 -2px #de790078}
+  .warm .primary:not(:disabled):hover {box-shadow:0 6px 0 #154ba9}
+  .warm .bar .primary:not(:disabled):hover {box-shadow:0 3px 0 #154ba9}
+  .neon .primary:not(:disabled):hover {box-shadow:0 0 24px #2078ff99,inset 0 2px 2px #fff8}
+  .neon .bar .primary:not(:disabled):hover {background:#104b98}
+  #toggle:hover {background:var(--wash);color:var(--accent)}
+  .blue .clip:hover {box-shadow:0 10px 24px #124a8f1c}
+  .warm .task-links a:hover {color:var(--ink);box-shadow:0 5px 0 #e7b08d}
+  .neon .task-links a:hover,.neon .clip:hover {box-shadow:inset 0 0 28px #165ab765;border-color:var(--accent)}
+  .blue .task-links a:hover:before {color:var(--accent)}
+  .blue .task-links a:after,.neon :is(.task-links,.cards) a:after {
+    content:"";position:absolute;inset:auto 0 0;pointer-events:none;height:2px;opacity:0;
+    background:var(--cta)
+  }
+  .neon :is(.task-links,.cards) a:after {
+    height:1px;background:linear-gradient(90deg,transparent,#5ae3ff,white,#5ae3ff,transparent);
+    box-shadow:0 0 9px #0e91ff;
+  }
+  .neon .task-links a:after {inset:0 var(--corner) auto}
+  .blue .task-links a:hover:after,.neon :is(.task-links,.cards) a:hover:after {opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root.warm:not([data-keyboard]) .primary:not(:disabled):active {box-shadow:0 1px 0 #154ba9}
+  :root:not([data-keyboard]) :is(.menu,dialog[open],.success:not([hidden]),#faq details[open] p) {
+    transition:transform 320ms var(--ease-surface),opacity 320ms var(--ease-surface);
+    @starting-style {opacity:0;transform:translateY(-5px) scale(.98)}
+  }
+  .menu {transform-origin:64px top}
+  :root:not([data-keyboard]) dialog[open] {
+    transition-duration:360ms;
+    @starting-style {transform:translateY(9px) scale(.97)}
+  }
+  :root:not([data-keyboard]) dialog[open]::backdrop {
+    transition:opacity 310ms var(--ease-surface);
+    @starting-style {opacity:0}
+  }
+  :root:not([data-keyboard]) :is(#faq details[open] p,.success:not([hidden])) {
+    transform-origin:top left;
+    @starting-style {transform:translateY(-6px)}
+  }
+  /* The native details element keeps focus, keyboard handling and its no-motion fallback. */
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    :root:not([data-keyboard]) #faq details::details-content {
+      interpolate-size:allow-keywords;height:0;overflow:clip;
+      transition:height 310ms var(--ease-surface),content-visibility 310ms allow-discrete;
+    }
+    :root:not([data-keyboard]) #faq details[open]::details-content {height:auto}
+  }
+  @media(max-width:1160px){
+    :root:not([data-keyboard]) #toggle[aria-expanded=true]+nav {
+      transform-origin:94% top;transition:opacity 295ms var(--ease-surface),transform 320ms var(--ease-surface);
+      @starting-style {opacity:0;transform:translateY(-8px) scale(.98)}
+    }
+    :root:not([data-keyboard]) .menu {
+      @starting-style {transform:none;opacity:1}
+    }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) {
+    .presentation:hover svg:first-child,.clip:hover .play {transform:scale(1.09)}
+    &.blue .task-links a:after {transition:transform 235ms var(--ease-out),opacity 125ms ease;transform-origin:left}
+    &.blue .task-links a:not(:hover):after {transform:scaleX(.08)}
+    &.blue .task-links a:hover svg:first-of-type,&.blue .cards a:hover .task-icon {transform:translateY(-2px)}
+    &.blue #tasks .cards a:first-child:before {transition:transform 200ms var(--ease-out)}
+    &.blue #tasks .cards a:first-child:hover:before {transform:translateY(-4px) rotate(3deg)}
+    &.warm .task-links a:hover svg:first-child {transform:rotate(-10deg) scale(1.1)}
+    &.warm #tasks .cards a:hover .task-icon,&.warm #related .cards a:hover .task-icon {transform:rotate(0) scale(1.07)}
+    &.neon :is(.task-links,.cards) a:after {transition:transform 240ms var(--ease-out),opacity 160ms ease}
+    &.neon :is(.task-links,.cards) a:not(:hover):after {transform:scaleX(.28)}
+    &.neon :is(.task-links,.cards,.menu) a:hover .illustration {transform:perspective(340px) translateY(-2px) rotateY(-12deg) scale(1.045)}
+  }
+}
+
+/* One pass per illustration. The copy is not part of the animation sequence. */
+@media (prefers-reduced-motion:no-preference) {
+  .scheme.in-view {--travel:530ms;--through:805ms;--arrive:1350ms}
+  .blue .scheme.in-view {--travel:440ms;--through:690ms;--arrive:1150ms}
+  .scheme.in-view span:before {animation:extend-line var(--travel) 130ms var(--ease-out) backwards}
+  .scheme.in-view span:after {
+    content:"";position:absolute;inset:calc(50% - 6px) 0 auto;height:12px;opacity:0;pointer-events:none;
+    background:radial-gradient(circle,#ffb331 0 3px,#c98327 3px 4px,transparent 4.5px);
+    animation:relay var(--travel) 130ms cubic-bezier(.33,.14,.67,.91)
+  }
+  .warm .scheme.in-view span:after {background:radial-gradient(circle,#fa7458 0 4px,white 4px 5px,transparent 5.5px)}
+  .neon .scheme.in-view span:after {
+    background:radial-gradient(ellipse 20px 4px,white 2%,#6fefff 25%,#1683ff85 65%,transparent);
+    filter:drop-shadow(0 0 6px #00d9ff)
+  }
+  .scheme.in-view span:last-of-type:before,.scheme.in-view span:last-of-type:after {animation-delay:var(--through)}
+  .scheme.in-view div:first-child i {animation:acknowledge 490ms var(--ease-surface)}
+  .scheme.in-view img {animation:acknowledge 510ms calc(var(--through) - 145ms) var(--ease-surface)}
+  .scheme.in-view div:last-child i {animation:acknowledge 580ms calc(var(--arrive) - 80ms) var(--ease-surface)}
+  .warm .scheme.in-view div i {animation-name:swing}
+  .scheme.in-view i,.timeline i,.motif .illustration {transform-origin:center}
+  .scheme.in-view span svg {z-index:1}
+  .timeline>.in-view i {animation:acknowledge 610ms var(--cue) var(--ease-surface)}
+  .warm .timeline>.in-view i {animation-name:swing}
+  .timeline>.in-view:not(:last-child):before {transform-origin:top;animation:extend-down 690ms var(--cue) var(--ease-surface) backwards}
+  .devices.in-view .bot-image {animation:show-device 900ms var(--ease-reveal)}
+  .video-art.in-view i {animation:call 660ms var(--ease-surface)}
+  .video-art.in-view i:last-child {animation:answer-call 580ms 160ms var(--ease-surface) backwards}
+  .neon .invitation.in-view .field .ribbon {animation:wake 1100ms ease-out}
+  .neon .task-links .in-view .illustration {animation:glass 610ms var(--cue) var(--ease-surface)}
+  .blue #messages li.in-view:before {animation:acknowledge 570ms var(--cue) var(--ease-surface)}
+  .warm #messages li.in-view .motif:before {animation:twinkle 880ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .lucide-calendar-check {animation:acknowledge 570ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .notification i {animation:badge 540ms calc(var(--cue) + 145ms) var(--ease-surface) backwards}
+  #messages li.in-view .clock i {animation:minute 880ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .clock b {animation:hour 880ms var(--cue) var(--ease-surface)}
+  .neon #messages li.in-view:not(:last-child):before {transform-origin:top;animation:extend-down 860ms var(--cue) var(--ease-surface) backwards}
+  .neon .in-view .motif>div {animation:glass 740ms var(--cue) var(--ease-surface)}
+  .neon .in-view .motif [data-art="alert"] {transform-origin:50% 18%;animation:ring 960ms var(--cue) ease-out}
+  .neon .in-view .motif [data-art="hourglass"] {animation:turn-glass 930ms var(--cue) var(--ease-surface)}
+  .neon #messages li.in-view .motif>div:before {
+    content:"";position:absolute;inset:7%;border-radius:50%;box-shadow:0 0 34px 5px #0f9effaa;
+    opacity:0;animation:halo 1160ms var(--cue) var(--ease-surface)
+  }
+}
+@keyframes extend-line {from {transform:scaleX(.06);opacity:.2}}
+@keyframes extend-down {from {transform:scaleY(.08);opacity:.2}}
+@keyframes relay {from {transform:translateX(-50%)} 12%,88% {opacity:1} to {transform:translateX(50%)}}
+@keyframes acknowledge {0% {transform:scale(.94)} 35% {transform:scale(1.09)}}
+@keyframes swing {0% {transform:rotate(-9deg) scale(.93)} 42% {transform:rotate(5deg) scale(1.05)}}
+@keyframes show-device {from {opacity:.45;transform:translateY(6%) scale(.97)}}
+@keyframes call {from {transform:translate(-14%,9%) rotate(-12deg);opacity:.22}}
+@keyframes answer-call {from {transform:translate(18%,-19%) rotate(18deg);opacity:.15}}
+@keyframes wake {from {opacity:0;transform:translateY(8px)} 48% {opacity:1} to {opacity:0;transform:translateY(-8px)}}
+@keyframes glass {from {opacity:.35;transform:perspective(420px) rotateY(-26deg) translateY(6px)}}
+@keyframes twinkle {from {transform:rotate(-35deg) scale(.9);opacity:.12} 42% {transform:rotate(9deg) scale(1.22)}}
+@keyframes badge {from {opacity:0;transform:translateY(6px) scale(.92)} 48% {transform:scale(1.13)}}
+@keyframes minute {from {transform:rotate(-66deg)}}
+@keyframes hour {from {transform:rotate(69.5deg)}}
+@keyframes ring {20% {transform:rotate(-17deg)} 43% {transform:rotate(11deg)} 63% {transform:rotate(-7deg)} 85% {transform:rotate(3deg)}}
+@keyframes turn-glass {from {transform:rotate(-180deg)}}
+@keyframes halo {from {transform:scale(.92)} 32% {opacity:1} to {opacity:0;transform:scale(1.29)}}
+
+
+/* The originals are served inline to animate only the actual moving parts. */
+.drawing {display:block;height:auto;pointer-events:none}
+.drawing :is(.rating-star,.coin,.glints,.clinic-sign,.sound,.stamp) {transform-box:fill-box;transform-origin:center}
+.drawing .finger {transform-origin:208px 418px}
+.drawing .handset {transform-origin:115px 387px}
+.drawing .profile {transform-origin:294px 260px}

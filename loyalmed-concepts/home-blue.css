@@ -1,0 +1,65 @@
+#start {background:linear-gradient(180deg,#fff 15%,#f0f8ff);border-bottom:1px solid var(--line)}
+#start:before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#3280e51c 1px,transparent 1px),linear-gradient(#3280e51c 1px,transparent 1px);background-size:45px 45px;mask-image:radial-gradient(ellipse at 50% 77%,#000,transparent 64%)}
+.vignette .drawing {filter:drop-shadow(0 16px 12px #105ada26)}
+.event,.outcome {border:1px solid #c7dafa;border-radius:12px;background:#fff;box-shadow:0 6px 16px #2b64b10d}
+.mark {border-radius:29%;box-shadow:0 4px 12px #4087cb29,0 2px 0 #b5d4fb;border:1px solid #d5e6f9}
+.orbit {border:1px dashed #6ba5ef}
+.hub-center {box-shadow:0 3px 1px #91bdf8,0 12px 25px #3280eb3d,inset 0 0 0 4px #ffffffca;background:linear-gradient(#fff,#e3f6ff);border:1px solid #d5e4fa}
+.hub:before {content:"";position:absolute;inset:14%;border-radius:50%;background:#c9ebff80;border:1px solid #92cefb}
+.outcome {background:linear-gradient(125deg,#1746aa,#1462d5);color:white;border-color:#1e54b8;box-shadow:0 8px 20px #226ec422}
+#network .outcome svg {color:var(--cta);stroke-width:2}
+#network .signal:after {background:var(--cta);box-shadow:0 0 0 1px var(--amber-edge),0 0 14px #ffae21b0}
+.play {background:var(--cta);color:var(--amber-ink)}
+#tasks .cards a:first-child svg {color:var(--cta)}
+.flow-head {color:#1f4084}
+
+/* Align the index of tasks with the seven detailed entries. */
+#choices {display:grid;grid-template-columns:31% 1fr;gap:6%}
+#choices h2 {text-wrap:pretty}
+.task-links {grid-template-columns:1fr;margin:0;gap:0;counter-reset:task}
+.task-links a {background:none;border-top:1px solid var(--line);border-radius:0;padding:16px 0;min-height:74px}
+.task-links a:last-child {border-bottom:1px solid var(--line)}
+.task-links a:before {counter-increment:task;content:counter(task,decimal-leading-zero);color:var(--muted);font-size:14px;font-weight:520;width:34px}
+.task-links a:hover {background:linear-gradient(90deg,transparent,#edf7ff,transparent)}
+#clients .map {background:#fff;border:1px solid var(--line)}
+.map:before {content:"";position:absolute;inset:0;background:radial-gradient(#89b8ee88 .7px,transparent 1px);background-size:8px 8px;z-index:-1}
+.timeline i {background:var(--cta);color:var(--amber-ink);border-radius:12px;font-size:16px}
+.presentation img {box-shadow:0 12px 32px #16498f1c;border:1px solid var(--line)}
+#tasks {border-block:1px solid var(--line);background:#f5faff}
+#tasks .cards {counter-reset:item}
+#tasks .cards a {position:relative;background:white}
+#tasks .cards a:hover {box-shadow:0 6px 26px #0e4a9412}
+#tasks .cards a:first-child {grid-column:1/-1;background:linear-gradient(125deg,#142c85,#1364cf);align-items:center;color:white;min-height:196px;border-color:transparent;padding-inline:4%}
+#tasks .cards a:first-child .task-icon {display:none}
+#tasks .cards a:first-child:before {content:"";width:20%;height:160px;background:url(art/calendar.svg) center/contain no-repeat;flex:none}
+#tasks .cards a:first-child div {max-width:640px;margin-right:auto}
+#tasks .cards a:first-child h3 {color:white;font-size:clamp(23px,2.1vw,36px)}
+#tasks .cards a:first-child p {color:#e4f6ff}
+.devices:before {border-radius:50%;inset:-1% 10%;background:radial-gradient(closest-side,#e3f6ff 80%,#cae6ff)}
+#launch {background:linear-gradient(#eef7ff,white)}
+#pricing {border-top:1px solid var(--line);grid-template-columns:35% 58%}
+#pricing .lead {max-width:34ch}
+.quote {background:linear-gradient(135deg,#203f9e,#1742b0 60%,#1e59cd);color:white}
+.quote p {color:#e4f3ff}
+.quote dd {color:white}
+.quote dl>div+div {border-color:#5586d9}
+.quote .primary:focus-visible {outline-color:white}
+.clip {box-shadow:0 4px 12px #124a8f0d}
+.people article {padding-bottom:30px;border-bottom:1px solid var(--line)}
+#company .doc-label {margin-top:var(--gap)}
+#plans {border-top:0;background:#eef7ff;box-shadow:0 0 0 100vmax #eef7ff;clip-path:inset(0 -100vmax)}
+@media(max-width:940px){
+ #choices {grid-template-columns:1fr;gap:24px}
+ #pricing {grid-template-columns:1fr}
+ #pricing .lead {max-width:none}
+ #tasks .cards a:first-child:before {height:118px}
+}
+@media(max-width:700px){
+ .task-links a {min-height:64px;gap:12px;padding:13px 0}
+ .task-links a:before {width:23px;font-size:12px}
+ #tasks .cards a:first-child {display:grid;grid-template-columns:1fr auto;padding:22px 18px;gap:16px;align-items:start}
+ #tasks .cards a:first-child:before {width:115px;height:90px}
+ #tasks .cards a:first-child div {grid-row:2;grid-column:1/-1}
+ #tasks .cards a:first-child h3 {font-size:21px}
+ .people article {padding-bottom:20px}
+}

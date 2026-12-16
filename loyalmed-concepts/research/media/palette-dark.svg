@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="398" viewBox="0 0 660 398">
+  <title>Свет на тёмном</title>
+  <defs>
+    <radialGradient id="night" cx=".22" cy=".88" r=".85">
+      <stop stop-color="#273695"/>
+      <stop offset="1" stop-color="#0B1647"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#B6F7FF" stop-opacity=".85"/>
+      <stop offset=".24" stop-color="#56CCF2" stop-opacity=".66"/>
+      <stop offset=".61" stop-color="#2F80ED" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#2F80ED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#627DF1" stop-opacity=".3"/>
+      <stop offset=".44" stop-color="#56CCF2"/>
+      <stop offset=".61" stop-color="#F0FFFF"/>
+      <stop offset=".8" stop-color="#56CCF2"/>
+      <stop offset="1" stop-color="#627DF1" stop-opacity=".5"/>
+    </linearGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#627DF1" opacity=".48"/>
+    </pattern>
+    <path id="trail" d="M-46 346C157 346 189 70 405 172S604 196 735 -66"/>
+  </defs>
+  <rect width="660" height="398" fill="url(#night)"/>
+  <rect width="660" height="398" fill="url(#points)"/>
+  <g fill="none" stroke="url(#beam)" stroke-width="1.2">
+    <path opacity="0.23" d="M-46 226C157 130 189 22 405 172S604 28 735 -306"/>
+    <path opacity="0.28" d="M-46 236C157 148 189 26 405 172S604 42 735 -286"/>
+    <path opacity="0.33" d="M-46 246C157 166 189 30 405 172S604 56 735 -266"/>
+    <path opacity="0.38" d="M-46 256C157 184 189 34 405 172S604 70 735 -246"/>
+    <path opacity="0.43" d="M-46 266C157 202 189 38 405 172S604 84 735 -226"/>
+    <path opacity="0.48" d="M-46 276C157 220 189 42 405 172S604 98 735 -206"/>
+    <path opacity="0.52" d="M-46 286C157 238 189 46 405 172S604 112 735 -186"/>
+    <path opacity="0.57" d="M-46 296C157 256 189 50 405 172S604 126 735 -166"/>
+    <path opacity="0.62" d="M-46 306C157 274 189 54 405 172S604 140 735 -146"/>
+    <path opacity="0.67" d="M-46 316C157 292 189 58 405 172S604 154 735 -126"/>
+    <path opacity="0.72" d="M-46 326C157 310 189 62 405 172S604 168 735 -106"/>
+    <path opacity="0.77" d="M-46 336C157 328 189 66 405 172S604 182 735 -86"/>
+    <path opacity="0.82" d="M-46 346C157 346 189 70 405 172S604 196 735 -66"/>
+    <path opacity="0.77" d="M-46 356C157 364 189 74 405 172S604 210 735 -46"/>
+    <path opacity="0.72" d="M-46 366C157 382 189 78 405 172S604 224 735 -26"/>
+    <path opacity="0.67" d="M-46 376C157 400 189 82 405 172S604 238 735 -6"/>
+    <path opacity="0.62" d="M-46 386C157 418 189 86 405 172S604 252 735 14"/>
+    <path opacity="0.57" d="M-46 396C157 436 189 90 405 172S604 266 735 34"/>
+    <path opacity="0.52" d="M-46 406C157 454 189 94 405 172S604 280 735 54"/>
+    <path opacity="0.48" d="M-46 416C157 472 189 98 405 172S604 294 735 74"/>
+    <path opacity="0.43" d="M-46 426C157 490 189 102 405 172S604 308 735 94"/>
+    <path opacity="0.38" d="M-46 436C157 508 189 106 405 172S604 322 735 114"/>
+    <path opacity="0.33" d="M-46 446C157 526 189 110 405 172S604 336 735 134"/>
+    <path opacity="0.28" d="M-46 456C157 544 189 114 405 172S604 350 735 154"/>
+    <path opacity="0.23" d="M-46 466C157 562 189 118 405 172S604 364 735 174"/>
+  </g>
+  <circle cx="405" cy="172" r="133" fill="url(#halo)"/>
+  <use href="#trail" stroke="url(#beam)" stroke-width="4" fill="none"/>
+  <g fill="none" stroke="#56CCF2">
+    <circle cx="405" cy="172" r="90" opacity=".38"/>
+    <circle cx="405" cy="172" r="54" opacity=".64" stroke-width="2"/>
+  </g>
+  <circle cx="405" cy="172" r="26" fill="#0B1647"/>
+  <circle cx="405" cy="172" r="16" fill="#FFBB4B"/>
+</svg>

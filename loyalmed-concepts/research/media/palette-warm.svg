@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="398" viewBox="0 0 660 398">
+  <title>Тёплая волна</title>
+  <defs>
+    <linearGradient id="cream" x2=".92" y2=".6">
+      <stop stop-color="#FFF8F3"/>
+      <stop offset=".55" stop-color="#FFE7E0"/>
+      <stop offset="1" stop-color="#FFDED7"/>
+    </linearGradient>
+    <linearGradient id="back" x1=".05" x2=".9" y1=".05" y2=".5">
+      <stop stop-color="#F55797"/>
+      <stop offset=".25" stop-color="#FFA169"/>
+      <stop offset=".43" stop-color="#F55797"/>
+      <stop offset=".64" stop-color="#C81959"/>
+      <stop offset="1" stop-color="#FFB863"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".06" y1=".54" x2=".96" y2=".25">
+      <stop stop-color="#FFBB4B"/>
+      <stop offset=".32" stop-color="#FF926F"/>
+      <stop offset=".58" stop-color="#F55797"/>
+      <stop offset=".81" stop-color="#FF737B"/>
+      <stop offset="1" stop-color="#FFBA68"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".18" x2=".76" y1=".84" y2=".06">
+      <stop stop-color="#FFF2DE"/>
+      <stop offset=".43" stop-color="#FFC760"/>
+      <stop offset=".87" stop-color="#FF766E"/>
+      <stop offset="1" stop-color="#F55797"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".2" cy=".2" r=".9">
+      <stop stop-color="#FFDC87"/>
+      <stop offset=".53" stop-color="#FFBB4B"/>
+      <stop offset="1" stop-color="#FF8354"/>
+    </radialGradient>
+  </defs>
+  <rect width="660" height="398" fill="url(#cream)"/>
+  <circle cx="421" cy="147" r="84" fill="url(#sun)"/>
+  <path d="M-46 93C112-23 193 141 306 189S548 214 723 143L729 331C328 510 130 106-45 222Z" fill="url(#back)"/>
+  <path d="M300 315C431 295 458 98 731 110L720 324C580 204 485 336 300 375Z" fill="url(#shine)"/>
+  <path d="M-50 214C105 33 203 455 414 211C530 77 592 37 719 94L712 220C558 154 536 189 408 314C188 529 87 198-50 348Z" fill="url(#silk)"/>
+  <path d="M-50 249C112 80 220 473 417 239C513 125 592 86 706 124" fill="none" stroke="#FFF8F3" stroke-opacity=".6" stroke-width="2"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="398" viewBox="0 0 660 398">
+  <title>Синий на белом</title>
+  <defs>
+    <pattern id="grid" width="54" height="54" x="6" y="12" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" stroke="#D2E8FB" stroke-width="1.5" fill="none"/>
+    </pattern>
+    <clipPath id="window"><circle cx="330" cy="228" r="162"/></clipPath>
+  </defs>
+  <rect width="660" height="398" fill="#fff"/>
+  <rect width="660" height="398" fill="url(#grid)"/>
+  <circle cx="114" cy="120" r="216" fill="#E3F3FF"/>
+  <circle cx="114" cy="120" r="108" fill="#fff"/>
+  <circle cx="546" cy="336" r="216" fill="#D1EDFF"/>
+  <circle cx="546" cy="336" r="162" fill="#fff"/>
+  <g fill="none" stroke="#2F80ED" stroke-width="1.6">
+    <circle cx="330" cy="228" r="216"/>
+    <circle cx="330" cy="228" r="189" stroke-dasharray="3 7"/>
+    <path d="M60 228H600M330 12V398"/>
+  </g>
+  <g clip-path="url(#window)">
+    <circle cx="330" cy="228" r="162" fill="#2F80ED"/>
+    <circle cx="114" cy="120" r="216" fill="#56CCF2"/>
+    <circle cx="546" cy="336" r="216" fill="#273695"/>
+    <circle cx="330" cy="228" r="86" fill="#fff"/>
+  </g>
+  <circle cx="330" cy="228" r="44" fill="#273695"/>
+  <circle cx="494" cy="87.5" r="33" fill="#56CCF2" stroke="#fff" stroke-width="9"/>
+  <circle cx="114" cy="228" r="9" fill="#2F80ED"/>
+  <path d="M47 66H73M60 53V79M587 282H613M600 269V295" fill="none" stroke="#273695" stroke-width="2.5"/>
+</svg>

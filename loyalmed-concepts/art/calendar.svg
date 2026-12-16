@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 426" fill="none">
+ <defs>
+  <linearGradient id="gold" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#fff5c3"/><stop offset=".35" stop-color="#ffd169"/><stop offset=".68" stop-color="#ffbb4b"/><stop offset="1" stop-color="#f68b08"/></linearGradient>
+  <linearGradient id="spine" x2=".95" y2=".55">
+   <stop stop-color="#b9f4ff"/><stop offset=".27" stop-color="#61ccff"/><stop offset=".82" stop-color="#317aff"/><stop offset="1" stop-color="#1241ca"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".64" y2="1">
+   <stop stop-color="white"/><stop offset=".23" stop-color="#e7faff"/><stop offset=".62" stop-color="#a8d9ff"/><stop offset=".91" stop-color="#669af5"/><stop offset="1" stop-color="#386cdb"/>
+  </linearGradient>
+  <linearGradient id="edge" x2=".1" y2="1">
+   <stop stop-color="#99deff"/><stop offset=".32" stop-color="#3079fa"/><stop offset=".8" stop-color="#a6e6ff"/><stop offset="1" stop-color="#3364dc"/>
+  </linearGradient>
+  <linearGradient id="wire"><stop stop-color="#245bdb"/><stop offset=".18" stop-color="#99dbff"/><stop offset=".29" stop-color="#fff"/><stop offset=".55" stop-color="#80befe"/><stop offset=".75" stop-color="#366bd4"/><stop offset="1" stop-color="#0d3ca3"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#3199ff"/><stop offset=".58" stop-color="#1358ee"/><stop offset="1" stop-color="#133dca"/></linearGradient>
+  <linearGradient id="white" x2=".82" y2=".83"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f8fcff"/><stop offset="1" stop-color="#cee3ff"/></linearGradient>
+  <g id="ring">
+   <circle r="12" cx="4" cy="69" fill="#072879" stroke="#99d7ff" stroke-width="1.5"/>
+   <rect x="2" y="12" width="17" height="57" rx="8" fill="#103cc3"/>
+   <path d="M22 39V24C22 -4 -5 -4 -5 24V61c0 12 18 12 18 0V22C13 13 22 17 22 25Z" fill="url(#wire)" stroke="#d7f3ff"/>
+   <path d="M-1 60V24q0-12 8-18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="date"><rect width="44" height="41" rx="9" y="3" fill="#437cd0" opacity=".32"/><rect width="44" height="41" rx="9" fill="url(#white)" stroke="white" stroke-width="1.6"/></g>
+  <g id="week"><use href="#date"/><use href="#date" x="61"/><use href="#date" x="122"/><use href="#date" x="183"/><use href="#date" x="244"/></g>
+ </defs>
+ <g transform="matrix(.96 -.22 .045 .98 29 82)">
+  <path d="M39 43h302q25 0 32 22l35 267q3 19-17 19H42Z" fill="url(#spine)" stroke="#99caff" stroke-width="2"/>
+  <rect x="20" y="36" width="346" height="315" rx="27" fill="url(#edge)" stroke="#a8e1ff" stroke-width="2"/>
+  <rect x="11" y="37" width="346" height="314" rx="27" fill="url(#glass)" stroke="#effdff" stroke-width="2"/>
+  <rect x="1" y="37" width="346" height="314" rx="27" fill="url(#glass)" stroke="white" stroke-width="2"/>
+  <path d="M1 105V64Q1 37 28 37H320Q347 37 347 64V105Z" fill="url(#top)" stroke="#87caff" stroke-width="1.5"/>
+  <path d="M4 104H343" stroke="#fff" stroke-width="3" opacity=".85"/>
+  <use href="#ring" x="41"/><use href="#ring" x="104"/><use href="#ring" x="167"/><use href="#ring" x="230"/><use href="#ring" x="293"/>
+  <use href="#week" x="29" y="129"/><use href="#week" x="29" y="187"/><use href="#week" x="29" y="245"/>
+  <g class="stamp">
+  <rect x="207" y="178" width="56" height="55" rx="13" fill="#de7900" stroke="#fff1ce" stroke-width="3"/>
+  <rect x="212" y="182" width="45" height="43" rx="10" fill="url(#gold)"/>
+  <path d="m223 203 8 8 15-16" stroke="#153279" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </g>
+</svg>

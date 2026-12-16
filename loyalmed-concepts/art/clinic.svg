@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 334" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffce88"/><stop offset="1" stop-color="#ff927f"/></linearGradient>
+  <pattern id="windows" width="36" height="43" patternUnits="userSpaceOnUse"><rect rx="6" x="2" y="2" width="22" height="29" fill="#6abeff" stroke="#262447" stroke-width="2"/><path d="M4 20 21 5m-6 16 6-5" stroke="white" stroke-width="3"/></pattern>
+ </defs>
+ <path d="M39 285C-17 72 186-6 311 33S528 191 510 285Z" fill="url(#sky)"/>
+ <path class="clouds" d="M54 109q0-24 32-19c11-41 65-42 73 0q25-3 27 19ZM344 155q1-18 25-18c7-31 50-37 60-2q31-3 31 20Z" fill="#fff5ec"/>
+ <g stroke="#262447" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M15 285h520M93 302h56m264 4h57" />
+  <path d="M95 285V171h317v114Z" fill="#ffead5"/><path d="M89 160h330v15H89Z" fill="#458cf3"/>
+  <rect x="108" y="183" width="298" height="80" fill="url(#windows)" stroke="none"/>
+  <path d="M176 285V107h155v178" fill="#fffcf6"/>
+  <path d="M331 107l18 13v165h-18Z" fill="#ffc899"/>
+  <path d="M170 93h166l19 15v11h-19v-10H170Z" fill="#5caffc"/>
+  <g class="clinic-sign">
+  <circle cx="254" cy="104" r="44" fill="#fffef3"/>
+  <path d="M245 78h18v17h17v18h-17v17h-18v-17h-17V95h17Z" fill="#f96770"/>
+  </g>
+  <path d="M203 285v-70q50-65 100 0v70Z" fill="#83d8ff"/>
+  <path d="M253 190v94m-35-41 13-13m-13 30 18-18m32-1 16-16" />
+  <path d="M35 284q-5-26 26-25Q53 239 87 231Q108 225 116 257Q148 252 144 284Zm291 0q6-36 45-31q12-43 59-15q34-34 60 14q29-9 29 32Z" fill="#7fac7a"/>
+  <path d="M448 239C408 237 416 158 454 111Q483 80 494 142C521 260 481 258 448 239Z" fill="#b0d288"/>
+  <path d="M465 169v115m0-60-17-25m17 10 13-16m-380 87-9-24" />
+ </g>
+</svg>
