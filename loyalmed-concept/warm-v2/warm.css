@@ -1,0 +1,82 @@
+/* The presenter and the two live DOM controls share one stage. */
+#example .wrap {grid-template-columns:46% 52%;gap:2%}
+#intro h1 em {margin-top:.04em}
+.stage {height:81cqw}
+.stage>.guide {width:73%;height:auto;left:-3%;top:1%;
+ mask-image:linear-gradient(transparent,black 3%,black 88%,transparent),linear-gradient(to right,transparent,black 3%,black 97%,transparent);
+ mask-composite:intersect}
+.chat,.record {font-size:clamp(15px,2.52cqw,19px);border:1px solid #d5e6f988;
+ border-radius:4cqw;padding:3.1cqw 3.5cqw;background:#ffffffef;
+ box-shadow:0 12px 40px #063c8a14,0 2px 6px #062e6608;backdrop-filter:blur(16px)}
+.chat {right:0;top:3%;width:48%;border-radius:4cqw 4cqw 4cqw .8cqw;background:linear-gradient(132deg,#f3fbffed,#dcefffee);transform-origin:5% 90%}
+.record {right:6%;bottom:3%;width:59%}
+.caption i {background:none;color:var(--accent)}
+.answer {background:var(--accent);min-height:44px}
+.answer:hover {background:var(--hover)}
+.record .caption svg {color:var(--accent)}
+.slot {margin-top:1.9cqw;gap:2.5cqw}
+#result {background:#f1f5fa;border-radius:2.5cqw;min-height:3.8em;padding:.6em .8em;flex:1}
+[data-step=result] #result {color:#0d51b3;background:#e1f4ff}
+.thread {stroke:#4391ea}
+.thread circle {fill:var(--accent)}
+#scene figcaption {margin:8px auto 0;width:fit-content}
+#scene.film-paused .stage * {animation-play-state:paused!important}
+#messages h2,#related h2 {text-align:center;max-width:16em;margin:auto}
+#messages ol {gap:22px}
+#messages li {padding:24px clamp(21px,2.2vw,34px) 36px;border-radius:26px;background:#f2f7ff;text-align:left}
+.motif {height:8em;justify-content:flex-start;margin-bottom:16px}
+.motif .ice-art {width:5.7em;height:5.7em}
+.motif strong {color:#355779}
+#scene .caption .ice-art {width:max(4.6cqw,20px);height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  #messages li.in-view .ice-art {animation:badge .68s var(--cue) var(--ease-surface)}
+}
+#faq {border-block:1px solid var(--line);margin-block:calc(var(--pad)*.45)}
+#related {padding-top:calc(var(--pad)*.5)}
+#demo[data-portrait=assistant]+#related {border-top:1px solid var(--line)}
+.cards a>div {flex:1}
+@media(min-width:941px) and (max-width:1160px){
+  .stage {height:92cqw}
+  .chat {top:0;width:51%}
+  .record {width:68%;right:3%}
+  .stage>.guide {width:74%;top:8%;left:-6%}
+}
+@media(max-width:940px){
+  #intro .lead {max-width:52ch}
+  #messages ol {gap:12px}
+  #messages li {padding:18px}
+}
+@media(max-width:700px){
+  #messages h2,#related h2 {text-align:left;max-width:none}
+  #messages li {padding:20px 24px 24px}
+  #messages li .motif {height:6em;margin-bottom:13px}
+  .chat,.record {font-size:max(14px,3cqw);padding:3.4cqw}
+  .stage {height:94cqw}
+  .stage>.guide {width:75%;left:-6%;top:10%}
+  .chat {width:54%;top:1%}
+  .record {right:2%;width:70%;bottom:2%}
+}
+@media(max-width:480px){
+  #intro .actions {gap:7px;margin-top:18px}
+  #intro .actions a.primary,#intro .actions a:last-child {font-size:14px;padding-inline:10px;gap:6px;min-height:46px}
+  .stage {height:calc(71cqw + 128px)}
+  .stage>.guide {width:78%;left:-7%;top:13%}
+  .chat {width:58%}
+  .record {right:1%;width:84%}
+  .chat p {margin-block:10px}
+  .caption {gap:6px}
+  .caption i {width:21px;height:21px;flex:none}
+  .caption svg {width:16px;height:16px}
+  .answer {border-radius:9px}
+}
+@media(max-width:380px){
+  #intro .actions a.primary,#intro .actions a:last-child {font-size:13px;padding-inline:9px;gap:4px}
+}
+@media(max-width:359px){
+  #scene figcaption {gap:0}
+  .chat {width:62%}
+  .record {width:92%}
+  .stage {height:calc(71cqw + 158px)}
+  .stage>.guide {width:74%;left:-7%;top:16%}
+  .chat .caption i {display:none}
+}

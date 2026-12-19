@@ -1,0 +1,35 @@
+/* Project-wide Inter metrics. See https://rsms.me/inter/lab/ */
+@font-face {
+  font-family: Inter;
+  src: url("InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Inter variable, Text master (opsz 14). Re-evaluate from each local size,
+   including fluid type, nested elements, form controls and pseudo-elements.
+   Keep the existing line heights in the components. */
+body { font-optical-sizing: none }
+:where(body, body *), :where(body *)::before, :where(body *)::after {
+  /* Piecewise interpolation when numeric length division is unavailable. */
+  letter-spacing: calc(0.1880263px
+    - 0.0439665 * clamp(0px, 1em - 8px, 2px)
+    - 0.0471020 * clamp(0px, 1em - 10px, 2px)
+    - 0.0465095 * clamp(0px, 1em - 12px, 2px)
+    - 0.0441134 * clamp(0px, 1em - 14px, 2px)
+    - 0.0410279 * clamp(0px, 1em - 16px, 2px)
+    - 0.0378672 * clamp(0px, 1em - 18px, 2px)
+    - 0.0336673 * clamp(0px, 1em - 20px, 4px)
+    - 0.0293668 * clamp(0px, 1em - 24px, 4px)
+    - 0.0265182 * clamp(0px, 1em - 28px, 4px)
+    - 0.0242200 * clamp(0px, 1em - 32px, 8px)
+    - 0.0227818 * clamp(0px, 1em - 40px, 12px)
+    - 0.0223389 * clamp(0px, 1em - 52px, 28px)
+    - .0223 * max(0px, 1em - 80px));
+}
+@supports (letter-spacing: calc(1em * exp(-.1745 * (1em / 1px)))) {
+  :where(body, body *), :where(body *)::before, :where(body *)::after {
+    letter-spacing: calc(1em * (-.0223 + .185 * exp(-.1745 * (1em / 1px))));
+  }
+}

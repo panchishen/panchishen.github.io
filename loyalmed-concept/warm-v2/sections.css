@@ -1,0 +1,4 @@
+:root {--blue:#1261d6;--ink:#14294a;--bluewash:#edf5ff;--text:#364967;--line:#dae5f2}
+#sections a {display:flex;align-items:center;min-height:44px;border-radius:12px}
+.mast .primary {background:white;border:1px solid var(--blue);color:var(--blue);border-radius:11px}
+.mast .primary:hover {background:var(--bluewash)}

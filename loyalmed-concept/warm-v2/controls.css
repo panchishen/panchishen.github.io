@@ -1,0 +1,30 @@
+/* Only new-tab links carry a directional cue. The label stays still on hover. */
+:root {
+  --ease-out:cubic-bezier(.22,.68,.26,1);
+  --ease-reveal:cubic-bezier(.26,.16,.20,1);
+  --ease-surface:cubic-bezier(.23,.36,.19,1);
+  --control-time:180ms;
+  --control-ease:var(--control-time) var(--ease-out);
+  --control-color:background-color var(--control-ease),color var(--control-ease),border-color var(--control-ease);
+}
+:where(button,a,summary) {touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) :where(button,a,summary,input) {
+    transition:var(--control-color),translate var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(.primary,button.expand,.bot-link,.task-links a,.cards a,.clip,.frame) {
+    transition:var(--control-color),translate var(--control-ease),box-shadow var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(
+    button:not(.frame),.detail-link,.primary,.actions a,.bot-link,.voices-link,.underlined,.company-links a,.conditions a,
+    .map-link a,.records a,.legal a,.task-links a,.cards a,.clip,.review a,nav .last,.open,.pages a,summary,
+    .head .source,.fontrow .source,footer a:has(.direction),.board-top>a,.study-links a
+  ):not(:disabled):active {
+    translate:0 1px;
+    transition-duration:90ms;
+  }
+  :root:not([data-keyboard]) a[target="_blank"] .lucide {transition:transform var(--control-ease)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) a[target="_blank"]:hover .lucide-arrow-up-right {transform:translate(2px,-2px)}
+}
