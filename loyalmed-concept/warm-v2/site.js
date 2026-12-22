@@ -1,7 +1,6 @@
 'use strict';
 
 const theme = document.documentElement.className;
-const illustrate = glassIcon;
 const select = q => document.querySelector(q);
 const pageId = document.body.dataset.page || 'reminders';
 const isHome = pageId === 'home';
@@ -109,6 +108,7 @@ select('#end').innerHTML = `
   </div>
   <div class="legal"><span>${type(ui.company)} · ${type(ui.tax)}</span>
     ${external('policy','Политика обработки персональных данных')}${external('consent','Согласие на обработку персональных данных')}
+    <span class="credit">Разработка сайта — ${external('agency','«Алькон»')}</span>
   </div>
 `;
 

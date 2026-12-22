@@ -15,7 +15,7 @@ function connectChatOrb(figure,section){
   const reply=section.querySelector('.received');
   const actions=section.querySelector('.chat-actions');
   const pending=section.querySelector('.chat-pending');
-  const human=avatar.querySelector('.ice-art');
+  const human=avatar.querySelector('.motif-icon');
   const stacked=matchMedia('(max-width:940px)');
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=(x,a,b)=>{
@@ -100,7 +100,7 @@ function connectChatOrb(figure,section){
     const mobile=figure.dataset.shot==='journey-mobile';
     const sx=source.left+source.width/2, sy=source.top+source.height*(mobile?233/480:234/560);
     const tx=slot.left+slot.width/2, ty=slot.top+slot.height/2;
-    const size=264*source.width*(mobile ? .347/360 : 1/1200);
+    const size=264*source.width*(mobile ? .347*.9/360 : .74/1200);
     // Let the reader finish watching while the complete diagram is still on screen.
     const start=sy-Math.min(innerHeight*.38,sy-source.top+52);
     const finish=Math.max(start+320,ty-innerHeight*.56);

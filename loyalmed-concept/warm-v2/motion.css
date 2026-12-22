@@ -1,17 +1,5 @@
 @import "controls.css";
 
-/* Each clinic uses one colour original under a monochrome print. */
-@keyframes clinic-ink {from {opacity:0}}
-@media (prefers-reduced-motion:no-preference) {
-  .brands img {transition:opacity var(--control-time) ease}
-  .brands.color-wave img {animation:clinic-ink 550ms var(--ease-reveal) var(--cue,0ms) backwards paused}
-  .brands.color-wave .in-view img {animation-play-state:running}
-}
-@media (hover:hover) and (pointer:fine) {
-  .brands.can-hover li:hover img {opacity:0}
-}
-.brands li:active img,.brands li.touched img {opacity:0}
-
 /* Surface and illustration treatments belong to the concept. */
 :where(.cards,.task-links) a {position:relative}
 @media (hover:hover) and (pointer:fine) {

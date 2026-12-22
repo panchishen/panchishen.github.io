@@ -2,6 +2,7 @@
 
 // Общие тексты карты, схем и прототипа.
 const links = {
+  agency: 'https://www.alkon.pro/',
   icons: 'https://lucide.dev/icons/',
   map: 'https://yandex.ru/maps/?um=constructor%3A22bef4ec426383ec417734bc73648f1b3976c64f22297a291affeb69cb0d0804&source=constructor',
   feedbackSource: 'https://loyalmed.ru/#rec561810502',

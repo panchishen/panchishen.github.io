@@ -174,10 +174,10 @@ form .primary {width:100%}
   #intro .actions a.primary,#intro .actions a:last-child {font-size:13px;padding-inline:8px}
 }
 
-/* Keep the illustrative glass glyphs separate from navigation arrows and controls. */
-.ice-art {display:block;flex:none;overflow:visible}
+/* Keep the illustrations separate from navigation arrows and controls. */
+.motif-icon {display:block;flex:none;overflow:visible}
 .menu a {min-height:44px;padding:10px 12px}
-.eyebrow .ice-art,#plans h2 .ice-art {width:1.55em;height:1.55em}
-.scheme i .ice-art {width:100%;height:auto}
-.key .ice-art {width:100%;height:auto}
+.eyebrow .motif-icon,#plans h2 .motif-icon {width:1.55em;height:1.55em}
+.scheme i .motif-icon {width:100%;height:auto}
+.key .motif-icon {width:100%;height:auto}
 .movie video,.stage>.guide {pointer-events:none;background:#fff}

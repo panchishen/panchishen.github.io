@@ -13,7 +13,7 @@ function mountDemoGuide(wrap,art){
   const compact=!original && matchMedia('(max-width: 940px)').matches &&
     (devicePixelRatio<=2 || navigator.connection?.saveData);
   const file=compact?'assistant-mobile':id;
-  const side=compact?416:704;
+  const side=compact?416:720;
   host.insertAdjacentHTML('beforeend',`
     <div class="guide-art" aria-hidden="true">
       <video poster="film/${file}.webp" width="${side}" height="${side}" muted playsinline preload="none"></video>
@@ -25,23 +25,16 @@ function mountDemoGuide(wrap,art){
     followFilm(stage,film,file);
     return;
   }
-  // Keep the sphere over the open palm in the 147-frame presenter loop.
+  // In the new take the palm stays level. Track the small lateral drift
+  // (under six pixels in a 720px frame) and let the orb hover above it.
   const hand=stage.querySelector('.guide-hand');
-  // Frame number and the palm's horizontal/vertical displacement (% of the shot).
-  const path=[
-    [0,0,0],[7,0,0],[12,-.5,-1.7],[17,-1.9,-6.2],[22,-4,-11],
-    [26,-5.6,-13.1],[29,-5.9,-13.4],[34,-5,-11.8],[41,-3.2,-8.2],
-    [50,-1.8,-4.8],[62,-1.3,-2.5],[84,-1.6,-2.9],[108,-1.6,-2.9],
-    [120,-1.5,-2.4],[130,0,-.4],[136,.4,-.1],[142,.15,0],[147,0,0]
-  ];
   function pose(seconds){
-    const frame=seconds*30%147;
-    const i=path.findIndex(point=>point[0]>frame);
-    const [start,x,y]=path[i-1], [end,toX,toY]=path[i];
-    const t=(frame-start)/(end-start);
-    const drift=.55*Math.sin(frame*4*Math.PI/147);
-    hand.style.transform='translate('+ (x+(toX-x)*t) +'%, '+ (y+(toY-y)*t+drift) +'%)';
-    hand.style.setProperty('--spin',frame/147+'turn');
+    const progress=film.duration?(seconds/film.duration)%1:0;
+    const angle=progress*2*Math.PI;
+    const x=.78*Math.sin(angle);
+    const y=.25*(Math.cos(angle)-1)+.4*Math.sin(angle*2);
+    hand.style.transform='translate('+x+'%, '+y+'%)';
+    hand.style.setProperty('--spin',progress+'turn');
   }
   if(film.requestVideoFrameCallback){
     function update(_,frame){

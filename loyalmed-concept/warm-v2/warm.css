@@ -25,11 +25,11 @@
 #messages ol {gap:22px}
 #messages li {padding:24px clamp(21px,2.2vw,34px) 36px;border-radius:26px;background:#f2f7ff;text-align:left}
 .motif {height:8em;justify-content:flex-start;margin-bottom:16px}
-.motif .ice-art {width:5.7em;height:5.7em}
+.motif .motif-icon {width:5.7em;height:5.7em}
 .motif strong {color:#355779}
-#scene .caption .ice-art {width:max(4.6cqw,20px);height:auto}
+#scene .caption .motif-icon {width:max(4.6cqw,20px);height:auto}
 @media (prefers-reduced-motion:no-preference) {
-  #messages li.in-view .ice-art {animation:badge .68s var(--cue) var(--ease-surface)}
+  #messages li.in-view .motif-icon {animation:badge .68s var(--cue) var(--ease-surface)}
 }
 #faq {border-block:1px solid var(--line);margin-block:calc(var(--pad)*.45)}
 #related {padding-top:calc(var(--pad)*.5)}
@@ -60,7 +60,7 @@
   #intro .actions {gap:7px;margin-top:18px}
   #intro .actions a.primary,#intro .actions a:last-child {font-size:14px;padding-inline:10px;gap:6px;min-height:46px}
   .stage {height:calc(71cqw + 128px)}
-  .stage>.guide {width:78%;left:-7%;top:13%}
+  .stage>.guide {width:78%;left:-5.5%;top:13%}
   .chat {width:58%}
   .record {right:1%;width:84%}
   .chat p {margin-block:10px}
@@ -77,6 +77,6 @@
   .chat {width:62%}
   .record {width:92%}
   .stage {height:calc(71cqw + 158px)}
-  .stage>.guide {width:74%;left:-7%;top:16%}
+  .stage>.guide {width:74%;top:16%}
   .chat .caption i {display:none}
 }

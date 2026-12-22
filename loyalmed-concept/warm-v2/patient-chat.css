@@ -1,9 +1,4 @@
 /* A short example on the page, followed by a separate link to the real demo. */
-.chat-glass {aspect-ratio:1;background:url(art/chat-glass.webp) no-repeat 0 50% / 500% 100%}
-.chat-glass[data-motif="reminders"] {background-position:25% 50%}
-.chat-glass[data-motif="bonuses"] {background-position:50% 50%}
-.chat-glass[data-motif="clinic"] {background-position:75% 50%}
-.chat-glass[data-motif="chat"] {background-position:100% 50%}
 #try {
   display:grid;grid-template-columns:42% 52%;column-gap:6%;row-gap:40px;align-items:center;
   --avatar:clamp(58px,5.9vw,86px);
@@ -31,7 +26,7 @@
 }
 .incoming {gap:14px;align-items:flex-end}
 .chat-avatar {flex:0 0 var(--avatar);height:var(--avatar);position:relative;pointer-events:none}
-.chat-avatar>.ice-art {width:100%;height:auto;opacity:0}
+.chat-avatar>.motif-icon {width:100%;height:auto;opacity:0}
 .received {
   border:1px solid #d5e7ff;max-width:calc(86% - 60px);padding:21px 26px 24px;transform-origin:left bottom;
   border-bottom-left-radius:5px;background:linear-gradient(125deg,#f6fcff,#eaf5ff);
@@ -54,7 +49,7 @@
 }
 .chat-author {font-size:16px;font-weight:640;color:#1559ba;margin-bottom:12px}
 .chat-fact {gap:16px}
-.chat-fact .ice-art {width:clamp(52px,4.7vw,72px);height:auto}
+.chat-fact .motif-icon {width:clamp(52px,4.7vw,72px);height:auto}
 .chat-fact div {font-size:clamp(16px,1.3vw,19px);color:var(--text);font-weight:500}
 .chat-fact strong {
   display:block;font-size:clamp(25px,2.4vw,36px);line-height:1.16;color:var(--ink);
@@ -85,9 +80,9 @@
 .chat-orb span:first-child {background-position:50% 50%}
 .chat-orb span:last-child {background-position:100% 50%}
 .human .chat-orb {opacity:0}
-.human .chat-avatar>.ice-art {opacity:1}
+.human .chat-avatar>.motif-icon {opacity:1}
 @media (prefers-reduced-motion:no-preference) {
-  :root:not([data-keyboard]) #try.docked :is(.chat-avatar>.ice-art,.chat-orb) {transition:opacity var(--control-ease)}
+  :root:not([data-keyboard]) #try.docked :is(.chat-avatar>.motif-icon,.chat-orb) {transition:opacity var(--control-ease)}
 }
 @media (min-width:941px) {.answer-copy {max-width:29ch}}
 @media (max-width:1150px) {
@@ -131,7 +126,7 @@
   .incoming {gap:9px}
   .chat-pending {left:calc(100% + 9px);padding:11px 15px}
   .chat-pending i {width:6px;height:6px}
-  .chat-fact .ice-art {width:44px}
+  .chat-fact .motif-icon {width:44px}
   .chat-fact div {font-size:14px}
   .chat-fact strong {font-size:23px}
   .sent,.received {font-size:17px}
@@ -149,7 +144,7 @@
   .messengers li {gap:6px}
   .chat-fact div {font-size:13px}
   .chat-fact strong {font-size:20px}
-  .chat-fact .ice-art {width:35px}
+  .chat-fact .motif-icon {width:35px}
   .received {padding:12px 13px 14px;max-width:calc(100% - 54px)}
   .sent,.received {font-size:16px}
   .conversation {min-height:234px}

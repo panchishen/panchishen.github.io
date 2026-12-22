@@ -19,12 +19,8 @@ h4 {margin:0 0 8px;font-size:18px;font-weight:600;}
   display:grid;place-items:center;position:relative;
   aspect-ratio:2;min-width:0;overflow:hidden;background:white;
 }
-.brands span {position:absolute;background:center/100% 100% no-repeat}
-.brands img {
-  width:100%;background:white;
-  /* Vary ink density while keeping the paper white, even in transparent PNGs. */
-  filter:grayscale(1) invert(1) brightness(var(--ink-strength,1)) invert(1);
-}
+.brands span {position:absolute}
+.brands img {width:100%}
 .expand,.bot-link,.voices-link,.map-link,.company-links,.watch,.underlined {
   color:var(--accent);font-weight:590;font-size:16px;line-height:1.35;width:fit-content
 }
@@ -87,22 +83,13 @@ h4 {margin:0 0 8px;font-size:18px;font-weight:600;}
   position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;
   object-position:var(--align,50% 10%)
 }
+.poster:is([data-photo=zharov],[data-photo=rybnitskaya],[data-photo=volkov]) {background:#f5f8fc}
 .poster:is([data-photo=zharov],[data-photo=rybnitskaya],[data-photo=volkov]) img {mix-blend-mode:multiply}
-.poster[data-photo=zharov] {background:linear-gradient(110deg,#ebf1f7 27%,#e1e4e9)}
-.poster[data-photo=zharov] img {
-  width:150%;height:150%;left:-26%;object-position:50% 0;
-  filter:brightness(1.13) contrast(1.045) saturate(.96)
-}
-/* Match the soft light from the left in the other portraits. */
-.poster[data-photo=zharov]::after {
-  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
-  background:radial-gradient(ellipse 32% 75% at 32% 29%,#fffcf6ad,transparent 70%),
-    radial-gradient(ellipse 23% 68% at 69% 46%,#1615228c,transparent)
-}
-/* The eyes are 39% across the source. Keep that point centered on hover, too. */
-.poster[data-photo=rybnitskaya] img {width:129%;object-position:50% 3%;transform-origin:39% 40%}
-.poster[data-photo=volkov] {--align:50% 0%}
-.poster[data-photo=novikov],.poster[data-photo=savelyev] {--align:50% 0%}
+/* Register the eyes across the first row without stretching the photos. */
+.poster[data-photo=zharov] img {width:106%;left:-6%;object-position:50% 34%}
+.poster[data-photo=rybnitskaya] img {width:116%;object-position:50% 1%}
+.poster[data-photo=volkov],.poster[data-photo=novikov] {--align:50% 0%}
+.poster[data-photo=savelyev] {--align:50% 0%;aspect-ratio:1}
 .poster[data-photo=islamova] {--align:50% 53%}
 .poster[data-photo=president] {--align:72% 45%}
 .poster[data-photo=iceberg] {--align:72% 50%}
@@ -121,27 +108,20 @@ h4 {margin:0 0 8px;font-size:18px;font-weight:600;}
 .duration::before {content:"·";display:inline-block;margin-right:6px}
 @media(min-width:850px) {
   .featured {
-    & .clip {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}
-    & .poster {grid-area:1/1;aspect-ratio:1.21}
+    & .clip {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-content:start}
+    & .poster {grid-area:1/1;aspect-ratio:1.18}
     & .speaker {grid-area:2/1;align-self:start;padding-top:20px}
     & h3 {font-size:clamp(20px,1.65vw,25px)}
     & p {font-size:clamp(16px,1.2vw,18px);max-width:38ch}
     & .city {font-size:15px;margin-top:5px}
-    & .play {
-      grid-area:1/1;align-self:end;z-index:1;margin:clamp(10px,1.2vw,18px);min-height:44px;
-      background:rgba(255,255,255,.94);border-radius:var(--button);backdrop-filter:blur(14px);
-      box-shadow:0 2px 14px #0f24451a;padding:10px 15px;font-size:15px;gap:8px;
-    }
+    & .play {grid-area:3/1;min-height:32px;margin-top:10px;font-size:15px;gap:8px}
     & .duration {font-size:14px}
     & .start-video {gap:8px}
-    @media (hover:hover) and (pointer:fine) {
-      & .clip:hover .play {background:var(--accent);color:white}
-      & .clip:hover .duration {color:inherit}
-    }
   }
 }
 @media (hover:hover) and (pointer:fine) {
   .clip:hover h3 {color:var(--accent)}
+  .clip:hover .start-video {text-decoration:underline;text-underline-offset:.2em}
 }
 @media (prefers-reduced-motion:no-preference) {
   .clip .play,.duration,.speaker h3 {transition:var(--control-color)}
@@ -158,10 +138,8 @@ h4 {margin:0 0 8px;font-size:18px;font-weight:600;}
   .featured .play {gap:6px;font-size:14px}
   .speaker p {font-size:14px}
   .featured .poster {aspect-ratio:1}
-  .poster[data-photo=rybnitskaya] img {width:139%;left:-4%}
-}
-@media(min-width:850px) and (max-width:1024px) {
-  .featured .play {justify-self:stretch;justify-content:center;margin:10px;padding-inline:6px}
+  .poster[data-photo=zharov] img {width:111%;left:-9%;object-position:50% 40%}
+  .poster[data-photo=rybnitskaya] img {width:123%;left:-1%}
 }
 @media(max-width:849px) {
   .clips,#more-voices {grid-template-columns:minmax(0,1fr);row-gap:32px}
@@ -173,7 +151,9 @@ h4 {margin:0 0 8px;font-size:18px;font-weight:600;}
 }
 @media(max-width:540px) {
   .clip .poster {aspect-ratio:4/5}
-  .poster[data-photo=rybnitskaya] img {width:161%;left:-12.5%}
+  .clip .poster[data-photo=savelyev] {aspect-ratio:1}
+  .poster[data-photo=rybnitskaya] img {width:148%;left:-8%}
+  .poster[data-photo=zharov] img {width:140%;left:-25%}
   .city {font-size:13px}
   .speaker h3 {font-size:clamp(17px,4.7vw,20px)}
 }

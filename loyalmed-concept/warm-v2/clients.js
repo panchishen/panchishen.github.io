@@ -1,7 +1,7 @@
 'use strict';
 
 // The homepage and the working sketch share the same two views.
-function mountClientDirectory(host, {base='', reviews='#voices', initial='list'}={}) {
+function mountClientDirectory(host, {base='', reviews='#voices', initial='map'}={}) {
   // Projected on the same 1200 × 653 canvas as the address marks in art/geography.svg.
   const cities=[
     ['petersburg','Санкт-Петербург',199.1,184.8],
@@ -10,7 +10,7 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='list'}
     ['krasnoyarsk','Красноярск',598.8,506.3],
     ['vladivostok','Владивосток',1029.2,627.4]
   ];
-  const logo=([file,name,width,strength,x=0,y=0])=>{
+  const logo=([file,name,width,x=0,y=0])=>{
     const item=document.createElement('li');
     const mark=document.createElement('span');
     const image=new Image();
@@ -18,9 +18,6 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='list'}
     image.src=base+'../structure/media/clients/client-'+file;
     mark.style.width=width+'%';
     if(x||y)mark.style.translate=x+'% '+y+'%';
-    // Fade the monochrome layer to reveal the colour original.
-    mark.style.backgroundImage='url("'+image.src+'")';
-    image.style.setProperty('--ink-strength',strength);
     mark.append(image);
     item.append(mark);
     return item;
@@ -30,16 +27,16 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='list'}
     <div class="client-heading">
       <h2 id="client-title">${type(homepage.clients)}</h2>
       <div class="client-switch" role="group" aria-label="Как показать клиентов">
-        <button type="button" data-view="list" aria-controls="client-list" aria-pressed="true">Логотипы</button>
-        <button type="button" data-view="map" aria-controls="client-map" aria-pressed="false">На карте</button>
+        <button type="button" data-view="map" aria-controls="client-map" aria-pressed="true">На карте</button>
+        <button type="button" data-view="list" aria-controls="client-list" aria-pressed="false">Логотипы</button>
       </div>
     </div>
     <div class="client-stage">
-      <div id="client-list">
+      <div id="client-list" hidden>
         <ul class="brands"></ul>
         <div class="client-actions"></div>
       </div>
-      <div class="geography" id="client-map" hidden>
+      <div class="geography" id="client-map">
         <div class="geo-copy"><h3>От Санкт-Петербурга до Владивостока</h3></div>
         <a class="map" href="${links.map}" target="_blank" rel="noopener noreferrer">
           <span class="client-atlas">
@@ -68,16 +65,14 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='list'}
   let current, resize;
   motion.addEventListener('change',()=>resize?.cancel());
   function show(view,fromPointer=false){
-    const onMap=view==='map';
+    const onMap=view!=='list';
     if(current===onMap)return;
     const change=fromPointer&&motion.matches&&typeof stage.animate==='function';
     const from=change?stage.getBoundingClientRect().height:0;
     resize?.cancel();
     for(const button of buttons)button.setAttribute('aria-pressed',String((button.dataset.view==='map')===onMap));
-    toggle.classList.toggle('is-map',onMap);
-    // Do not restart the one-time colour wave when the list is restored.
-    if(current!==undefined&&onMap)logos.classList.remove('color-wave','can-hover');
-    stage.classList.toggle('view-motion',change||(current===undefined&&onMap));
+    toggle.classList.toggle('is-list',!onMap);
+    stage.classList.toggle('view-motion',change);
     current=onMap;
     list.hidden=onMap;
     map.hidden=!onMap;

@@ -88,6 +88,7 @@ function animateVisit(scene,wire) {
 function connectCards(scene) {
   const stage = scene.querySelector('.stage');
   const chat = scene.querySelector('.chat');
+  const portrait = scene.querySelector('.guide');
   const record = scene.querySelector('.record');
   const path = scene.querySelector('.thread path');
   const bead = scene.querySelector('.thread circle');
@@ -102,7 +103,17 @@ function connectCards(scene) {
     });
   };
   const draw = () => {
-    const start = chat.offsetTop + chat.offsetHeight - 4;
+    // Reserve the palm's height, two 19px gaps and up to 3% inset on each
+    // card. Text wrapping changes this minimum independently of the viewport.
+    const spacing = 19;
+    const minHeight = (chat.offsetHeight + record.offsetHeight + .14 * portrait.offsetWidth + 2 * spacing) / .94;
+    stage.style.minHeight = Math.ceil(minHeight) + 'px';
+    const chatBottom = chat.offsetTop + chat.offsetHeight;
+    // The highest fingertip is 52.7% down the film. Allow space for the
+    // notification's 15px entrance even when the reminder wraps.
+    const palm = portrait.offsetTop + portrait.offsetWidth * .522;
+    portrait.style.translate = '0 ' + Math.max(0, Math.ceil(chatBottom + spacing - palm)) + 'px';
+    const start = chatBottom - 4;
     const right = chat.offsetLeft > record.offsetLeft || innerWidth > 940;
     const x = chat.offsetLeft + chat.offsetWidth * (right ? .78 : .12);
     const y = record.offsetTop + 4;
@@ -114,7 +125,7 @@ function connectCards(scene) {
   };
   if (window.ResizeObserver) {
     const watch = new ResizeObserver(draw);
-    for (const el of [stage,chat,record]) watch.observe(el);
+    for (const el of [stage,chat,record,portrait]) watch.observe(el);
   }
   window.addEventListener('resize',draw);
   draw();
@@ -128,7 +139,7 @@ function connectCards(scene) {
 
 function example(scene) {
   scene.innerHTML = `<div class="stage">
-    <video class="guide" poster="film/presenter.webp" width="704" height="704" muted playsinline preload="none" aria-hidden="true"></video>
+    <video class="guide" poster="film/presenter.webp" width="720" height="720" muted playsinline preload="none" aria-hidden="true"></video>
     <svg class="thread" aria-hidden="true"><path/><circle r="5.5"/></svg>
     <div class="chat">
       <div class="caption"><i>${illustrate('bot')}</i>${type(visit.bot)}</div>

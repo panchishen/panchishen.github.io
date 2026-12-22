@@ -8,7 +8,7 @@
   content:"";position:absolute;inset:4px auto 4px 4px;z-index:-1;
   background:var(--accent);border-radius:24px;width:calc(50% - 4px)
 }
-.client-switch.is-map::before {translate:100% 0}
+.client-switch.is-list::before {translate:100% 0}
 .client-switch button {font-weight:570;white-space:nowrap;min-height:44px;padding:10px 18px;border-radius:24px}
 .client-switch button[aria-pressed=true] {color:var(--on,white)}
 .client-switch button[aria-pressed=false]:hover {color:var(--hover);background:#dfefff}

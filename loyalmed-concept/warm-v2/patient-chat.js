@@ -1,11 +1,5 @@
 'use strict';
 
-// Painted from art/glass.js at build time so the first scroll doesn't compile
-// the glass filters while the orb and the launch diagram enter the viewport.
-function chatIcon(motif){
-  return `<b class="ice-art chat-glass" data-motif="${motif}" aria-hidden="true"></b>`;
-}
-
 // Examples only. Only the MAX link and the QR code lead out of the page.
 function mountPatientChat(section,journey){
   const samples={
@@ -33,7 +27,7 @@ function mountPatientChat(section,journey){
           <div class="chat-avatar" aria-hidden="true">
             <div class="chat-orb"><span></span><span></span></div>
             <div class="chat-pending"><i></i><i></i><i></i></div>
-            ${chatIcon('account')}
+            ${illustrate('account')}
           </div>
           <div class="received"></div>
         </div>
@@ -67,7 +61,7 @@ function mountPatientChat(section,journey){
     received.innerHTML=`
       <div class="chat-author">${human?'Администратор':type(visit.bot)}</div>
       ${human?'<div class="answer-copy">'+type(sample.reply)+'</div>':
-        '<div class="chat-fact">'+chatIcon(sample.motif)+'<div>'+type(sample.lead)+
+        '<div class="chat-fact">'+illustrate(sample.motif)+'<div>'+type(sample.lead)+
         '<strong>'+type(sample.reply)+'</strong></div></div>'}`;
     for(const el of [sent,received])el.getAnimations?.().forEach(a=>a.cancel());
     if(!animate||showMotion.matches||!sent.animate)return;
@@ -75,7 +69,7 @@ function mountPatientChat(section,journey){
       {duration,delay,easing,fill:'backwards'});
     enter(sent,'translate(9px,9px) scale(.97)',0,220);
     enter(received,'translate(-6px,12px) scale(.97)',150,280);
-    if(!human)enter(received.querySelector('.ice-art'),'translateY(6px) scale(.92)',220,250);
+    if(!human)enter(received.querySelector('.motif-icon'),'translateY(6px) scale(.92)',220,250);
   }
   show('visit',false);
   connectChatOrb(journey,section);

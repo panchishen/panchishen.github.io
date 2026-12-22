@@ -130,6 +130,8 @@ const pageMotion = (() => {
       : (el.id==='feature-heading' && scrollY<8 ? ready-330 : 0);
     const stagger=el.matches('.system-logos li')?30:45;
     const delay=Math.max(0,start-now)+Math.min(index,3)*stagger;
+    // Start the pin sequence on entry, once the section heading is visible.
+    if(el.matches('.client-stage') && !el.querySelector('#client-map').hidden)el.classList.add('view-motion');
     if(el.matches('.feature-panel'))feature(el,{delay});
     else {
       const title=el.matches('h2,h3');
@@ -198,50 +200,12 @@ const pageMotion = (() => {
     intro();
     if(!('IntersectionObserver' in window))return;
     const cues=home?homeEntries():null;
-    const brands=document.querySelector('.brands');
-    const stage=document.querySelector('.client-stage');
-    let nextLogo=0;
-    if(brands){
-      // Scrolling underneath a stationary pointer must not leave a coloured mark.
-      brands.addEventListener('pointermove',ev=>{
-        if(ev.pointerType==='mouse')brands.classList.add('can-hover');
-      });
-      brands.addEventListener('pointerleave',()=>brands.classList.remove('can-hover'));
-      let restore;
-      brands.addEventListener('pointerup',ev=>{
-        const item=ev.target.closest('li');
-        if(!item || ev.pointerType==='mouse')return;
-        clearTimeout(restore);
-        brands.querySelector('.touched')?.classList.remove('touched');
-        item.classList.add('touched');
-        restore=setTimeout(()=>item.classList.remove('touched'),1000);
-      });
-    }
-    if(brands && !reduced.matches && !keyboard()){
-      brands.classList.add('color-wave');
-      reduced.addEventListener('change',()=>brands.classList.remove('color-wave'),{once:true});
-    }
     const show=entries=>{
       const row=new Map();
       const now=document.timeline.currentTime??performance.now();
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
         const el=entry.target;
-        if(el.matches('.brands li')){
-          // Queue in reading order. A row below the fold keeps its colour until visible.
-          if(entry.intersectionRatio<.6)continue;
-          observer.unobserve(el);
-          if(!brands.classList.contains('color-wave'))continue;
-          if(keyboard() || document.hidden){
-            brands.classList.remove('color-wave');
-            continue;
-          }
-          const start=Math.max(Math.max(now,cues?.get(stage)?.at||0)+320,nextLogo);
-          nextLogo=start+70;
-          el.style.setProperty('--cue',Math.round(start-now)+'ms');
-          el.classList.add('in-view');
-          continue;
-        }
         if(cues){
           const parent=el.parentElement;
           const index=row.get(parent)||0;
@@ -273,7 +237,6 @@ const pageMotion = (() => {
         if(!reduced.matches && !keyboard())el.classList.add('entry-wait');
         observer.observe(el);
       }
-      for(const logo of brands.children)observer.observe(logo);
       return;
     }
     const targets=gate?[
@@ -281,7 +244,7 @@ const pageMotion = (() => {
       '.style h2','.directions>*','.fonts h2','.fontrow','.results h2','.results>ol',
       '.compare .selector','.compare .views','#variants article'
     ]:[
-      '.feature-tabs','.feature-panel','#clients h2','.brands li','button.expand',
+      '.feature-tabs','.feature-panel','#clients h2','button.expand',
       '#process','#journey','#tasks h2','.cards a','#try h2','.chat-info','.sent','.chat-choices','.handoff',
       '#messages h2','#messages li','.need h2','.need p','.scheme','.conditions li','.conditions a',
       '#launch-title','.launch-steps li','#systems h3','.system-logos li','.system-choice','#pricing h2','.consult','.quote',
