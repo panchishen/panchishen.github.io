@@ -5,7 +5,7 @@ const select = q => document.querySelector(q);
 const pageId = document.body.dataset.page || 'reminders';
 const isHome = pageId === 'home';
 const current = isHome ? homepage : solutions[pageId];
-const logo = '../research/media/logo.svg';
+const logo = 'research/media/logo.svg';
 const mark = 'art/mark.svg';
 const {route,link,siteNav,ids} = siteNavigation(pageId);
 

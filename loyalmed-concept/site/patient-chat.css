@@ -74,7 +74,7 @@
 /* The avatar itself travels. Its layout box stays with the answer at all times. */
 .chat-orb,.chat-orb span {
   position:absolute;inset:0;pointer-events:none;
-  background:url(art/chat-orb.webp) no-repeat 0 50% / 300% 100%
+  background:url(../art/chat-orb.webp) no-repeat 0 50% / 300% 100%
 }
 .chat-orb {z-index:2}
 .chat-orb span:first-child {background-position:50% 50%}

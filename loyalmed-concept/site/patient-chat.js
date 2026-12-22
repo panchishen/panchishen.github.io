@@ -14,9 +14,9 @@ function mountPatientChat(section,journey){
       <div class="chat-info">
         <p>${type(homepage.botLead)}</p>
         <ul class="messengers" aria-label="Где работает чат-бот">
-          <li><img width="30" height="30" src="../structure/media/network/max.svg" alt="">MAX</li>
-          <li><img width="30" height="30" src="../structure/media/network/telegram.svg" alt="">Telegram</li>
-          <li><img width="30" height="30" src="../structure/media/network/vk.png" alt="">VK</li>
+          <li><img width="30" height="30" src="structure/media/network/max.svg" alt="">MAX</li>
+          <li><img width="30" height="30" src="structure/media/network/telegram.svg" alt="">Telegram</li>
+          <li><img width="30" height="30" src="structure/media/network/vk.png" alt="">VK</li>
         </ul>
       </div>
     </div>

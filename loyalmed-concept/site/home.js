@@ -68,11 +68,11 @@ function renderHome() {
       <span class="play"><span class="start-video">${icon('play')}Смотреть видео</span><span class="duration">${duration}</span></span>
     </a>`;
   const profiles = founders.map(([file, name, description]) => `
-    <article><img src="../structure/media/company/${file}.jpg" width="373" height="560" alt="${type(name)}">
+    <article><img src="structure/media/company/${file}.jpg" width="373" height="560" alt="${type(name)}">
       <div><h3>${type(name)}</h3><p>${type(description)}</p></div></article>`);
   const documents = records.map(([file, title, number, action]) => `
-    <a href="../structure/media/company/${file}" target="_blank" rel="noopener noreferrer">
-      <img src="../structure/media/company/${file}" width="130" height="104" alt="">
+    <a href="structure/media/company/${file}" target="_blank" rel="noopener noreferrer">
+      <img src="structure/media/company/${file}" width="130" height="104" alt="">
       <div><h4>${type(title)}</h4><p>${type(number)}</p>
       <span class="watch">${type(action)} ${icon('arrow-up-right')}</span></div>
     </a>`);

@@ -43,7 +43,7 @@ function render(event){
   const current = sections.querySelector('a[href="#' + id + '"]');
   current.setAttribute('aria-current','page');
 
-  content.innerHTML = '<div class="overline"><a href="../index.html#homes">К презентации</a> / Схема страницы</div><h1>'+title+'</h1>';
+  content.innerHTML = '<div class="overline"><a href="index.html#homes">К презентации</a> / Схема страницы</div><h1>'+title+'</h1>';
   content.append(document.getElementById('text-'+id).content.cloneNode(true));
   const directory=content.querySelector('[data-systems]');
   if(directory)directory.textContent=systems.logos.map(([,name])=>name).join(' · ');

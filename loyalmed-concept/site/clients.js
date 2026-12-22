@@ -15,7 +15,7 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='map'}=
     const mark=document.createElement('span');
     const image=new Image();
     image.alt=type(name);
-    image.src=base+'../structure/media/clients/client-'+file;
+    image.src=base+'structure/media/clients/client-'+file;
     mark.style.width=width+'%';
     if(x||y)mark.style.translate=x+'% '+y+'%';
     mark.append(image);
