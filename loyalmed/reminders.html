@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru" class="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Подтверждение записи и напоминания · LoyalMed</title>
+  <meta name="description" content="Покажем, как пациент подтверждает визит и что в этот момент видит администратор.">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/reminders.css">
+  <script defer src="site.js"></script>
+  <script defer src="form.js"></script>
+</head>
+<body id="top" data-page="reminders" data-root="">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Главная LoyalMed"><img src="art/logo.svg" width="148" height="38" alt="LoyalMed"></a>
+      <button id="toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">Меню</button>
+      <nav id="nav" aria-label="Основное меню">
+        <details id="chooser">
+          <summary>Решения</summary>
+          <div class="menu"><a href="#top" aria-current="page">Подтверждение записи и напоминания</a>
+          <a href="reviews.html">Сбор отзывов после приёма</a>
+          <a href="bonuses.html">Бонусная программа для пациентов</a>
+          <a href="referrals.html">Реферальная программа</a>
+          <a href="account.html">Чат‑бот как личный кабинет пациента</a>
+          <a href="staff.html">Бонусы для сотрудников клиники</a>
+          <a href="campaigns.html">Триггерные рассылки</a></div>
+        </details>
+        <a href="integrations.html">Интеграции и запуск</a><a href="index.html#pricing">Стоимость</a><a href="index.html#voices">Отзывы клиник</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <button type="button" class="primary" aria-haspopup="dialog">Заказать демо</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="example">
+      <div class="wrap">
+        <div id="intro">
+          <p class="eyebrow"><svg class="motif-icon" data-motif="clinic" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="37" width="86" height="47" rx="5" fill="#CDEAFF"/><rect x="24" y="10" width="48" height="74" rx="6" fill="#145DCD"/><path d="M24 70H72V84H24Z" fill="#145DCD"/><path d="M39 84V63H57V84Z" fill="#FFF"/><path d="M48 23V45 M37 34H59" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50H15 M14 62H15 M81 50H82 M81 62H82" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>LoyalMed для частных клиник</p>
+          <h1>Подтверждение записи <em>и напоминания</em></h1>
+          <p class="lead">Пациент подтверждает визит в чат‑боте. Если система клиники поддерживает автоматическую смену статуса, администратор видит ответ прямо в расписании.</p>
+          <div class="actions">
+            <a class="primary" href="#demo">Заказать демо</a>
+            <a href="https://max.ru/id6450103896_2_bot" target="_blank" rel="noopener noreferrer">Открыть бота в MAX <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+          </div>
+        </div>
+        <figure id="scene" data-step="result"><div class="stage">
+    <video class="guide" poster="film/presenter.webp" width="720" height="720" muted playsinline preload="none" aria-hidden="true"></video>
+    <svg class="thread" aria-hidden="true"><path/><circle r="5.5"/></svg>
+    <div class="chat">
+      <div class="caption"><i><svg class="motif-icon" data-motif="chat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M33 12H79Q90 12 90 23V48Q90 59 79 59H78V71L59 59H33Q22 59 22 48V23Q22 12 33 12Z" fill="#CDEAFF"/><path d="M16 31H62Q73 31 73 42V64Q73 75 62 75H37L18 87V75H16Q6 75 6 65V42Q6 31 16 31Z" fill="#145DCD"/><circle cx="26.5" cy="53" r="3.8" fill="#FFF"/><circle cx="39.5" cy="53" r="3.8" fill="#FFF"/><circle cx="52.5" cy="53" r="3.8" fill="#FFF"/></svg></i>Чат‑бот клиники</div>
+      <p>Завтра в <strong>10:30</strong> у вас приём. Подтвердите, пожалуйста, что придёте.</p>
+      <button type="button" class="answer" aria-label="Пациент нажимает «Подтвердить». Показать ответ">
+        Подтвердить<i class="tap" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="record">
+      <div class="caption"><svg class="motif-icon" data-motif="reminders" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="17" width="76" height="68" rx="10" fill="#CDEAFF"/><path d="M9 34V26Q9 17 18 17H76Q85 17 85 26V34Z" fill="#145DCD"/><path d="M27 10V23 M67 10V23" fill="none" stroke="#143F88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 51H30 M43 51H50 M23 67H30" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="69" r="19" fill="#FFF"/><circle cx="70" cy="69" r="15" fill="#145DCD"/><path d="M63 69l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Расписание клиники</div>
+      <div class="slot"><div class="time">Завтра<span>10:30</span></div>
+      <strong id="result" role="status" aria-atomic="true"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Запись подтверждена в МИС</span></strong></div>
+    </div>
+    </div>
+    <figcaption>Пример подтверждения</figcaption>
+    <template data-status="waiting"><svg class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 6v6h4" /></svg><span>Пациент ещё не ответил</span></template><template data-status="pending"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg><span>Пациент ответил</span></template><template data-status="result"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Запись подтверждена в МИС</span></template></figure>
+      </div>
+    </section>
+    <section id="messages"><div class="wrap">
+      <h2>Пример напоминаний о приёме <em>в 10:30</em></h2><ol><li><div aria-hidden="true" class="motif"><svg class="motif-icon" data-motif="reminders" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="17" width="76" height="68" rx="10" fill="#CDEAFF"/><path d="M9 34V26Q9 17 18 17H76Q85 17 85 26V34Z" fill="#145DCD"/><path d="M27 10V23 M67 10V23" fill="none" stroke="#143F88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 51H30 M43 51H50 M23 67H30" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="69" r="19" fill="#FFF"/><circle cx="70" cy="69" r="15" fill="#145DCD"/><path d="M63 69l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>10:30</strong></div>
+          <div class="copy"><h3>После записи</h3><p>Чат‑бот сообщает пациенту дату и время визита.</p></div></li><li><div aria-hidden="true" class="motif"><svg class="motif-icon" data-motif="reply" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M17 12H79Q89 12 89 22V61Q89 71 79 71H45L22 85V71H17Q7 71 7 61V22Q7 12 17 12Z" fill="#CDEAFF"/><path d="M26 40L42 55L69 28" fill="none" stroke="#145DCD" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="copy"><h3>За день до приёма</h3><p>Пациент получает напоминание с двумя кнопками — «Подтвердить» и «Перенести».</p></div></li><li><div aria-hidden="true" class="motif"><svg class="motif-icon" data-motif="clock" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="41" fill="#CDEAFF"/><path d="M48 7A41 41 0 0 1 89 48H48Z" fill="#53B6EF"/><path d="M48 22V48L64 58" fill="none" stroke="#145DCD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="48" r="6" fill="#145DCD"/></svg><strong>8:30</strong></div>
+          <div class="copy"><h3>В день приёма</h3><p>За два часа до визита, в 8:30, чат‑бот присылает второе напоминание.</p></div></li></ol>
+    </div></section>
+    <section id="launch"><div class="wrap">
+      <div class="need"><h2>Что нужно для запуска</h2><p class="lead">Для подтверждения записи важно проверить, может ли LoyalMed менять статус визита в вашей версии МИС.</p></div>
+      <div class="scheme" role="img" aria-label="LoyalMed связывает медицинскую информационную систему клиники и чат-бот пациента">
+    <div><i><svg class="motif-icon" data-motif="clinic" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="37" width="86" height="47" rx="5" fill="#CDEAFF"/><rect x="24" y="10" width="48" height="74" rx="6" fill="#145DCD"/><path d="M24 70H72V84H24Z" fill="#145DCD"/><path d="M39 84V63H57V84Z" fill="#FFF"/><path d="M48 23V45 M37 34H59" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50H15 M14 62H15 M81 50H82 M81 62H82" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>МИС</div>
+    <span><svg class="lucide lucide-arrow-right-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg></span>
+    <img src="art/mark.svg" alt="LoyalMed">
+    <span><svg class="lucide lucide-arrow-right-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg></span>
+    <div><i><svg class="motif-icon" data-motif="chat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M33 12H79Q90 12 90 23V48Q90 59 79 59H78V71L59 59H33Q22 59 22 48V23Q22 12 33 12Z" fill="#CDEAFF"/><path d="M16 31H62Q73 31 73 42V64Q73 75 62 75H37L18 87V75H16Q6 75 6 65V42Q6 31 16 31Z" fill="#145DCD"/><circle cx="26.5" cy="53" r="3.8" fill="#FFF"/><circle cx="39.5" cy="53" r="3.8" fill="#FFF"/><circle cx="52.5" cy="53" r="3.8" fill="#FFF"/></svg></i>Чат‑бот</div></div>
+      <div class="conditions"><ol><li><div class="key" aria-hidden="true"><svg class="motif-icon" data-motif="clinic" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="37" width="86" height="47" rx="5" fill="#CDEAFF"/><rect x="24" y="10" width="48" height="74" rx="6" fill="#145DCD"/><path d="M24 70H72V84H24Z" fill="#145DCD"/><path d="M39 84V63H57V84Z" fill="#FFF"/><path d="M48 23V45 M37 34H59" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50H15 M14 62H15 M81 50H82 M81 62H82" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Подключить LoyalMed к МИС</h3><p>Для работы LoyalMed нужна медицинская информационная система (МИС) клиники. Укажите её название в заявке, если хотите обсудить совместимость.</p></div></li><li><div class="key" aria-hidden="true"><svg class="motif-icon" data-motif="chat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M33 12H79Q90 12 90 23V48Q90 59 79 59H78V71L59 59H33Q22 59 22 48V23Q22 12 33 12Z" fill="#CDEAFF"/><path d="M16 31H62Q73 31 73 42V64Q73 75 62 75H37L18 87V75H16Q6 75 6 65V42Q6 31 16 31Z" fill="#145DCD"/><circle cx="26.5" cy="53" r="3.8" fill="#FFF"/><circle cx="39.5" cy="53" r="3.8" fill="#FFF"/><circle cx="52.5" cy="53" r="3.8" fill="#FFF"/></svg></div><div><h3>Пригласить пациентов в чат‑бот</h3><p>Пациент сам подключает чат‑бота в MAX, Telegram или VK. Только после этого он сможет получать сообщения от клиники.</p></div></li></ol>
+        <a href="integrations.html">Интеграции и запуск</a>
+      </div>
+    </div></section>
+    <section class="wrap" id="faq">
+      <h2>Вопросы о подключении и работе сервиса</h2>
+      <div>
+        <details>
+          <summary><span>Что делать, если пациент не подключил чат‑бота?</span><span class="disclosure" aria-hidden="true"><span>Показать</span><span>Скрыть</span></span></summary>
+          <p>До подключения напоминания в чат не придут. Администратор может напомнить о визите привычным способом, например по телефону.</p>
+        </details>
+        <details>
+          <summary><span>Можно ли попросить перенести визит?</span><span class="disclosure" aria-hidden="true"><span>Показать</span><span>Скрыть</span></span></summary>
+          <p>Да. Пациент нажимает «Перенести» в напоминании. На демо обсудим, как клиника получит запрос и кто согласует с пациентом новое время.</p>
+        </details>
+        <details>
+          <summary><span>Какие ещё сообщения может получить пациент?</span><span class="disclosure" aria-hidden="true"><span>Показать</span><span>Скрыть</span></span></summary>
+          <p>Чат‑бот может написать пациенту при входе в клинику, после приёма попросить оценить визит, а после оплаты сообщить о начисленных баллах. Набор сообщений зависит от МИС и настроек клиники.</p>
+        </details>
+        <details>
+          <summary><span>Сколько стоит LoyalMed?</span><span class="disclosure" aria-hidden="true"><span>Показать</span><span>Скрыть</span></span></summary>
+          <p>Интеграция с МИС стоит 75 000–150 000 ₽. Абонентская плата за всю систему после запуска — от 15 000 ₽. Триггерные рассылки оплачиваются отдельно.</p>
+        </details></div>
+    </section>
+    <section id="demo" class="band" aria-labelledby="formTitle">
+    <div class="wrap">
+      <div class="invitation">
+        <h2 tabindex="-1" id="formTitle">Заказать демо</h2>
+        <p class="lead">Покажем, как пациент подтверждает визит и что в этот момент видит администратор.</p>
+        <p class="after-request">Оставьте номер телефона. Специалист LoyalMed напишет вам в мессенджере, пришлёт презентацию в PDF и предложит показать сервис по видеосвязи.</p>
+      </div>
+      <div class="sheet" data-form="inline" aria-busy="true">
+        <p role="status">Загружаем форму…</p>
+        <noscript>Включите JavaScript или напишите на <a href="mailto:info@loyalmed.ru">info@loyalmed.ru</a>.</noscript>
+      </div>
+    </div>
+  </section>
+    <section class="wrap" id="related">
+      <h2>Что ещё умеет чат‑бот</h2>
+      <div class="cards"><a href="reviews.html">
+        <div><h3>Сбор отзывов после приёма</h3><p>Пациент оценивает приём в чат‑боте. Если оценка низкая, администратор получает уведомление.</p></div></a><a href="bonuses.html">
+        <div><h3>Бонусная программа для пациентов</h3><p>После оплаты чат‑бот сообщает пациенту, сколько баллов ему начислили.</p></div></a></div>
+    </section>
+    
+  </main>
+  <footer>
+    <div class="wrap" id="end">
+      <div class="columns">
+        <div><a href="index.html" aria-label="Главная LoyalMed"><img src="art/logo.svg" width="136" height="35" alt="LoyalMed"></a><a href="mailto:info@loyalmed.ru">info@loyalmed.ru</a></div>
+        <div><strong>Решения</strong><a href="#top" aria-current="page">Подтверждение записи и напоминания</a>
+          <a href="reviews.html">Сбор отзывов после приёма</a>
+          <a href="bonuses.html">Бонусная программа для пациентов</a>
+          <a href="referrals.html">Реферальная программа</a>
+          <a href="account.html">Чат‑бот как личный кабинет пациента</a>
+          <a href="staff.html">Бонусы для сотрудников клиники</a>
+          <a href="campaigns.html">Триггерные рассылки</a></div>
+        <div><strong>LoyalMed</strong><a href="index.html">Главная</a><a href="integrations.html">Интеграции и запуск</a><a href="index.html#pricing">Стоимость</a><a href="index.html#voices">Отзывы клиник</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+          <a href="https://loyalmed.ru/documents" target="_blank" rel="noopener noreferrer">Документация <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a><a href="https://loyalmed.ru/blog" target="_blank" rel="noopener noreferrer">Блог <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+      </div>
+      <div class="legal"><span>ООО «Лоялмед» · ИНН 6450103896</span>
+        <a href="https://loyalmed.ru/politika-v-otnoshenii-obrabotki-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+        <a href="https://loyalmed.ru/soglasiye-na-obrabotku-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+        <span class="credit">Разработка сайта — <a href="https://www.alkon.pro/" target="_blank" rel="noopener noreferrer">«Алькон» <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

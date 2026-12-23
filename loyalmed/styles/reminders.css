@@ -1,0 +1,417 @@
+/* Only new-tab links carry a directional cue. The label stays still on hover. */
+:root {
+  --ease-out:cubic-bezier(.22,.68,.26,1);
+  --ease-reveal:cubic-bezier(.26,.16,.20,1);
+  --ease-surface:cubic-bezier(.23,.36,.19,1);
+  --control-time:180ms;
+  --control-ease:var(--control-time) var(--ease-out);
+  --control-color:background-color var(--control-ease),color var(--control-ease),border-color var(--control-ease);
+}
+:where(button,a,summary) {touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) :where(button,a,summary,input) {
+    transition:var(--control-color),translate var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(.primary,button.expand,.bot-link,.task-links a,.cards a,.clip,.frame) {
+    transition:var(--control-color),translate var(--control-ease),box-shadow var(--control-ease);
+  }
+  :root:not([data-keyboard]) :where(
+    button:not(.frame),.detail-link,.primary,.actions a,.bot-link,.voices-link,.underlined,.company-links a,.conditions a,
+    .map-link a,.records a,.legal a,.task-links a,.cards a,.clip,nav .last,.open,.pages a,summary,
+    .head .source,.fontrow .source,footer a:has(.direction),.board-top>a,.study-links a
+  ):not(:disabled):active {
+    translate:0 1px;
+    transition-duration:90ms;
+  }
+  :root:not([data-keyboard]) a[target="_blank"] .lucide {transition:transform var(--control-ease)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root:not([data-keyboard]) a[target="_blank"]:hover .lucide-arrow-up-right {transform:translate(2px,-2px)}
+}
+
+
+:where(.cards,.task-links) a {position:relative}
+@media (hover:hover) and (pointer:fine) {
+  .primary:not(:disabled):hover {background:var(--hover);box-shadow:0 7px 21px #09279c2b}
+  .warm .primary:not(:disabled):hover {box-shadow:0 6px 0 #154ba9}
+  .warm .bar .primary:not(:disabled):hover {box-shadow:0 3px 0 #154ba9}
+  #toggle:hover {background:var(--wash);color:var(--accent)}
+  .warm .task-links a:hover {color:var(--ink);box-shadow:0 5px 0 #e7b08d}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root.warm:not([data-keyboard]) .primary:not(:disabled):active {box-shadow:0 1px 0 #154ba9}
+  :root:not([data-keyboard]) :is(.menu,dialog[open],.success:not([hidden]),#faq details[open] p) {
+    transition:transform 320ms var(--ease-surface),opacity 320ms var(--ease-surface);
+    @starting-style {opacity:0;transform:translateY(-5px) scale(.98)}
+  }
+  .menu {transform-origin:64px top}
+  :root:not([data-keyboard]) dialog[open] {
+    transition-duration:360ms;
+    @starting-style {transform:translateY(9px) scale(.97)}
+  }
+  :root:not([data-keyboard]) dialog[open]::backdrop {
+    transition:opacity 310ms var(--ease-surface);
+    @starting-style {opacity:0}
+  }
+  :root:not([data-keyboard]) :is(#faq details[open] p,.success:not([hidden])) {
+    transform-origin:top left;
+    @starting-style {transform:translateY(-6px)}
+  }
+  /* The native details element keeps focus, keyboard handling and its no-motion fallback. */
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    :root:not([data-keyboard]) #faq details::details-content {
+      interpolate-size:allow-keywords;height:0;overflow:clip;
+      transition:height 310ms var(--ease-surface),content-visibility 310ms allow-discrete;
+    }
+    :root:not([data-keyboard]) #faq details[open]::details-content {height:auto}
+  }
+  @media(max-width:1160px){
+    :root:not([data-keyboard]) #toggle[aria-expanded=true]+nav {
+      transform-origin:94% top;transition:opacity 295ms var(--ease-surface),transform 320ms var(--ease-surface);
+      @starting-style {opacity:0;transform:translateY(-8px) scale(.98)}
+    }
+    :root:not([data-keyboard]) .menu {
+      @starting-style {transform:none;opacity:1}
+    }
+  }
+}
+/* One pass per illustration. The copy is not part of the animation sequence. */
+@media (prefers-reduced-motion:no-preference) {
+  .scheme.in-view {--travel:530ms;--through:805ms;--arrive:1350ms}
+  .scheme.in-view span:before {animation:extend-line var(--travel) 130ms var(--ease-out) backwards}
+  .scheme.in-view span:after {
+    content:"";position:absolute;inset:calc(50% - 6px) 0 auto;height:12px;opacity:0;pointer-events:none;
+    background:radial-gradient(circle,#ffb331 0 3px,#c98327 3px 4px,transparent 4.5px);
+    animation:relay var(--travel) 130ms cubic-bezier(.33,.14,.67,.91)
+  }
+  .warm .scheme.in-view span:after {background:radial-gradient(circle,#1261d6 0 4px,white 4px 5px,transparent 5.5px)}
+  .scheme.in-view span:last-of-type:before,.scheme.in-view span:last-of-type:after {animation-delay:var(--through)}
+  .scheme.in-view div:first-child i {animation:acknowledge 490ms var(--ease-surface)}
+  .scheme.in-view img {animation:acknowledge 510ms calc(var(--through) - 145ms) var(--ease-surface)}
+  .scheme.in-view div:last-child i {animation:acknowledge 580ms calc(var(--arrive) - 80ms) var(--ease-surface)}
+  .warm .scheme.in-view div i {animation-name:swing}
+  .scheme.in-view i,.motif .illustration {transform-origin:center}
+  .scheme.in-view span svg {z-index:1}
+  .warm #messages li.in-view .motif:before {animation:twinkle 880ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .lucide-calendar-check {animation:acknowledge 570ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .notification i {animation:badge 540ms calc(var(--cue) + 145ms) var(--ease-surface) backwards}
+  #messages li.in-view .clock i {animation:minute 880ms var(--cue) var(--ease-surface)}
+  #messages li.in-view .clock b {animation:hour 880ms var(--cue) var(--ease-surface)}
+}
+@keyframes extend-line {from {transform:scaleX(.06);opacity:.2}}
+@keyframes relay {from {transform:translateX(-50%)} 12%,88% {opacity:1} to {transform:translateX(50%)}}
+@keyframes acknowledge {0% {transform:scale(.94)} 35% {transform:scale(1.09)}}
+@keyframes swing {0% {transform:rotate(-9deg) scale(.93)} 42% {transform:rotate(5deg) scale(1.05)}}
+@keyframes twinkle {from {transform:rotate(-35deg) scale(.9);opacity:.12} 42% {transform:rotate(9deg) scale(1.22)}}
+@keyframes badge {from {opacity:0;transform:translateY(6px) scale(.92)} 48% {transform:scale(1.13)}}
+
+:root {
+  --ink:#14294a;
+  --text:#364967;
+  --muted:#516582;
+  --line:#dae5f2;
+  --edge:#8396b1;
+  --paper:#fff;
+  --mast:var(--paper);
+  --wash:#edf5ff;
+  --accent:#1261d6;
+  --cta:var(--accent);
+  --hover:#0d51ba;
+  --pressed:#0d4299;
+  --stroke:2;
+  --weight:695;
+  --corner:20px;
+  --button:12px;
+  --input:10px;
+}
+.mast {backdrop-filter:none}
+.mast.is-retracted {transform:translateY(-100%)}
+@media(prefers-reduced-motion:no-preference) {
+  .mast {transition:transform 340ms var(--ease-out)}
+  .mast.is-retracted {transition:transform 300ms cubic-bezier(.4,0,.24,1)}
+  :root[data-keyboard] .mast:focus-within {transition:none}
+}
+#toggle,.dismiss {height:44px;flex:none;border-radius:var(--button);font-size:14px;font-weight:580;white-space:nowrap}
+#toggle[aria-expanded=true],.dismiss {color:var(--accent);background:var(--wash)}
+.menu a {border-radius:var(--input)}
+
+/* Filled, outlined and quiet actions share the same press and arrow timings. */
+:is(.primary,.bot-link,.expand,.actions a,#toggle,.dismiss) {
+  -webkit-tap-highlight-color:transparent
+}
+#top .primary {
+  background:var(--cta);color:white;box-shadow:none;
+  min-height:54px;padding-inline:26px;gap:12px
+}
+#top .bar .primary,#top .bot-link,#top .expand {
+  background:var(--paper);color:var(--accent);border:1px solid var(--accent);
+  font-weight:600;justify-content:center;text-align:center
+}
+#top .bar .primary {min-height:44px;padding-inline:20px}
+#intro .actions {gap:14px;font-size:16px}
+#intro .actions a {gap:10px;justify-content:center;font-size:inherit;font-weight:600}
+#intro .actions a:last-child {
+  padding:10px 22px;min-height:54px;
+  color:var(--accent);background:var(--wash);border-radius:var(--button);text-decoration:none
+}
+.expand {margin-top:30px}
+#top .primary:disabled {background:var(--muted);opacity:1}
+.play {color:var(--accent);box-shadow:none}
+@media (hover:hover) and (pointer:fine) {
+  #top .primary:not(:disabled):hover {background:var(--hover)}
+  #top .bar .primary:not(:disabled):hover,#top .expand:hover,#top .bot-link:hover {
+    color:var(--hover);border-color:var(--hover);background:var(--wash)
+  }
+  #intro .actions a:last-child:hover,.dismiss:hover {background:#dcecff;color:var(--hover)}
+  #top .cards a:hover {
+    color:var(--accent);background:var(--wash);border-color:var(--accent);box-shadow:none
+  }
+}
+#top .primary:not(:disabled):active {background:var(--pressed)}
+#top .bar .primary:not(:disabled):active,#intro .actions a:last-child:active,
+#top .expand:active,#top .bot-link:active,#toggle:active,.dismiss:active {
+  color:var(--pressed);background:#d2e6ff;border-color:var(--pressed)
+}
+
+/* Keep the warm underline. */
+#intro h1 em {position:relative;width:fit-content}
+#intro h1 em:after {
+  content:"";position:absolute;width:93%;left:5%;top:96%;height:.18em;
+  border-radius:50%;border-top:.078em solid #ff9274;transform:rotate(-1.5deg)
+}
+#intro .lead {margin-top:30px}
+
+.screen-text {position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden;padding:0}
+main>section {padding-block:calc(var(--pad)*.63)}
+.hero {padding:clamp(35px,3.8vw,66px) 0}
+#intro h1 {font-size:clamp(38px,3.82vw,55px);line-height:1.07;text-wrap:balance}
+#intro h1 em {display:block}
+#intro .lead {max-width:45ch}
+#intro .actions {flex-direction:row}
+.hero .wrap {grid-template-columns:47% 53%;gap:0}
+.key {color:var(--accent);height:52px;width:52px}
+#launch .wrap {gap:36px 6%}
+.scheme {align-self:center}
+.scheme i {border-radius:24px;color:var(--accent);background:none;margin-bottom:13px}
+.scheme div {color:var(--ink)}
+.scheme span,.scheme img {margin-top:-30px}
+.conditions li {gap:18px}
+.conditions a {margin-left:70px;color:var(--accent)}
+#demo .wrap {align-items:center;grid-template-columns:41% 52%}
+#demo .sheet {border:1px solid var(--line);box-shadow:0 12px 40px #1e46780a}
+#demo .invitation .lead {font-weight:550}
+#demo .after-request {max-width:42ch}
+#demo .guide-art {position:relative;pointer-events:none}
+#demo .invitation .guide-art {max-width:325px;width:74%;margin:26px auto 0}
+#demo .guide-art video {display:block;width:100%;height:auto}
+#demo[data-portrait=presenter] .guide-art video {mask-image:linear-gradient(black 88%,transparent)}
+
+/* The phone portrait shares the lower edge of the section with the divider. */
+#demo[data-portrait=assistant] {padding-bottom:0}
+#demo .wrap>.guide-art {
+  width:min(82%,var(--portrait-size,352px));
+  align-self:end;margin:var(--stack-gap,26px) auto 0
+}
+@media(min-width:941px){
+  #demo[data-portrait=assistant] .wrap {grid-template-rows:auto 1fr;align-items:start}
+  #demo[data-portrait=assistant] .sheet {
+    grid-area:1/2/3/3;align-self:center;margin-bottom:var(--stack-gap,28px)
+  }
+}
+
+.guide-hand {position:absolute;inset:0}
+.guide-hand img {position:absolute;width:27%;top:23%;left:66%;filter:drop-shadow(0 10px 12px #00aaff47)}
+form .primary {width:100%}
+@media(min-width:941px) and (max-width:1100px){
+  #intro h1 {font-size:3.85vw}
+  #intro .lead {font-size:17px}
+  #intro .actions {font-size:15px;gap:8px}
+  #intro .actions a:last-child,#intro .actions a.primary {padding-inline:16px}
+}
+@media(max-width:940px){
+  #demo .wrap {grid-template-columns:1fr}
+  #demo .wrap>.guide-art {width:min(70%,264px);margin-top:0}
+  #demo[data-portrait=presenter] .invitation {
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,26vw,184px);
+    column-gap:20px;align-items:center
+  }
+  #demo .invitation .guide-art {width:100%;margin:0;grid-column:2;grid-row:1/4;scale:-1 1}
+  .guide-hand>* {scale:-1 1}
+  #demo .invitation :is(h2,.lead,.after-request) {grid-column:1}
+  #launch .wrap {gap:var(--gap)}
+  .hero {padding-block:40px 12px}
+  .hero .wrap {display:block}
+  #intro h1 {font-size:clamp(36px,6.6vw,52px);max-width:21ch;margin-inline:auto}
+  #intro h1 em {margin-inline:auto}
+  #intro .lead {margin:24px auto 0;max-width:58ch;text-wrap:balance}
+  .scheme i {width:60px;height:60px}
+}
+@media(max-width:700px){
+  :root {--corner:16px;--button:10px}
+  #top .bar .primary {padding-inline:13px}
+  .hero {padding-block:26px 8px}
+  #intro h1 {font-size:clamp(25px,7.8vw,38px)}
+  #intro .actions {font-size:15px;gap:10px}
+  #intro .actions a.primary,#intro .actions a:last-child {width:auto;min-width:0;min-height:48px;font-size:15px;padding-inline:16px}
+  #intro .lead {margin-top:19px;font-size:16px;line-height:1.42;text-wrap:pretty}
+  .conditions li {display:block}
+  .conditions a {margin-left:0}
+  .key {margin-bottom:14px}
+  #demo .sheet {border:0;padding:0;box-shadow:none}
+}
+@media(max-width:600px){
+  #demo[data-portrait=presenter] .invitation {grid-template-columns:minmax(0,1fr) min(27vw,140px);column-gap:12px}
+  #demo .invitation .guide-art {grid-row:1}
+  #demo .invitation :is(.lead,.after-request) {grid-column:1/-1}
+}
+@media(max-width:350px){
+  #demo[data-portrait=presenter] .invitation {grid-template-columns:minmax(0,1fr) 25vw;column-gap:8px}
+  #demo #formTitle {font-size:clamp(25px,7.8vw,27px)}
+}
+@media(max-width:560px){
+  #intro .actions a.primary,#intro .actions a:last-child {gap:7px;padding-inline:13px;font-size:14px}
+}
+@media(max-width:380px) {
+  #top .bar .primary {padding-inline:9px}
+  .bot-link {padding-inline:15px}
+  #intro .actions {gap:6px}
+  #intro .actions a.primary,#intro .actions a:last-child {gap:4px;padding-inline:10px}
+}
+@media(max-width:340px){
+  #intro .actions a.primary,#intro .actions a:last-child {font-size:13px;padding-inline:8px}
+}
+
+/* Keep the illustrations separate from navigation arrows and controls. */
+.motif-icon {display:block;flex:none;overflow:visible}
+.menu a {min-height:44px;padding:10px 12px}
+.eyebrow .motif-icon,#plans h2 .motif-icon {width:1.55em;height:1.55em}
+.scheme i .motif-icon {width:100%;height:auto}
+.key .motif-icon {width:100%;height:auto}
+.movie video,.stage>.guide {pointer-events:none;background:#fff}
+
+/* The presenter and the two live DOM controls share one stage. */
+#example .wrap {grid-template-columns:46% 52%;gap:2%}
+#intro h1 em {margin-top:.04em}
+.stage {height:81cqw}
+.stage>.guide {width:73%;height:auto;left:-3%;top:1%;
+ mask-image:linear-gradient(transparent,black 3%,black 88%,transparent),linear-gradient(to right,transparent,black 3%,black 97%,transparent);
+ mask-composite:intersect}
+.chat,.record {font-size:clamp(15px,2.52cqw,19px);border:1px solid #d5e6f988;
+ border-radius:4cqw;padding:3.1cqw 3.5cqw;background:#ffffffef;
+ box-shadow:0 12px 40px #063c8a14,0 2px 6px #062e6608;backdrop-filter:blur(16px)}
+.chat {right:0;top:3%;width:48%;border-radius:4cqw 4cqw 4cqw .8cqw;background:linear-gradient(132deg,#f3fbffed,#dcefffee);transform-origin:5% 90%}
+.record {right:6%;bottom:3%;width:59%}
+.caption i {background:none;color:var(--accent)}
+.answer {background:var(--accent);min-height:44px}
+.answer:hover {background:var(--hover)}
+.record .caption svg {color:var(--accent)}
+.slot {margin-top:1.9cqw;gap:2.5cqw}
+#result {background:#f1f5fa;border-radius:2.5cqw;min-height:3.8em;padding:.6em .8em;flex:1}
+[data-step=result] #result {color:#0d51b3;background:#e1f4ff}
+.thread {stroke:#4391ea}
+.thread circle {fill:var(--accent)}
+#scene figcaption {margin:8px auto 0;width:fit-content}
+#scene.film-paused .stage * {animation-play-state:paused!important}
+#messages h2,#related h2 {text-align:center;max-width:16em;margin:auto}
+#messages ol {gap:22px}
+#messages li {padding:24px clamp(21px,2.2vw,34px) 36px;border-radius:26px;background:#f2f7ff;text-align:left}
+.motif {height:8em;justify-content:flex-start;margin-bottom:16px}
+.motif .motif-icon {width:5.7em;height:5.7em}
+.motif strong {color:#355779}
+#scene .caption .motif-icon {width:max(4.6cqw,20px);height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  #messages li.in-view .motif-icon {animation:badge .68s var(--cue) var(--ease-surface)}
+}
+#faq {border-block:1px solid var(--line);margin-block:calc(var(--pad)*.45)}
+#related {padding-top:calc(var(--pad)*.5)}
+#demo[data-portrait=assistant]+#related {border-top:1px solid var(--line)}
+.cards a>div {flex:1}
+@media(min-width:941px) and (max-width:1160px){
+  .stage {height:92cqw}
+  .chat {top:0;width:51%}
+  .record {width:68%;right:3%}
+  .stage>.guide {width:74%;top:8%;left:-6%}
+}
+@media(max-width:940px){
+  #intro .lead {max-width:52ch}
+  #messages ol {gap:12px}
+  #messages li {padding:18px}
+}
+@media(max-width:700px){
+  #messages h2,#related h2 {text-align:left;max-width:none}
+  #messages li {padding:20px 24px 24px}
+  #messages li .motif {height:6em;margin-bottom:13px}
+  .chat,.record {font-size:max(14px,3cqw);padding:3.4cqw}
+  .stage {height:94cqw}
+  .stage>.guide {width:75%;left:-6%;top:10%}
+  .chat {width:54%;top:1%}
+  .record {right:2%;width:70%;bottom:2%}
+}
+@media(max-width:480px){
+  #intro .actions {gap:7px;margin-top:18px}
+  #intro .actions a.primary,#intro .actions a:last-child {font-size:14px;padding-inline:10px;gap:6px;min-height:46px}
+  .stage {height:calc(71cqw + 128px)}
+  .stage>.guide {width:78%;left:-5.5%;top:13%}
+  .chat {width:58%}
+  .record {right:1%;width:84%}
+  .chat p {margin-block:10px}
+  .caption {gap:6px}
+  .caption i {width:21px;height:21px;flex:none}
+  .caption svg {width:16px;height:16px}
+  .answer {border-radius:9px}
+}
+@media(max-width:380px){
+  #intro .actions a.primary,#intro .actions a:last-child {font-size:13px;padding-inline:9px;gap:4px}
+}
+@media(max-width:359px){
+  #scene figcaption {gap:0}
+  .chat {width:62%}
+  .record {width:92%}
+  .stage {height:calc(71cqw + 158px)}
+  .stage>.guide {width:74%;top:16%}
+  .chat .caption i {display:none}
+}
+
+/* Keep the document link and checkbox independent. */
+.check {color:var(--accent)}
+.check a {text-decoration-color:currentColor;text-decoration-thickness:1px}
+.check a:hover {color:var(--hover)}
+form label span {color:var(--ink);font-weight:500}
+@media (forced-colors:none) {
+  input[type=checkbox] {
+    appearance:none;display:grid;place-items:center;
+    border:1px solid var(--edge);border-radius:5px;background:var(--surface);
+  }
+  input[type=checkbox]:checked {background:var(--accent);border-color:var(--accent)}
+  input[type=checkbox]:checked::after {
+    content:"";width:9px;height:5px;margin-top:-3px;
+    transform:rotate(-45deg);border:solid white;border-width:0 0 2px 2px;
+  }
+}
+input[aria-invalid=true]:focus-visible {outline:2px solid var(--error);outline-offset:2px}
+#demo .sheet,.modal-form .sheet,form>div {min-width:0}
+form button[type=submit] {gap:8px;flex-wrap:wrap}
+form button[type=submit] small {font-size:13px;font-weight:470;line-height:1.25}
+form button[type=submit] small::before {content:"·";margin-right:8px}
+form[aria-busy=true] input {cursor:wait}
+form :is(input,button) {scroll-margin-block:14px}
+.form-retry {color:var(--accent);font-weight:600;min-height:44px}
+.form-retry:hover {text-decoration:underline}
+#demo .sheet[aria-busy=true] {min-height:340px}
+@media (max-width:480px) {
+  #demo .sheet[aria-busy=true] {min-height:395px}
+  form .primary[type=submit] {padding-inline:10px;font-size:15px;gap:6px}
+  form button[type=submit] small::before {margin-right:6px}
+}
+@media (max-width:360px) {
+  form .primary[type=submit] {font-size:14px}
+  form button[type=submit] small {font-size:12px}
+}
+@media (max-height:430px) {
+  dialog {max-height:calc(100dvh - 10px);scroll-padding-top:68px}
+  .modal-body .modal-head {padding-block:3px}
+  .modal-body .modal-head h2 {font-size:22px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important}
+}

@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ru" class="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Чат‑бот и программа лояльности для частных клиник · LoyalMed</title>
+  <meta name="description" content="Покажем, как пациент подтверждает запись, оставляет отзыв и проверяет бонусы в чат‑боте.">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <script defer src="site.js"></script>
+  <script defer src="form.js"></script>
+</head>
+<body id="top" data-page="home" data-root="">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Главная LoyalMed"><img src="art/logo.svg" width="148" height="38" alt="LoyalMed"></a>
+      <button id="toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">Меню</button>
+      <nav id="nav" aria-label="Основное меню">
+        <details id="chooser">
+          <summary>Решения</summary>
+          <div class="menu"><a href="reminders.html">Подтверждение записи и напоминания</a>
+          <a href="reviews.html">Сбор отзывов после приёма</a>
+          <a href="bonuses.html">Бонусная программа для пациентов</a>
+          <a href="referrals.html">Реферальная программа</a>
+          <a href="account.html">Чат‑бот как личный кабинет пациента</a>
+          <a href="staff.html">Бонусы для сотрудников клиники</a>
+          <a href="campaigns.html">Триггерные рассылки</a></div>
+        </details>
+        <a href="integrations.html">Интеграции и запуск</a><a href="#pricing">Стоимость</a><a href="#voices">Отзывы клиник</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <button type="button" class="primary" aria-haspopup="dialog">Заказать демо</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="start">
+      <div class="wrap">
+        <div id="intro">
+          <h1>Чат‑бот и программа лояльности <em>для частных клиник</em></h1>
+          <p class="lead">LoyalMed подключается к МИС клиники, напоминает пациентам о визитах, собирает отзывы и начисляет баллы по вашим правилам.</p>
+          <div class="actions">
+            <a href="#demo" class="primary">Заказать демо</a>
+            <a href="#tasks">Возможности</a>
+          </div>
+        </div>
+        <figure class="movie" id="showcase" data-shot="hero">
+          <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+          <figcaption class="screen-text">Пациент подтверждает визит на 10:30 в чате. После приёма бот просит оценить визит, а после оплаты сообщает о начислении баллов.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="tasks" aria-labelledby="feature-heading"><div class="wrap"><h2 id="feature-heading">Возможности LoyalMed</h2>
+    <div role="tablist" aria-labelledby="feature-heading" class="feature-tabs"><button id="tab-reminders" type="button" role="tab" aria-controls="feature-panel" aria-selected="true" tabindex="0">Запись</button><button id="tab-reviews" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Отзывы</button><button id="tab-bonuses" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Бонусы</button><button id="tab-referrals" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Рекомендации</button><button id="tab-account" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Личный кабинет</button><button id="tab-staff" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Сотрудники</button><button id="tab-campaigns" type="button" role="tab" aria-controls="feature-panel" aria-selected="false" tabindex="-1">Рассылки</button></div>
+    <div role="tabpanel" class="feature-panel" id="feature-panel" tabindex="0" aria-labelledby="tab-reminders">
+      <div class="feature-copy">
+        <h3>Получайте подтверждение визита в расписании</h3><p>Пациент отвечает на напоминание в чате. Администратор видит ответ в расписании, если МИС клиники поддерживает смену статуса.</p>
+        <a class="detail-link" href="reminders.html">Как работает подтверждение</a>
+      </div>
+      <figure class="movie" data-shot="reminders">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Пациент подтверждает завтрашний приём в 10:30. В расписании клиники у этой записи появляется отметка о подтверждении.</figcaption></figure>
+    </div>
+    <template data-panel="reviews"><div class="feature-copy">
+        <h3>Узнайте, как прошёл приём</h3><p>При оценке 9 или 10 чат‑бот предложит пациенту оставить отзыв. Если оценка низкая, администратор получит уведомление и сможет связаться с пациентом.</p>
+        <a class="detail-link" href="reviews.html">Как собирать отзывы</a>
+      </div>
+      <figure class="movie" data-shot="reviews">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">После приёма пациент выбирает 10 из 10. Чат‑бот предлагает оставить отзыв о клинике.</figcaption></figure></template>
+    <template data-panel="bonuses"><div class="feature-copy">
+        <h3>Начисляйте баллы за приём</h3><p>Клиника выбирает услуги и правила начисления баллов. После оплаты чат‑бот сообщает пациенту о начислении. Проверить баланс можно в этом же чате.</p>
+        <a class="detail-link" href="bonuses.html">Как устроена программа лояльности</a>
+      </div>
+      <figure class="movie" data-shot="bonuses">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Пациент оплачивает приём, получает сообщение о начислении баллов и открывает раздел «Мои бонусы».</figcaption></figure></template>
+    <template data-panel="referrals"><div class="feature-copy">
+        <h3>Привлекайте пациентов по рекомендации</h3><p>Пациент приглашает друга в клинику через чат‑бота. Когда друг приходит на первый приём, LoyalMed начисляет баллы тому, кто его пригласил.</p>
+        <a class="detail-link" href="referrals.html">Как работают рекомендации</a>
+      </div>
+      <figure class="movie" data-shot="referrals">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Пациент отправляет приглашение другу. После первого визита друга чат‑бот сообщает пациенту о начислении баллов.</figcaption></figure></template>
+    <template data-panel="account"><div class="feature-copy">
+        <h3>Дайте пациенту доступ к записям в чате</h3><p>Пациенту достаточно открыть чат с клиникой, чтобы узнать время приёма, проверить бонусы или написать администратору.</p>
+        <a class="detail-link" href="account.html">Что доступно в личном кабинете</a>
+      </div>
+      <figure class="movie" data-shot="account">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Пациент нажимает «Мои записи» и видит, что ближайший приём состоится завтра в 10:30.</figcaption></figure></template>
+    <template data-panel="staff"><div class="feature-copy">
+        <h3>Поощряйте администраторов за подключение пациентов</h3><p>Администратор приглашает пациента в чат. Когда пациент сам подключает бота, LoyalMed начисляет баллы на счёт сотрудника.</p>
+        <a class="detail-link" href="staff.html">Как начислять баллы сотрудникам</a>
+      </div>
+      <figure class="movie" data-shot="staff">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Пациент подключает чат‑бота клиники. Администратор получает баллы за подключение.</figcaption></figure></template>
+    <template data-panel="campaigns"><div class="feature-copy">
+        <h3>Приглашайте пациентов на повторный приём</h3><p>Клиника задаёт условие рассылки. Например, чат‑бот может предложить записаться тем, кто давно не был на приёме. Рассылки оплачиваются отдельно.</p>
+        <a class="detail-link" href="campaigns.html">Как настроить рассылку</a>
+      </div>
+      <figure class="movie" data-shot="campaigns">
+  <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
+  <figcaption class="screen-text">Чат‑бот отправляет приглашение пациенту, который давно не был в клинике. Пациент нажимает «Записаться».</figcaption></figure></template></div></section>
+    <section class="band" id="clients" aria-labelledby="client-title"><div class="wrap">
+    <div class="client-heading">
+      <h2 id="client-title">Кто уже работает с LoyalMed</h2>
+      <div class="client-switch" role="group" aria-label="Как показать клиентов">
+        <button type="button" data-view="map" aria-controls="client-map" aria-pressed="true">На карте</button>
+        <button type="button" data-view="list" aria-controls="client-list" aria-pressed="false">Логотипы</button>
+      </div>
+    </div>
+    <div class="client-stage">
+      <div id="client-list" hidden>
+        <ul class="brands"><li><span><img src="art/clients/client-10.png" alt="TopSmile"></span></li><li><span><img src="art/clients/client-04.jpg" alt="Iceberg"></span></li><li><span><img src="art/clients/client-07.png" alt="Гелиосдент"></span></li><li><span><img src="art/clients/client-02.jpg" alt="Mendeleev"></span></li><li><span><img src="art/clients/client-19.png" alt="Фемини"></span></li><li><span><img src="art/clients/client-03.jpg" alt="Здравствуй!"></span></li><li><span><img src="art/clients/client-01.jpg" alt="Президент"></span></li><li><span><img src="art/clients/client-05.jpg" alt="Стомпрактика.РФ"></span></li><li><span><img src="art/clients/client-06.png" alt="Центр персональной стоматологии Владимира Новикова"></span></li><li><span><img src="art/clients/client-08.jpg" alt="Диадент"></span></li><li><span><img src="art/clients/client-09.jpg" alt="Столичная медицинская клиника"></span></li><li><span><img src="art/clients/client-11.jpg" alt="Доктор Боголюбов"></span></li><li><span><img src="art/clients/client-12.jpg" alt="Cosmodent"></span></li><li><span><img src="art/clients/client-13.png" alt="Центр стоматологии профессора Русаковой"></span></li><li><span><img src="art/clients/client-14.png" alt="Дмитрович и коллеги"></span></li><li><span><img src="art/clients/client-15.png" alt="Стоматология доктора Лютикова"></span></li><li><span><img src="art/clients/client-16.jpg" alt="George Group"></span></li><li><span><img src="art/clients/client-17.jpg" alt="Юнона"></span></li><li><span><img src="art/clients/client-18.png" alt="Аполлония"></span></li><li><span><img src="art/clients/client-20.png" alt="DiezDent"></span></li><li><span><img src="art/clients/client-21.png" alt="Клиника доктора Шимловича"></span></li><li><span><img src="art/clients/client-22.png" alt="Центр-М"></span></li><li><span><img src="art/clients/client-23.png" alt="Viromed"></span></li></ul>
+
+      </div>
+      <div class="geography" id="client-map">
+        <div class="geo-copy"><h3>От Калининграда до Владивостока</h3><div class="client-actions">
+    <div class="map-link"><a href="https://yandex.ru/maps/?um=constructor%3A22bef4ec426383ec417734bc73648f1b3976c64f22297a291affeb69cb0d0804&source=constructor" target="_blank" rel="noopener noreferrer">Адреса в Яндекс Картах <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+    <a class="voices-link" href="#voices">Посмотреть видеоотзывы</a>
+  </div></div>
+        <a class="map" href="https://yandex.ru/maps/?um=constructor%3A22bef4ec426383ec417734bc73648f1b3976c64f22297a291affeb69cb0d0804&source=constructor" target="_blank" rel="noopener noreferrer">
+          <span class="client-atlas">
+            <img src="art/geography.svg" width="1200" height="653" alt="Клиники в Калининграде, Санкт-Петербурге, Москве, Екатеринбурге, Красноярске и Владивостоке. Открыть все адреса в Яндекс Картах">
+            <span class="pin-layer" aria-hidden="true">
+              <span class="city-pin pin-kaliningrad"><i></i><b></b><span>Калининград</span></span><span class="city-pin pin-petersburg"><i></i><b></b><span>Санкт-Петербург</span></span><span class="city-pin pin-moscow"><i></i><b></b><span>Москва</span></span><span class="city-pin pin-ekaterinburg"><i></i><b></b><span>Екатеринбург</span></span><span class="city-pin pin-krasnoyarsk"><i></i><b></b><span>Красноярск</span></span><span class="city-pin pin-vladivostok"><i></i><b></b><span>Владивосток</span></span>
+            </span>
+          </span>
+        </a>
+      </div>
+      <template id="list-actions"><div class="client-actions">
+    <div class="map-link"><a href="https://yandex.ru/maps/?um=constructor%3A22bef4ec426383ec417734bc73648f1b3976c64f22297a291affeb69cb0d0804&source=constructor" target="_blank" rel="noopener noreferrer">Адреса на карте <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+    <a class="voices-link" href="#voices">Видеоотзывы клиник</a>
+  </div></template>
+    </div></div></section>
+    <section class="wrap" id="example" aria-labelledby="process">
+      <h2 id="process">Как работает LoyalMed</h2>
+      <figure class="movie" id="journey"><figcaption class="screen-text">Пациент сам подключает чат‑бота клиники. До приёма бот напоминает о записи на 10:30. Пациент нажимает «Подтвердить». Если МИС поддерживает смену статуса, администратор видит ответ в расписании. После приёма бот просит оценить визит от 1 до 10. При оценке 9 или 10 он предлагает оставить отзыв. При низкой оценке администратор получает уведомление. После оплаты LoyalMed начисляет баллы по правилам бонусной программы, если клиника её подключила. Пациент видит баланс в чате.</figcaption></figure>
+    </section>
+    <section class="wrap" id="try" aria-labelledby="chat-heading">
+    <div class="chat-intro">
+      <h2 id="chat-heading">Что видит пациент в чат‑боте</h2>
+      <div class="chat-info">
+        <p>Записи и бонусы доступны в привычном мессенджере. Отдельное приложение клиники не нужно.</p>
+        <ul class="messengers" aria-label="Где работает чат-бот">
+          <li><img width="30" height="30" src="art/max.svg" alt="">MAX</li>
+          <li><img width="30" height="30" src="art/telegram.svg" alt="">Telegram</li>
+          <li><img class="vk" width="30" height="30" src="art/vk.svg" alt="">VK</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chat-demo">
+      <div class="conversation" aria-live="polite" aria-atomic="true">
+        <div class="sent"><span class="screen-text">Пациент. </span>Мои записи</div>
+        <div class="incoming">
+          <div class="chat-avatar" aria-hidden="true">
+            <div class="chat-orb"><span></span><span></span></div>
+            <div class="chat-pending"><i></i><i></i><i></i></div>
+            <svg class="motif-icon" data-motif="account" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="14" width="78" height="68" rx="10" fill="#CDEAFF"/><rect x="33" y="8" width="30" height="12" rx="4" fill="#145DCD"/><circle cx="35" cy="42" r="11" fill="#53B6EF"/><path d="M16 72V69C16 50 54 50 54 69V72Z" fill="#145DCD"/><path d="M58 39H75 M58 52H70" fill="none" stroke="#145DCD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="received">
+      <div class="chat-author">Чат‑бот клиники</div>
+      <div class="chat-fact"><svg class="motif-icon" data-motif="reminders" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="17" width="76" height="68" rx="10" fill="#CDEAFF"/><path d="M9 34V26Q9 17 18 17H76Q85 17 85 26V34Z" fill="#145DCD"/><path d="M27 10V23 M67 10V23" fill="none" stroke="#143F88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 51H30 M43 51H50 M23 67H30" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="69" r="19" fill="#FFF"/><circle cx="70" cy="69" r="15" fill="#145DCD"/><path d="M63 69l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Ближайший приём<strong>Завтра в 10:30</strong></div></div></div>
+        </div>
+      </div>
+      <div class="chat-choices">
+        <p id="chat-prompt">Попробуйте сами</p>
+        <div class="chat-actions" role="group" aria-labelledby="chat-prompt" aria-describedby="chat-note">
+          <button type="button" data-choice="visit" aria-pressed="true">Мои записи</button><button type="button" data-choice="balance" aria-pressed="false">Мои бонусы</button><button type="button" data-choice="staff" aria-pressed="false">Написать в клинику</button>
+        </div>
+        <p id="chat-note">Пример переписки. Данные условные, сообщения в клинику не отправляются.</p>
+      </div>
+    </div>
+    <div class="handoff">
+      <img width="111" height="111" src="art/max-qr.svg" alt="QR-код демобота LoyalMed в MAX">
+      <div>
+        <a class="bot-link" href="https://max.ru/id6450103896_2_bot" target="_blank" rel="noopener noreferrer">Открыть бота в MAX <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+        <p>Демобот доступен без заявки</p>
+      </div>
+    </div>
+    <template data-chat="visit"><div><span class="screen-text">Пациент. </span>Мои записи</div><div>
+      <div class="chat-author">Чат‑бот клиники</div>
+      <div class="chat-fact"><svg class="motif-icon" data-motif="reminders" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="17" width="76" height="68" rx="10" fill="#CDEAFF"/><path d="M9 34V26Q9 17 18 17H76Q85 17 85 26V34Z" fill="#145DCD"/><path d="M27 10V23 M67 10V23" fill="none" stroke="#143F88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 51H30 M43 51H50 M23 67H30" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="69" r="19" fill="#FFF"/><circle cx="70" cy="69" r="15" fill="#145DCD"/><path d="M63 69l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Ближайший приём<strong>Завтра в 10:30</strong></div></div></div></template><template data-chat="balance"><div><span class="screen-text">Пациент. </span>Мои бонусы</div><div>
+      <div class="chat-author">Чат‑бот клиники</div>
+      <div class="chat-fact"><svg class="motif-icon" data-motif="bonuses" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M48 35C19 34 15 10 30 10C41 10 46 26 48 35C54 6 72 5 74 17C76 30 59 34 48 35" fill="none" stroke="#145DCD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="40" width="68" height="45" rx="7" fill="#CDEAFF"/><rect x="8" y="31" width="80" height="18" rx="4" fill="#145DCD"/><rect x="41" y="49" width="14" height="36" rx="0" fill="#53B6EF"/><rect x="41" y="31" width="14" height="18" rx="0" fill="#FFF"/></svg><div>На вашем счёте<strong>350 баллов</strong></div></div></div></template><template data-chat="staff"><div><span class="screen-text">Пациент. </span>Я задержусь на пять минут. Предупредите, пожалуйста, врача.</div><div>
+      <div class="chat-author">Администратор</div>
+      <div class="answer-copy">Спасибо, что предупредили! Я передам врачу.</div></div></template></section>
+    <section class="band" id="launch" aria-labelledby="launch-title"><div class="wrap" id="requirements">
+    <div class="conditions">
+      <h2 id="launch-title">Что нужно для запуска</h2>
+      <a href="integrations.html">Подробнее о подключении</a>
+    </div>
+    <ul class="launch-steps">
+      
+        <li><div aria-hidden="true"><svg class="motif-icon" data-motif="clinic" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="37" width="86" height="47" rx="5" fill="#CDEAFF"/><rect x="24" y="10" width="48" height="74" rx="6" fill="#145DCD"/><path d="M24 70H72V84H24Z" fill="#145DCD"/><path d="M39 84V63H57V84Z" fill="#FFF"/><path d="M48 23V45 M37 34H59" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50H15 M14 62H15 M81 50H82 M81 62H82" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>Подключить LoyalMed к МИС</h3><p>Медицинская информационная система (МИС) передаёт данные о приёмах. Одной CRM недостаточно.</p></div>
+        </li>
+        <li><div aria-hidden="true"><svg class="motif-icon" data-motif="chat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M33 12H79Q90 12 90 23V48Q90 59 79 59H78V71L59 59H33Q22 59 22 48V23Q22 12 33 12Z" fill="#CDEAFF"/><path d="M16 31H62Q73 31 73 42V64Q73 75 62 75H37L18 87V75H16Q6 75 6 65V42Q6 31 16 31Z" fill="#145DCD"/><circle cx="26.5" cy="53" r="3.8" fill="#FFF"/><circle cx="39.5" cy="53" r="3.8" fill="#FFF"/><circle cx="52.5" cy="53" r="3.8" fill="#FFF"/></svg></div>
+          <div><h3>Пригласить пациентов в чат</h3><p>Пациент сам запускает бота в MAX, Telegram или VK. После этого клиника может писать ему в чат.</p></div>
+        </li>
+    </ul></div><div class="wrap" id="systems">
+    <h3 id="systems-title">Выберите МИС клиники</h3>
+    <ul class="system-logos" aria-labelledby="systems-title">
+      
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Dental4Windows"
+            data-key="dental-windows" title="Dental4Windows">
+            <span class="system-art">
+              <img src="art/systems/dental-windows.png" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="IDENT"
+            data-key="ident" title="IDENT">
+            <span class="system-art">
+              <img src="art/systems/ident.svg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Инфоклиника"
+            data-key="infoclinic" title="Инфоклиника">
+            <span class="system-art">
+              <img src="art/systems/infoclinic.png" alt="">
+              <span>Инфоклиника</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Инфодент"
+            data-key="infodent" title="Инфодент">
+            <span class="system-art">
+              <img src="art/systems/infodent.png" alt="">
+              <span>Инфодент</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Реновацио"
+            data-key="renovatio" title="Реновацио">
+            <span class="system-art">
+              <img src="art/systems/renovatio.svg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="iStom"
+            data-key="istom" title="iStom">
+            <span class="system-art">
+              <img src="art/systems/istom.svg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Adenta"
+            data-key="adenta" title="Adenta">
+            <span class="system-art">
+              <img src="art/systems/adenta.png" alt="">
+              <span>Adenta</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Клиентикс"
+            data-key="klientiks" title="Клиентикс">
+            <span class="system-art">
+              <img src="art/systems/klientiks.png" alt="">
+              <span>Клиентикс</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Медиалог"
+            data-key="medialog" title="Медиалог">
+            <span class="system-art">
+              <img src="art/systems/medialog.jpg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="MEDODS"
+            data-key="medods" title="MEDODS">
+            <span class="system-art">
+              <img src="art/systems/medods.png" alt="">
+              <span>MEDODS</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="DentalPRO"
+            data-key="dental-pro" title="DentalPRO">
+            <span class="system-art">
+              <img src="art/systems/dental-pro.png" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="МедАнгел"
+            data-key="medangel" title="МедАнгел">
+            <span class="system-art">
+              <img src="art/systems/medangel.png" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="ClinicIQ"
+            data-key="cliniciq" title="ClinicIQ">
+            <span class="system-art">
+              <img src="art/systems/cliniciq.svg" alt="">
+              <span>ClinicIQ</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Dentist+"
+            data-key="dentist" title="Dentist+">
+            <span class="system-art">
+              <img src="art/systems/dentist.svg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="Медохват"
+            data-key="medohvat" title="Медохват">
+            <span class="system-art">
+              <img src="art/systems/medohvat.svg" alt="">
+              
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="system-item" aria-pressed="false" aria-label="StomX"
+            data-key="stomx" title="StomX">
+            <span class="system-art">
+              <img src="art/systems/stomx.png" alt="">
+              
+            </span>
+          </button>
+        </li>
+      <li class="system-other"><button type="button" class="system-item" data-key="other" aria-pressed="false"
+        aria-controls="custom-system" aria-label="Другая МИС">Другая МИС</button></li>
+    </ul>
+    
+    <div class="system-choice">
+      <div class="system-result">
+        <div role="status" aria-atomic="true">
+          <p class="chosen">Возможности LoyalMed зависят от версии МИС.</p>
+          <p class="scope">На демо покажем, какие функции доступны вашей клинике.</p>
+        </div>
+        <div id="custom-system" inert>
+          <label for="system-name">Название МИС</label>
+          <input id="system-name" type="text" maxlength="80" autocomplete="off" aria-describedby="system-hint">
+          <p id="system-hint" class="scope">Для 1С укажите название конфигурации.</p>
+        </div>
+      </div>
+      <a href="#demo" class="underlined" data-topic="Обсудим, какие функции LoyalMed доступны для вашей версии МИС.">Уточнить совместимость</a>
+    </div></div></section>
+    <section class="wrap" id="pricing">
+    <h2>Сколько стоит LoyalMed</h2>
+    <div class="quote"><dl><div><dt>Интеграция с МИС</dt><dd>75 000–150 000 ₽</dd></div><div><dt>Абонентская плата за всю систему после запуска</dt><dd>от 15 000 ₽</dd></div></dl><p>Триггерные рассылки оплачиваются отдельно.</p></div>
+    <div class="consult">
+      <p class="lead">На демо обсудим условия подключения и стоимость для вашей клиники.</p>
+      <a href="#demo" class="primary" data-topic="Разберём, сколько стоит подключение и за что клиника платит после запуска.">Обсудить стоимость</a>
+    </div>
+  </section>
+    <section class="band" id="voices"><div class="wrap">
+    <h2>Видеоотзывы клиник</h2>
+    <div class="clips featured">
+    <a class="clip" href="https://vimeo.com/1016100486" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Александр Жаров. Владелец клиник TopSmile, Москва. 0:28">
+      <span class="poster" data-photo="zharov">
+        <img src="art/voices/zharov.webp" loading="eager" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Александр Жаров</h3>
+        <p>Владелец клиник TopSmile</p><span class="city">Москва</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:28</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100773" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Юлия Рыбницкая. Основатель и главный врач клиники «Ю-ДЕНТ», Челябинск. 0:21">
+      <span class="poster" data-photo="rybnitskaya">
+        <img src="art/voices/rybnitskaya.webp" loading="eager" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Юлия Рыбницкая</h3>
+        <p>Основатель и главный врач клиники «Ю-ДЕНТ»</p><span class="city">Челябинск</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:21</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100742" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Михаил Волков. Владелец клиники «Мегаполис Дент», Санкт-Петербург. 0:21">
+      <span class="poster" data-photo="volkov">
+        <img src="art/voices/volkov.webp" loading="eager" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Михаил Волков</h3>
+        <p>Владелец клиники «Мегаполис Дент»</p><span class="city">Санкт-Петербург</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:21</span></span>
+    </a></div>
+    <div class="clips" id="more-voices" hidden>
+    <a class="clip" href="https://vimeo.com/1016100571" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Владимир Савельев. Главный врач Глазной клиники Савельева, Тольятти. 1:15">
+      <span class="poster" data-photo="savelyev">
+        <img src="art/voices/savelyev.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Врачи Глазной клиники Савельева">
+      </span>
+      <div class="speaker">
+        <h3>Владимир Савельев</h3>
+        <p>Главный врач Глазной клиники Савельева</p><span class="city">Тольятти</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">1:15</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100699" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Инна Афунц. Заместитель генерального директора Центра персональной стоматологии Владимира Новикова, Москва. 0:45">
+      <span class="poster" data-photo="afunts">
+        <img src="art/voices/afunts.webp" loading="lazy" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Инна Афунц</h3>
+        <p>Заместитель генерального директора Центра персональной стоматологии Владимира Новикова</p><span class="city">Москва</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:45</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100546" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Владимир Новиков. Владелец Центра персональной стоматологии Владимира Новикова, Москва. 1:08">
+      <span class="poster" data-photo="novikov">
+        <img src="art/voices/novikov.webp" loading="lazy" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Владимир Новиков</h3>
+        <p>Владелец Центра персональной стоматологии Владимира Новикова</p><span class="city">Москва</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">1:08</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100516" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Александра Шипачева. Специалист по маркетингу сети «Гелиосдент», Екатеринбург. 0:40">
+      <span class="poster" data-photo="geliosdent">
+        <img src="art/voices/geliosdent.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Кабинет клиники «Гелиосдент»">
+      </span>
+      <div class="speaker">
+        <h3>Александра Шипачева</h3>
+        <p>Специалист по маркетингу сети «Гелиосдент»</p><span class="city">Екатеринбург</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:40</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100800" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Светлана Исламова. Учредитель Femini Clinic, Уфа. 0:47">
+      <span class="poster" data-photo="islamova">
+        <img src="art/voices/islamova.webp" loading="lazy" fetchpriority="low" decoding="async" alt="">
+      </span>
+      <div class="speaker">
+        <h3>Светлана Исламова</h3>
+        <p>Учредитель Femini Clinic</p><span class="city">Уфа</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:47</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100835" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Фарида Жамбекова. Управляющий директор комплекса «Президент Сити», Москва. 0:40">
+      <span class="poster" data-photo="president">
+        <img src="art/voices/president.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Команда клиники «Президент Сити»">
+      </span>
+      <div class="speaker">
+        <h3>Фарида Жамбекова</h3>
+        <p>Управляющий директор комплекса «Президент Сити»</p><span class="city">Москва</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:40</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016105839" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Виктор Красюк. Основатель клиники «Династия», Долгопрудный. 0:51">
+      <span class="poster" data-photo="dynasty">
+        <img src="art/voices/dynasty.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Холл клиники «Династия»">
+      </span>
+      <div class="speaker">
+        <h3>Виктор Красюк</h3>
+        <p>Основатель клиники «Династия»</p><span class="city">Долгопрудный</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">0:51</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100638" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Екатерина Иванова. Исполнительный директор сети клиник Iceberg, Москва. 1:13">
+      <span class="poster" data-photo="iceberg">
+        <img src="art/voices/iceberg.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Холл клиники Iceberg">
+      </span>
+      <div class="speaker">
+        <h3>Екатерина Иванова</h3>
+        <p>Исполнительный директор сети клиник Iceberg</p><span class="city">Москва</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">1:13</span></span>
+    </a>
+    <a class="clip" href="https://vimeo.com/1016100667" target="_blank" rel="noopener noreferrer"
+       aria-label="Смотреть видео на Vimeo. Екатерина Тымчук. Исполнительный директор центра «Палкинъ», Санкт-Петербург. 1:12">
+      <span class="poster" data-photo="palkin">
+        <img src="art/voices/palkin.webp" loading="lazy" fetchpriority="low" decoding="async" alt="Холл центра «Палкинъ»">
+      </span>
+      <div class="speaker">
+        <h3>Екатерина Тымчук</h3>
+        <p>Исполнительный директор центра «Палкинъ»</p><span class="city">Санкт-Петербург</span>
+      </div>
+      <span class="play"><span class="start-video"><svg class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">1:12</span></span>
+    </a></div>
+    <button class="expand" type="button" aria-controls="more-voices" aria-expanded="false">
+      <span>Показать все видеоотзывы</span><span hidden>Свернуть видеоотзывы</span>
+    </button>
+  </div></section>
+    <section class="wrap" id="company">
+    <div class="company-heading">
+      <h2>Кто создал LoyalMed</h2>
+      <div class="company-links"><a href="about.html">Подробнее о компании</a></div>
+    </div>
+    <div class="people">
+    <article><img src="art/company/voronikhin.jpg" width="373" height="560" alt="Александр Воронихин">
+      <div><h3>Александр Воронихин</h3><p>Специализируется на управлении клиниками и программах лояльности для пациентов и сотрудников.</p></div></article>
+    <article><img src="art/company/letyushov.jpg" width="373" height="560" alt="Андрей Летюшов">
+      <div><h3>Андрей Летюшов</h3><p>Разрабатывает онлайн-сервисы и системы автоматизации.</p></div></article></div>
+    <div class="company-heading doc-label" id="registration">
+      <h3>Регистрация программы</h3>
+      <div class="technical"><a href="https://loyalmed.ru/documents" target="_blank" rel="noopener noreferrer">Техническая документация <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+    </div>
+    <div class="records">
+    <a href="art/company/certificate.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="art/company/certificate.jpg" width="130" height="104" alt="">
+      <div><h4>Свидетельство о регистрации программы для ЭВМ</h4><p>№ 2023613521 от 16 февраля 2023 года</p>
+      <span class="watch">Открыть свидетельство <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div>
+    </a>
+    <a href="art/company/register.png" target="_blank" rel="noopener noreferrer">
+      <img src="art/company/register.png" width="130" height="104" alt="">
+      <div><h4>Реестр российского программного обеспечения</h4><p>Запись № 18500 от 9 августа 2023 года</p>
+      <span class="watch">Посмотреть запись <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div>
+    </a></div>
+    
+  </section>
+    <section class="wrap split" id="plans">
+    <h2><svg class="motif-icon" data-motif="reminders" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="17" width="76" height="68" rx="10" fill="#CDEAFF"/><path d="M9 34V26Q9 17 18 17H76Q85 17 85 26V34Z" fill="#145DCD"/><path d="M27 10V23 M67 10V23" fill="none" stroke="#143F88" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 51H30 M43 51H50 M23 67H30" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="69" r="19" fill="#FFF"/><circle cx="70" cy="69" r="15" fill="#145DCD"/><path d="M63 69l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Что в планах</h2><p>Резервная отправка СМС и начисление баллов с учётом способа оплаты.</p>
+  </section>
+    <section id="demo" class="band" aria-labelledby="formTitle">
+    <div class="wrap">
+      <div class="invitation">
+        <h2 tabindex="-1" id="formTitle">Заказать демо</h2>
+        <p class="lead">Покажем, как пациент подтверждает запись, оставляет отзыв и проверяет бонусы в чат‑боте.</p>
+        <p class="after-request">Оставьте номер телефона. Специалист LoyalMed напишет вам в мессенджере, пришлёт презентацию в PDF и предложит показать сервис по видеосвязи.</p>
+      </div>
+      <div class="sheet" data-form="inline" aria-busy="true">
+        <p role="status">Загружаем форму…</p>
+        <noscript>Включите JavaScript или напишите на <a href="mailto:info@loyalmed.ru">info@loyalmed.ru</a>.</noscript>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap" id="end">
+      <div class="columns">
+        <div><a href="#top" aria-label="Главная LoyalMed"><img src="art/logo.svg" width="136" height="35" alt="LoyalMed"></a><a href="mailto:info@loyalmed.ru">info@loyalmed.ru</a></div>
+        <div><strong>Решения</strong><a href="reminders.html">Подтверждение записи и напоминания</a>
+          <a href="reviews.html">Сбор отзывов после приёма</a>
+          <a href="bonuses.html">Бонусная программа для пациентов</a>
+          <a href="referrals.html">Реферальная программа</a>
+          <a href="account.html">Чат‑бот как личный кабинет пациента</a>
+          <a href="staff.html">Бонусы для сотрудников клиники</a>
+          <a href="campaigns.html">Триггерные рассылки</a></div>
+        <div><strong>LoyalMed</strong><a href="#top" aria-current="page">Главная</a><a href="integrations.html">Интеграции и запуск</a><a href="#pricing">Стоимость</a><a href="#voices">Отзывы клиник</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+          <a href="https://loyalmed.ru/documents" target="_blank" rel="noopener noreferrer">Документация <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a><a href="https://loyalmed.ru/blog" target="_blank" rel="noopener noreferrer">Блог <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+      </div>
+      <div class="legal"><span>ООО «Лоялмед» · ИНН 6450103896</span>
+        <a href="https://loyalmed.ru/politika-v-otnoshenii-obrabotki-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+        <a href="https://loyalmed.ru/soglasiye-na-obrabotku-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+        <span class="credit">Разработка сайта — <a href="https://www.alkon.pro/" target="_blank" rel="noopener noreferrer">«Алькон» <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
