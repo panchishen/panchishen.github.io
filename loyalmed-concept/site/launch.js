@@ -5,7 +5,6 @@ function mountIntegrations(host) {
   const request = host.querySelector('form');
   const field = host.querySelector('#system');
   const chooser = select('#systems');
-  const cta = systems.cta;
   select('#requirements').innerHTML = `
     <div class="conditions">
       <h2 id="launch-title">${type(ui.launch)}</h2>
@@ -47,13 +46,14 @@ function mountIntegrations(host) {
           <p id="system-hint" class="scope">Для 1С укажите название конфигурации.</p>
         </div>
       </div>
-      <a href="#demo" class="underlined">${type(cta)}</a>
+      <a href="#demo" class="underlined"></a>
     </div>`;
   const buttons = [...chooser.querySelectorAll('button')];
   const other = systems.logos.length;
   const custom = chooser.querySelector('#custom-system');
   const input = custom.querySelector('input');
   const info = chooser.querySelector('[role=status]');
+  const action = chooser.querySelector('.system-choice a');
   let selected = -1;
   let previous = field.value;
   const lookup = value => systems.logos.findIndex(([,name])=>name.toLowerCase()===value.trim().toLowerCase());
@@ -63,6 +63,7 @@ function mountIntegrations(host) {
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
     custom.inert=selected!==other;
     info.inert=selected===other;
+    action.textContent=type(name?ui.cta:systems.cta);
     info.querySelector('.chosen').textContent=type(name?'Система в заявке — '+name:systems.terms);
     info.querySelector('.scope').textContent=type(name?'На демо обсудим возможности вашей версии.':systems.missing);
   }

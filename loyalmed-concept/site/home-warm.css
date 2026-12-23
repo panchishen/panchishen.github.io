@@ -48,10 +48,21 @@ main>section {padding-block:var(--pad)}
    The element box stays intact for responsive sizing and the orb hand-off. */
 .movie video {display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(2px)}
 .movie::after {content:"";position:absolute;inset:0;border:2px solid #fff;pointer-events:none}
+/* Blend the final strip into the white figure on all seven clips and the diagram.
+   The alpha ramp also requires compositing instead of a plain rectangular crop. */
+.feature-panel .movie video,#journey video {
+  --right-edge:linear-gradient(to left,transparent 5px,#000 9px);
+  mask-image:var(--right-edge);
+}
 #showcase {width:106%;margin-inline:-1% -5%}
 #process {text-align:center}
 #journey {max-width:1180px;aspect-ratio:15/7;margin:clamp(26px,3vw,44px) auto 0}
-#journey video {pointer-events:none}
+#journey video {
+  pointer-events:none;
+  mask-image:var(--right-edge),linear-gradient(to top,transparent 5px,#000 8px);
+  mask-composite:intersect;
+}
+#journey[data-shot=journey-mobile] video {--right-edge:linear-gradient(to left,transparent 4.5px,#000 5.5px)}
 #example {padding-bottom:calc(var(--pad) * .75)}
 @media (min-width:761px) and (max-height:800px) {
   #example {padding-block:clamp(32px,6vh,60px)}

@@ -72,6 +72,8 @@
 .scope {margin-top:8px;font-size:15px;line-height:1.42;color:var(--muted)}
 #systems .underlined {
   border-radius:var(--button);border:1px solid var(--accent);min-height:50px;
+  /* Keep the same target under the pointer for either label. */
+  min-width:min(100%,15.25em);
   padding:12px 21px;flex:none;justify-content:center;text-decoration:none
 }
 #systems .underlined:hover {background:var(--wash);color:var(--hover)}

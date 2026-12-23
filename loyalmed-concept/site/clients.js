@@ -4,6 +4,7 @@
 function mountClientDirectory(host, {base='', reviews='#voices', initial='map'}={}) {
   // Projected on the same 1200 × 653 canvas as the address marks in art/geography.svg.
   const cities=[
+    ['kaliningrad','Калининград',85.6,148.6],
     ['petersburg','Санкт-Петербург',199.1,184.8],
     ['moscow','Москва',178.3,273.7],
     ['ekaterinburg','Екатеринбург',337,400.3],
@@ -37,10 +38,10 @@ function mountClientDirectory(host, {base='', reviews='#voices', initial='map'}=
         <div class="client-actions"></div>
       </div>
       <div class="geography" id="client-map">
-        <div class="geo-copy"><h3>От Санкт-Петербурга до Владивостока</h3></div>
+        <div class="geo-copy"><h3>От Калининграда до Владивостока</h3></div>
         <a class="map" href="${links.map}" target="_blank" rel="noopener noreferrer">
           <span class="client-atlas">
-            <img src="${base}art/geography.svg" width="1200" height="653" alt="Клиники в Санкт-Петербурге, Москве, Екатеринбурге, Красноярске и Владивостоке. Открыть все адреса в Яндекс Картах">
+            <img src="${base}art/geography.svg" width="1200" height="653" alt="Клиники в Калининграде, Санкт-Петербурге, Москве, Екатеринбурге, Красноярске и Владивостоке. Открыть все адреса в Яндекс Картах">
             <span class="pin-layer" aria-hidden="true">
               ${cities.map(([id,name])=>`<span class="city-pin pin-${id}"><i></i><b></b><span>${name}</span></span>`).join('')}
             </span>

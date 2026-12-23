@@ -10,6 +10,8 @@
 .messengers {list-style:none;padding:0;gap:24px;font-size:17px;font-weight:585;margin-top:28px}
 .messengers li {gap:9px}
 .messengers img {width:30px;height:30px;object-fit:contain}
+/* The VK square has more visual weight than the round marks in the same slot. */
+.messengers .vk {scale:.91}
 .handoff {align-self:start;gap:22px}
 .handoff>img {margin-left:-9px}
 .bot-link {min-height:52px;padding:12px 21px;border-radius:var(--button)}
