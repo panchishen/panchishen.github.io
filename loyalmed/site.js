@@ -122,8 +122,9 @@ const pageMotion = (() => {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const keyboard=()=>root.hasAttribute('data-keyboard');
   const css=getComputedStyle(root);
-  const ease=css.getPropertyValue('--ease-out').trim();
-  const reveal=css.getPropertyValue('--ease-reveal').trim();
+  // WebKit can return empty values during navigation. Mirror controls.css until styles resolve.
+  const ease=css.getPropertyValue('--ease-out').trim()||'cubic-bezier(.22,.68,.26,1)';
+  const reveal=css.getPropertyValue('--ease-reveal').trim()||'cubic-bezier(.26,.16,.20,1)';
   const active=new Map();
   let ready=0;
   const demoDelay=()=>Math.max(0,ready-performance.now());
@@ -697,11 +698,21 @@ function connectCards(scene) {
     path.setAttribute('d',d);
     if(delivery) delivery.effect.setKeyframes(keyframes());
   };
+  // Changing the stage height during observer delivery can trigger a resize loop.
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      draw();
+    });
+  };
   if (window.ResizeObserver) {
-    const watch = new ResizeObserver(draw);
+    const watch = new ResizeObserver(schedule);
     for (const el of [stage,chat,record,portrait]) watch.observe(el);
   }
-  window.addEventListener('resize',draw);
+  window.addEventListener('resize',schedule);
   draw();
   return {
     send(){delivery=bead.animate?.(keyframes(),{id:'deliver',duration:940,easing:'linear'})},
@@ -791,7 +802,7 @@ function mountPatientChat(section,journey){
   const box=section.querySelector('.conversation');
   const sent=box.querySelector('.sent'),received=box.querySelector('.received');
   const buttons=[...section.querySelectorAll('[data-choice]')];
-  const easing=getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
+  const easing=pageMotion.ease;
   function show(key,animate){
     const human=key==='staff';
     for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.choice===key));
