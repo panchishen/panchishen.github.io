@@ -21,7 +21,6 @@ const toggle = select('#toggle');
 const chooser = select('#chooser');
 const narrow = matchMedia('(max-width: 1160px)');
 
-
 function closeMenu() {
   if (toggle.getAttribute('aria-expanded') === 'true') {
     toggle.setAttribute('aria-expanded', 'false');
@@ -39,10 +38,20 @@ toggle.onclick = () => {
     chooser.open = true;
   }
 };
-narrow.addEventListener('change', () => {
-  const inNav = document.querySelector('#nav').contains(document.activeElement);
-  if(narrow.matches && inNav) toggle.focus({preventScroll:true});
-  if(!narrow.matches && document.activeElement===toggle) chooser.querySelector('summary').focus();
+// Chromium may blur a hidden control before firing the media query event.
+let lastControl=null;
+document.addEventListener('focusin',event=>{lastControl=event.target});
+document.addEventListener('pointerdown',event=>{
+  if(!event.target.closest('nav,#toggle'))lastControl=null;
+});
+narrow.addEventListener('change',()=>{
+  const focused=document.activeElement===document.body?lastControl:document.activeElement;
+  const heading=chooser.querySelector('summary');
+  if(narrow.matches&&document.querySelector('#nav').contains(focused)){
+    toggle.focus({preventScroll:true});
+  }else if(!narrow.matches&&(focused===toggle||chooser.contains(focused))){
+    heading.focus({preventScroll:true});
+  }
   closeMenu();
 });
 document.addEventListener('click', event => {
@@ -50,6 +59,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('focusin', event => {
   if (!event.target.closest('nav,#toggle')) closeMenu();
+  else if (!narrow.matches && !chooser.contains(event.target)) chooser.open=false;
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
@@ -57,8 +67,6 @@ document.addEventListener('keydown', event => {
   else if (chooser.open) chooser.querySelector('summary').focus();
   closeMenu();
 });
-
-
 
 function setupHeaderScroll() {
   const header = select('.mast');
@@ -101,10 +109,10 @@ function setupHeaderScroll() {
   window.addEventListener('scroll', onScroll, {passive:true});
 }
 
-
-if (['home','integrations','about','contacts'].includes(pageId)) setupHeaderScroll();
+setupHeaderScroll();
 if (pageId==='story' && new URLSearchParams(location.search).get('from')==='single') {
-  select('.story-top a').href='single.html';
+  const back=select('.story-top a[data-short]');
+  if(back)back.href=back.dataset.short;
 }
 
 // Animate from the layout already in the document. Cancelling leaves the final page in place.

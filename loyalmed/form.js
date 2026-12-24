@@ -1,7 +1,9 @@
 (()=>{
 'use strict';
+const systemNames=["Dental4Windows","IDENT","Инфоклиника","Инфодент","Реновацио","iStom","Adenta","Клиентикс","Медиалог","MEDODS","DentalPRO","МедАнгел","ClinicIQ","Dentist+","Медохват","StomX"];
 const copy={
   "cta": "Заказать демо",
+  "compatibility": "На демо обсудим, как подключить вашу МИС.",
   "missing": "Укажите номер телефона.",
   "invalid": "Проверьте номер телефона и код страны.",
   "uncheckedPolicy": "Подтвердите, что ознакомились с политикой.",
@@ -35,70 +37,151 @@ async function sendRequest(payload, requestId, controller) {
   }
 }
 
-// Only MIS is shared on the current page. No contact data leaves its form.
-function createSystemChoice() {
-  const section = document.querySelector('#systems');
-  const buttons = [...document.querySelectorAll('#systems .system-item')];
-  const other = buttons.find(button=>button.dataset.key==='other');
-  const custom = section?.querySelector('#custom-system');
-  const input = custom?.querySelector('input');
-  const info = section?.querySelector('[role=status]');
-  const action = section?.querySelector('.system-choice a');
-  const chosen = info?.querySelector('.chosen');
-  const scope = info?.querySelector('.scope');
-  const initial = {title:chosen?.textContent, detail:scope?.textContent, action:action?.textContent};
-  let active, value='';
-
-  function update(button, name, source) {
-    active=button;
-    value=name;
-    for (const field of document.querySelectorAll('form [name=system]')) {
-      if (field===source || field.value===value) continue;
+// Limit handoff to an explicit same-tab link, reload or history traversal.
+// This key is scoped to the site, even when several projects share an origin.
+function createSystemChoice(){
+  const section=document.getElementById('systems');
+  const buttons=[...document.querySelectorAll('#systems .system-item')];
+  const other=buttons.find(b=>b.dataset.key==='other');
+  const custom=section?.querySelector('#custom-system');
+  const editor=custom?.querySelector('input');
+  const message=section?.querySelector('[role=status]');
+  const title=message?.querySelector('.chosen');
+  const detail=message?.querySelector('.scope');
+  const action=section?.querySelector('.system-choice a');
+  const initial=[title?.textContent,detail?.textContent,action?.textContent];
+  const root=new URL(document.body.dataset.root||'./',location.href);
+  const key='loyalmed:mis:v1:'+root.pathname;
+  const entry=performance.getEntriesByType('navigation')[0]?.type;
+  const lifetime=15*60*1000;
+  let value='',draft='',kind='',time=0,expiry;
+  const known=name=>systemNames.find(v=>v.toLowerCase()===name.trim().toLowerCase());
+  function pageName(url){
+    if(url.origin!==location.origin||!url.pathname.startsWith(root.pathname))return '';
+    const relative=url.pathname.slice(root.pathname.length).replace(/(^|\/)$/,'$1index.html');
+    return /^(?:[a-z-]+\/)?[a-z-]+\.html$/.test(relative)?relative:'';
+  }
+  function remember(destination=''){
+    try{
+      if(!kind||!value.trim()||value.length>80||Date.now()-time>=lifetime)sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key,JSON.stringify({kind,value,time,destination}));
+    }catch{
+      // A refused write must not leave the previous choice active.
+      try{sessionStorage.removeItem(key)}catch{}
+    }
+  }
+  function startExpiry(){
+    clearTimeout(expiry);
+    if(value.trim())expiry=setTimeout(clear,Math.max(0,lifetime-(Date.now()-time)));
+  }
+  function restore(fresh){
+    let data;
+    try{data=JSON.parse(sessionStorage.getItem(key))}catch{}
+    value=draft=kind='';
+    time=0;
+    const age=Date.now()-data?.time;
+    const current=pageName(location);
+    if(data&&current&&Number.isFinite(data.time)&&age>=0&&age<lifetime&&
+        (!fresh||data.destination===current)&&typeof data.value==='string'&&
+        data.value.trim()&&data.value.length<=80&&!/[\r\n]/.test(data.value)&&
+        (data.kind==='other'||data.kind==='known'&&known(data.value))){
+      ({value,kind,time}=data);
+      if(kind==='other')draft=value;
+    }
+    remember();
+    startExpiry();
+    paint();
+  }
+  function setField(field){
+    if(field.value!==value){
       field.value=value;
       field.removeAttribute('aria-invalid');
       document.getElementById(field.id+'Error').textContent='';
     }
-    if (!section) return;
-    for(const item of buttons) item.setAttribute('aria-pressed',String(item===active));
-    const known=active && active!==other;
-    custom.inert=input.disabled=active!==other;
-    other.setAttribute('aria-expanded',String(active===other));
-    info.inert=active===other;
-    if (active===other && source!==input) input.value=value;
-    action.textContent=known?copy.cta:initial.action;
-    chosen.textContent=known?'Система в заявке — '+active.title:initial.title;
-    scope.textContent=known?'На демо обсудим возможности вашей версии.':initial.detail;
+    const note=field.form.querySelector('.system-context');
+    if(note){
+      note.hidden=kind!=='other';
+      field.setAttribute('aria-describedby',field.id+'Error'+(note.hidden?'':' '+note.id));
+    }
   }
-
-  for(const button of buttons) button.addEventListener('click',()=>{
-    // A deselected free-text draft survives only inside its disabled editor.
-    if(button===active) update(null,'');
-    else if(button===other) {
-      update(other,input.value);
-      input.focus();
-    } else update(button,button.title);
+  function paint(){
+    for(const field of document.querySelectorAll('form [name=system]'))setField(field);
+    if(!section)return;
+    const active=kind==='other'?other:buttons.find(b=>b.title&&b.title===known(value));
+    for(const button of buttons)button.setAttribute('aria-pressed',String(button===active));
+    other.setAttribute('aria-expanded',String(active===other));
+    message.inert=active===other;
+    // A voice or accessibility click can activate a tile without focusing it first.
+    if(active!==other&&document.activeElement===editor)(active||other).focus({preventScroll:true});
+    editor.disabled=custom.inert=active!==other;
+    const text=active===other?value:'';
+    if(editor.value!==text)editor.value=text;
+    const listed=active&&active!==other;
+    action.textContent=listed?copy.cta:initial[2];
+    title.textContent=listed?'Система в заявке — '+active.title:initial[0];
+    detail.textContent=listed?'На демо обсудим возможности вашей версии.':initial[1];
+  }
+  function update(type,name){
+    kind=type;
+    value=name;
+    time=Date.now();
+    if(type==='other')draft=name;
+    paint();
+    remember();
+    startExpiry();
+  }
+  function clear(){draft='';update('','')}
+  for(const button of buttons)button.addEventListener('click',()=>{
+    if(button.getAttribute('aria-pressed')==='true')update('','');
+    else if(button===other){update('other',draft);editor.focus()}
+    else update('known',button.title);
   });
-  input?.addEventListener('input',()=>{
-    if(active===other) update(other,input.value,input);
+  editor?.addEventListener('input',()=>{if(kind==='other')update('other',editor.value)});
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||
+       event.altKey||a.target||a.hasAttribute('download'))return;
+    const destination=pageName(a);
+    if(destination&&destination!==pageName(location))remember(destination);
   });
-  update(null,'');
-
+  restore(entry!=='reload'&&entry!=='back_forward');
+  // Drop the page-only draft and stop expired documents from clearing a newer choice.
+  window.addEventListener('pagehide',()=>{
+    clearTimeout(expiry);
+    draft='';
+  });
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted||entry==='back_forward'){
+      restore(false);
+      requestAnimationFrame(paint);
+    }
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&value&&Date.now()-time>=lifetime)clear();
+  });
   return {
-    connect(field) {
-      field.value=value;
+    connect(field){
+      // A previous cached form template may not yet include the context line.
+      let note=field.form.querySelector('.system-context');
+      if(!note){
+        note=document.createElement('p');
+        note.className='system-context';
+        note.setAttribute('role','status');
+        note.textContent=copy.compatibility;
+        field.after(note);
+      }
+      note.id=field.id+'Context';
+      setField(field);
       field.addEventListener('input',()=>{
-        const key=field.value.trim().toLowerCase();
-        const match=buttons.find(b=>b!==other && b.title.toLowerCase()===key);
-        update(key?(match||other):null,field.value,field);
+        const name=field.value;
+        if(!name.trim())clear();
+        else update(known(name)?'known':'other',name);
       });
     },
-    clear(){
-      if(input) input.value='';
-      update(null,'');
-    },
+    clear,
     lock(busy){
-      for(const button of buttons) button.disabled=busy;
-      if(input) input.disabled=busy||active!==other;
+      for(const button of buttons)button.disabled=busy;
+      if(editor)editor.disabled=busy||kind!=='other';
     }
   };
 }
@@ -111,7 +194,7 @@ const defaultTopic = invitation.textContent;
 const title = document.getElementById('formTitle');
 const choice = createSystemChoice();
 let fieldsTemplate,dialog,inlineForm,modalForm;
-let loading,opening=false,lockOwner=null,context='demo';
+let loading,focusIntent=0,lockOwner=null,context='demo';
 
 function reportField(field, message) {
   field.setAttribute('aria-invalid',String(!!message));
@@ -219,10 +302,11 @@ function bindForm(host) {
       previous=signature;
       requestId=endpoint?crypto.randomUUID():null;
     }
-    controller=new AbortController();
+    const request=new AbortController();
+    controller=request;
     pending(true);
     const result=await sendRequest(payload,requestId,controller);
-    if(disposed || (modal&&!dialog.open)) return;
+    if(disposed || controller!==request || (modal&&!dialog.open)) return;
     pending(false);
     controller=null;
 
@@ -254,6 +338,13 @@ function bindForm(host) {
   });
   return {
     startOver,
+    leave(){
+      controller?.abort();
+      controller=null;
+      if(lockOwner===form)pending(false);
+      clean();
+      startOver(false);
+    },
     dispose(){
       disposed=true;
       controller?.abort();
@@ -281,7 +372,9 @@ function installDialog(template) {
     modalForm?.dispose();
     modalForm=null;
     document.documentElement.classList.remove('reserve-scrollbar');
-    headerAction.focus({preventScroll:true});
+    // close is dispatched later. Respect a move to a visible field in the meantime.
+    const active=document.activeElement;
+    if(active===document.body||!active||dialog.contains(active))headerAction.focus({preventScroll:true});
   });
 }
 
@@ -290,7 +383,7 @@ async function fetchTemplates() {
   const timer=setTimeout(()=>controller.abort(),8000);
   try {
     const response=await fetch(document.body.dataset.root+'form.html',{
-      signal:controller.signal, mode:'same-origin',redirect:'error'
+      signal:controller.signal, mode:'same-origin',redirect:'error',cache:'no-cache'
     });
     if(!response.ok)throw Error('Missing form');
     const template=document.createElement('template');
@@ -304,6 +397,16 @@ async function fetchTemplates() {
     return true;
   } finally {clearTimeout(timer)}
 }
+// A slow template response must not override a more recent keyboard or pointer choice.
+function keepFocusIntent(){
+  const owner=document.activeElement;
+  const token=++focusIntent;
+  return ()=>token===focusIntent&&(!document.activeElement||document.activeElement===document.body||document.activeElement===owner);
+}
+document.addEventListener('pointerdown',()=>{focusIntent++},true);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Tab'||event.key==='Escape')focusIntent++;
+},true);
 function load() {
   if(dialog)return Promise.resolve(true);
   if(loading)return loading;
@@ -313,9 +416,10 @@ function load() {
     sheet.innerHTML='<p class="error" role="alert">Не удалось загрузить форму. Проверьте соединение и попробуйте ещё раз.</p><button class="form-retry" type="button">Загрузить форму</button>';
     const retry=sheet.querySelector('.form-retry');
     retry.addEventListener('click',async()=>{
+      const stillHere=keepFocusIntent();
       retry.disabled=true;
-      if(await load())document.getElementById('phone').focus();
-      else sheet.querySelector('.form-retry').focus();
+      const ready=await load();
+      if(stillHere())sheet.querySelector(ready?'#phone':'.form-retry')?.focus();
     });
     return false;
   }).finally(()=>{loading=null});
@@ -323,10 +427,10 @@ function load() {
 }
 
 async function openDialog() {
-  if(opening || dialog?.open || headerAction.disabled)return;
-  opening=true;
+  if(dialog?.open || headerAction.disabled)return;
+  const stillHere=keepFocusIntent();
   const ready=await load();
-  opening=false;
+  if(!stillHere())return;
   if(!ready) {
     sheet.querySelector('.form-retry').focus();
     return;
@@ -342,14 +446,37 @@ headerAction.addEventListener('click',openDialog);
 for (const link of document.querySelectorAll('a[href="#demo"]')) {
   link.addEventListener('click',async event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const stillHere=keepFocusIntent();
     inlineForm?.startOver(false);
     invitation.textContent=link.dataset.topic || defaultTopic;
-    context=link.closest('#systems,#pricing')?.id||'demo';
+    context=link.dataset.intent||link.closest('#systems,#pricing')?.id||'demo';
     const ready=await load();
     const target=ready?(page==='contacts'?document.getElementById('phone'):title):sheet.querySelector('.form-retry');
-    requestAnimationFrame(()=>target.focus({preventScroll:true}));
+    requestAnimationFrame(()=>{
+      if(stillHere()&&target?.isConnected)target.focus({preventScroll:true});
+    });
   });
 }
+// History may restore a whole page. Contact details and confirmations belong to one view only.
+window.addEventListener('pagehide',()=>{
+  focusIntent++;
+  if(dialog?.open){
+    modalForm?.dispose();
+    modalForm=null;
+    dialog.close();
+  }
+  inlineForm?.leave();
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+    requestAnimationFrame(()=>{
+      for(const field of sheet.querySelectorAll('input:not([name=system])')){
+        if(field.type==='checkbox')field.checked=false;
+        else field.value='';
+      }
+    });
+  }
+});
 load();
 if(new URLSearchParams(location.search).get('demo')==='1')openDialog();
 

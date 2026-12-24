@@ -1,5 +1,5 @@
 <template id="demo-fields">
-  <form method="post" novalidate>
+  <form method="post" novalidate autocomplete="off">
     <div>
       <label for="phone">Телефон для связи в мессенджере</label>
       <input type="tel" id="phone" name="phone" placeholder="+7 000 000‑00‑00" inputmode="tel"
@@ -9,6 +9,7 @@
     <div>
       <label for="system">Название МИС <span>· необязательно</span></label>
       <input id="system" name="system" type="text" maxlength="80" autocomplete="off" aria-describedby="systemError">
+      <p class="system-context" role="status" hidden>На демо обсудим, как подключить вашу МИС.</p>
       <p id="systemError" class="error"></p>
     </div>
     <div class="checks">
