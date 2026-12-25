@@ -428,15 +428,7 @@ function followFilm(figure,film,id,onFailure){
   film.preload='none';
   const diagram=figure.id==='journey';
   const portrait=figure.classList.contains('guide-art');
-  const control=figure.querySelector('.hero-playback');
-  let inView=false,disposed=false,blocked=false,pausedByUser=false,lead,primedAt=0;
-  function toggle(){
-    pausedByUser=!pausedByUser;
-    control.toggleAttribute('data-paused',pausedByUser);
-    control.setAttribute('aria-label',pausedByUser?'Продолжить анимацию':'Приостановить анимацию');
-    sync();
-  }
-  control?.addEventListener('click',toggle);
+  let inView=false,disposed=false,blocked=false,lead,primedAt=0;
   function stop(unload=false){
     clearTimeout(lead);
     film.autoplay=false;
@@ -449,15 +441,13 @@ function followFilm(figure,film,id,onFailure){
   function fallback(){
     if(disposed||!film.hasAttribute('src'))return;
     blocked=true;
-    if(control)control.hidden=true;
     stop(true);
     onFailure?.();
   }
   function sync(){
     clearTimeout(lead);
     if(disposed||blocked)return;
-    if(control)control.hidden=showMotion.matches||!inView;
-    if(showMotion.matches||pausedByUser||!inView||document.hidden||figure.hasAttribute('data-in-chat')||document.querySelector('dialog[open]')){
+    if(showMotion.matches||!inView||document.hidden||figure.hasAttribute('data-in-chat')||document.querySelector('dialog[open]')){
       stop(showMotion.matches);
       return;
     }
@@ -495,7 +485,7 @@ function followFilm(figure,film,id,onFailure){
     inView=entry.isIntersecting&&entry.intersectionRatio>=threshold;
     sync();
   },{threshold:[0,.38,.85]}):null;
-  if(observer)observer.observe(control?film:figure);
+  if(observer)observer.observe(figure.hasAttribute('data-muse')?film:figure);
   else {inView=true;sync()}
   const visibility=new MutationObserver(sync);
   visibility.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
@@ -506,7 +496,6 @@ function followFilm(figure,film,id,onFailure){
     disposed=true;
     observer?.disconnect();
     visibility.disconnect();
-    control?.removeEventListener('click',toggle);
     showMotion.removeEventListener('change',sync);
     document.removeEventListener('visibilitychange',sync);
     film.removeEventListener('seeked',repeat);
@@ -581,14 +570,26 @@ function mountFeatures(){
     if(active!==-1)pageMotion.feature(panel,{changing:true,instant:!animate});
     active=index;
   }
+  function focusTab(tab){
+    tab.focus({preventScroll:true});
+    const box=tab.getBoundingClientRect(),style=getComputedStyle(tab);
+    const ring=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset);
+    const header=select('.mast');
+    const edge=header.classList.contains('is-retracted')?Math.max(0,header.getBoundingClientRect().bottom):header.offsetHeight;
+    // Scrolling up reveals the whole masthead. Leave room for it and the
+    // outline, and never move the page when the focused row is already visible.
+    const top=box.top-ring,bottom=box.bottom+ring;
+    const delta=top<edge?Math.floor(top-header.offsetHeight):Math.ceil(bottom-innerHeight);
+    if(top<edge||delta>0)scrollBy({top:delta,behavior:'instant'});
+  }
   tabs.forEach((tab,index)=>{
     tab.onclick=event=>show(index,event.detail>0);
     tab.onkeydown=event=>{
       const next={ArrowLeft:(index-1+tabs.length)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
       if(next===undefined||event.altKey||event.metaKey||event.ctrlKey)return;
       event.preventDefault();
-      tabs[next].focus({preventScroll:true});
       show(next);
+      focusTab(tabs[next]);
     };
   });
   const requested=new URLSearchParams(location.search).get('task');
@@ -1020,6 +1021,22 @@ function connectChatOrb(figure,section){
   schedule();
 }
 
+function mountBlog(posts){
+  const filters=posts.closest('.digest').querySelectorAll('[data-filter]');
+  const cards=posts.querySelectorAll('[data-post][data-topic]');
+  const status=document.getElementById('post-count');
+  for(const button of filters)button.addEventListener('click',()=>{
+    for(const filter of filters)filter.setAttribute('aria-pressed',String(filter===button));
+    const topic=button.dataset.filter;
+    let count=0;
+    for(const card of cards){
+      card.hidden=topic!=='all'&&card.dataset.topic!==topic;
+      if(!card.hidden)count++;
+    }
+    status.textContent=button.textContent+'. Статей в подборке — '+count+'.';
+  });
+}
+
 const params=new URLSearchParams(location.search);
 if(pageId==='home'){
   mountFilm(select('#showcase'));
@@ -1034,7 +1051,8 @@ if(pageId==='home'){
 } else if(select('[data-muse]')){
   mountFilm(select('[data-muse]'));
 }
-if(pageId!=='contacts'){
+if(pageId==='blog')mountBlog(select('#posts'));
+if(pageId!=='contacts'&&select('#demo .wrap')){
   mountDemoGuide(select('#demo .wrap'),pageId==='home'
     ? '<span class="guide-orb"></span>'
     : '<img src="'+assetRoot+'art/mark.svg" width="108" height="108" alt="">');

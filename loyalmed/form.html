@@ -16,24 +16,20 @@
       <div class="check">
         <input type="checkbox" id="policy" name="policy" required aria-label="Подтверждаю ознакомление с политикой обработки персональных данных" aria-describedby="policyError">
         <div>
-          <label for="policy">Подтверждаю ознакомление с </label><a href="https://loyalmed.ru/politika-v-otnoshenii-obrabotki-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">политикой обработки персональных <span class="document-tail">данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></a>
+          <label for="policy">Подтверждаю ознакомление с </label><a href="policy.html" target="_blank" rel="noopener noreferrer" title="Откроется в новой вкладке">политикой обработки персональных данных</a>
           <p id="policyError" class="error"></p>
         </div>
       </div>
       <div class="check">
         <input type="checkbox" id="consent" name="consent" required aria-label="Даю согласие на обработку персональных данных" aria-describedby="consentError">
         <div>
-          <label for="consent">Даю </label><a href="https://loyalmed.ru/soglasiye-na-obrabotku-personalnykh-dannykh" target="_blank" rel="noopener noreferrer">согласие на обработку персональных <span class="document-tail">данных <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></a>
+          <label for="consent">Даю </label><a href="consent.html" target="_blank" rel="noopener noreferrer" title="Откроется в новой вкладке">согласие на обработку персональных данных</a>
           <p id="consentError" class="error"></p>
         </div>
       </div>
     </div>
     <p id="failure" tabindex="-1" role="alert" class="error failure"></p>
-    <button class="primary" type="submit"><span>Заказать демо</span><small hidden>Без отправки</small></button>
+    <button class="primary" type="submit"><span>Заказать демо</span><span hidden aria-hidden="true"><small></small></span></button>
   </form>
   <div hidden class="success" id="success" role="status" tabindex="-1">
     <h3><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24"

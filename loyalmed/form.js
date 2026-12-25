@@ -1,5 +1,7 @@
 (()=>{
 'use strict';
+const legalLinks={"policy":"policy.html","consent":"consent.html"};
+const demoTopic="Покажем, как пациент подтверждает запись, оставляет отзыв и проверяет бонусы в чат‑боте.";
 const systemNames=["Dental4Windows","IDENT","Инфоклиника","Инфодент","Реновацио","iStom","Adenta","Клиентикс","Медиалог","MEDODS","DentalPRO","МедАнгел","ClinicIQ","Dentist+","Медохват","StomX"];
 const copy={
   "cta": "Заказать демо",
@@ -190,7 +192,10 @@ const headerAction = document.querySelector('.bar .primary');
 const page = document.body.dataset.page;
 const sheet = document.querySelector('[data-form=inline]');
 const invitation = document.querySelector('#demo .lead');
-const defaultTopic = invitation.textContent;
+const defaultTopic = invitation?.textContent || demoTopic;
+// Reading pages only need the dialog. On failure expose a retry above the text.
+const feedback = sheet || document.createElement('div');
+if(!sheet)feedback.className='load-error';
 const title = document.getElementById('formTitle');
 const choice = createSystemChoice();
 let fieldsTemplate,dialog,inlineForm,modalForm;
@@ -225,6 +230,14 @@ function fields(prefix) {
       node.setAttribute(attr,prefix+node.getAttribute(attr));
     }
   }
+  // Resolve both local documents from the current page, including nested
+  // examples and an older template still in the browser cache.
+  for(const [name,file] of Object.entries(legalLinks)){
+    const link=content.querySelector('[name="'+name+'"]').closest('.check').querySelector('a');
+    link.setAttribute('href',document.body.dataset.root+file);
+    link.setAttribute('title','Откроется в новой вкладке');
+    if(link.querySelector('svg'))link.textContent=link.textContent.trim();
+  }
   return content;
 }
 
@@ -242,7 +255,8 @@ function bindForm(host) {
   const again=host.querySelector('.again');
   let controller,previous,requestId,disposed=false;
   choice.connect(system);
-  submit.querySelector('small').hidden=!!endpoint;
+  // Ignore any obsolete siblings in a previously cached template.
+  submit.replaceChildren(caption);
 
   function pending(busy) {
     if (busy) lockOwner=form;
@@ -392,7 +406,8 @@ async function fetchTemplates() {
     const fields=template.content.querySelector('template#demo-fields');
     if(!modal?.content.querySelector('dialog') || fields?.content.querySelectorAll('input').length!==4)throw Error('Invalid form');
     fieldsTemplate=fields;
-    inlineForm=bindForm(sheet);
+    if(sheet)inlineForm=bindForm(sheet);
+    else feedback.remove();
     installDialog(modal);
     return true;
   } finally {clearTimeout(timer)}
@@ -410,12 +425,14 @@ document.addEventListener('keydown',event=>{
 function load() {
   if(dialog)return Promise.resolve(true);
   if(loading)return loading;
-  sheet.setAttribute('aria-busy','true');
+  feedback.setAttribute('aria-busy','true');
   loading=fetchTemplates().catch(()=>{
-    sheet.removeAttribute('aria-busy');
-    sheet.innerHTML='<p class="error" role="alert">Не удалось загрузить форму. Проверьте соединение и попробуйте ещё раз.</p><button class="form-retry" type="button">Загрузить форму</button>';
-    const retry=sheet.querySelector('.form-retry');
+    feedback.removeAttribute('aria-busy');
+    if(!sheet)document.querySelector('.legal-copy').prepend(feedback);
+    feedback.innerHTML='<p class="error" role="alert">Не удалось загрузить форму. Проверьте соединение и попробуйте ещё раз.</p><button class="form-retry" type="button">Загрузить форму</button>';
+    const retry=feedback.querySelector('.form-retry');
     retry.addEventListener('click',async()=>{
+      if(!sheet)return openDialog();
       const stillHere=keepFocusIntent();
       retry.disabled=true;
       const ready=await load();
@@ -432,7 +449,7 @@ async function openDialog() {
   const ready=await load();
   if(!stillHere())return;
   if(!ready) {
-    sheet.querySelector('.form-retry').focus();
+    feedback.querySelector('.form-retry').focus();
     return;
   }
   modalForm?.dispose();
@@ -475,7 +492,7 @@ window.addEventListener('pagehide',()=>{
   inlineForm?.leave();
 });
 window.addEventListener('pageshow',event=>{
-  if(event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+  if(sheet&&(event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')){
     requestAnimationFrame(()=>{
       for(const field of sheet.querySelectorAll('input:not([name=system])')){
         if(field.type==='checkbox')field.checked=false;
@@ -484,7 +501,7 @@ window.addEventListener('pageshow',event=>{
     });
   }
 });
-load();
+if(sheet)load();
 if(new URLSearchParams(location.search).get('demo')==='1')openDialog();
 
 })();

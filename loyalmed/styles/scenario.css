@@ -508,9 +508,6 @@ form label span {color:var(--ink);font-weight:500}
 }
 input[aria-invalid=true]:focus-visible {outline:2px solid var(--error);outline-offset:2px}
 #demo .sheet,.modal-form .sheet,form>div {min-width:0}
-form button[type=submit] {gap:8px;flex-wrap:wrap}
-form button[type=submit] small {font-size:13px;font-weight:470;line-height:1.25}
-form button[type=submit] small::before {content:"·";margin-right:8px}
 form[aria-busy=true] input {cursor:wait}
 form :is(input,button) {scroll-margin-block:14px}
 .form-retry {color:var(--accent);font-weight:600;min-height:44px}
@@ -518,12 +515,10 @@ form :is(input,button) {scroll-margin-block:14px}
 #demo .sheet[aria-busy=true] {min-height:340px}
 @media (max-width:480px) {
   #demo .sheet[aria-busy=true] {min-height:395px}
-  form .primary[type=submit] {padding-inline:10px;font-size:15px;gap:6px}
-  form button[type=submit] small::before {margin-right:6px}
+  form .primary[type=submit] {padding-inline:10px;font-size:15px}
 }
 @media (max-width:360px) {
   form .primary[type=submit] {font-size:14px}
-  form button[type=submit] small {font-size:12px}
 }
 @media (max-height:430px) {
   dialog {max-height:calc(100dvh - 10px);scroll-padding-top:68px}
@@ -533,31 +528,11 @@ form :is(input,button) {scroll-margin-block:14px}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important}
 }
-.check .document-tail {white-space:nowrap}
 
 /* Keep the white stage, props and soft shadow inside the original frame. */
 :where([data-muse]) {margin:0;min-width:0}
 .hero-player {position:relative;aspect-ratio:4/3;background:#fff}
 .hero-player video {display:block;position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;pointer-events:none;background:#fff}
-.hero-playback {
-  position:absolute;top:0;left:0;z-index:2;
-  display:grid;place-items:center;width:44px;height:44px;
-  color:var(--accent);border-radius:50%;cursor:pointer;
-}
-/* Put the visible icon in a white corner throughout each six-second loop. */
-[data-muse=bonuses] .hero-playback {right:0;left:auto}
-[data-muse=campaigns] .hero-playback {bottom:0;top:auto}
-.hero-playback::before,.hero-playback::after {content:"";grid-area:1/1}
-.hero-playback::before {box-sizing:border-box;width:24px;height:24px;border:1px solid #b7cce6;border-radius:50%;background:#fff}
-.hero-playback::after {width:8px;height:10px;border-inline:3px solid currentColor}
-.hero-playback[data-paused]::after {
-  width:0;height:0;margin-left:2px;
-  border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor;
-}
-.hero-playback:hover::before,.hero-playback:focus-visible::before {border-color:currentColor}
-@media (hover:hover) and (pointer:fine) {
-  .hero-player:not(:hover) .hero-playback:not(:focus,[data-paused]) {opacity:0}
-}
 
 /* Full-column illustration */
 #top #start.muse-hero {padding-block:clamp(35px,3.8vw,66px);overflow:visible}
