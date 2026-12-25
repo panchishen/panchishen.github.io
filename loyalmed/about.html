@@ -11,9 +11,9 @@
   <link rel="icon" href="art/mark.svg">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/common.css?v=792efdc26bbf">
-  <link rel="stylesheet" href="styles/info.css?v=579254643d7c">
-  <script defer src="site.js?v=319e636bca82"></script>
-  <script defer src="form.js?v=6f23d6add6dd"></script>
+  <link rel="stylesheet" href="styles/info.css?v=5ceb84b412ec">
+  <script defer src="site.js?v=0ff78b6074ee"></script>
+  <script defer src="form.js?v=115f4f5adc4e"></script>
 </head>
 <body id="top" data-page="about" data-root="">
   <a class="skip" href="#main">К содержанию</a>
@@ -48,8 +48,12 @@
             <a href="reminders.html">Напоминания</a>
           </div>
         </div>
-        <figure class="movie" id="showcase">
-          <video poster="film/hero.webp" width="1280" height="960" muted playsinline preload="none" aria-label="Пациент отвечает на напоминание о визите в 10:30"></video>
+        <figure id="showcase" data-muse="about" data-shot="about">
+          <div class="hero-player">
+            <video id="hero-film" width="1280" height="960" poster="film/hero/about.webp" data-start="film/hero/about-start.webp"
+              data-film="film/hero/about.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="hero-playback" aria-label="Приостановить анимацию" aria-controls="hero-film" hidden></button>
+          </div>
         </figure>
       </div>
     </section>

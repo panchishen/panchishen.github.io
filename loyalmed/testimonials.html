@@ -11,9 +11,9 @@
   <link rel="icon" href="art/mark.svg">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/common.css?v=792efdc26bbf">
-  <link rel="stylesheet" href="styles/info.css?v=579254643d7c">
-  <script defer src="site.js?v=319e636bca82"></script>
-  <script defer src="form.js?v=6f23d6add6dd"></script>
+  <link rel="stylesheet" href="styles/info.css?v=5ceb84b412ec">
+  <script defer src="site.js?v=0ff78b6074ee"></script>
+  <script defer src="form.js?v=115f4f5adc4e"></script>
 </head>
 <body id="top" data-page="testimonials" data-root="">
   <a class="skip" href="#main">К содержанию</a>
@@ -38,14 +38,25 @@
     </div>
   </header>
   <main id="main">
-    <section class="wrap testimonial-intro" id="start">
-    <div id="intro">
-      <h1>Отзывы <em>клиник</em></h1>
+    <section class="hero muse-hero" id="start">
+      <div class="wrap">
+        <div id="intro">
+          <h1>Отзывы <em>клиник</em></h1>
       <p class="lead">Владельцы, врачи и руководители клиник рассказывают о LoyalMed. Все 12 видео открываются на Vimeo в новой вкладке.</p>
-    </div>
+        </div>
+        <figure data-muse="testimonials" data-shot="testimonials">
+          <div class="hero-player">
+            <video id="hero-film" width="1280" height="960" poster="film/hero/testimonials.webp" data-start="film/hero/testimonials-start.webp"
+              data-film="film/hero/testimonials.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="hero-playback" aria-label="Приостановить анимацию" aria-controls="hero-film" hidden></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+  <section class="wrap testimonial-intro" aria-label="Видеоотзывы клиник">
     <div class="clips featured"><a class="clip" href="https://vimeo.com/1016100486" target="_blank" rel="noopener noreferrer"
     aria-label="Смотреть видео на Vimeo. Александр Жаров. Владелец клиник TopSmile, Москва. 0:28">
-    <span class="poster" data-photo="zharov"><img src="art/voices/zharov.webp" alt=""></span>
+    <span class="poster" data-photo="zharov"><img src="art/voices/zharov.webp?v=2e620897b327" alt=""></span>
     <div class="speaker">
       <h2>Александр Жаров</h2>
       <p>Владелец клиник TopSmile</p><span class="city">Москва</span>
@@ -55,7 +66,7 @@
     stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">· 0:28</span></span>
   </a><a class="clip" href="https://vimeo.com/1016100773" target="_blank" rel="noopener noreferrer"
     aria-label="Смотреть видео на Vimeo. Юлия Рыбницкая. Основатель и главный врач клиники «Ю-ДЕНТ», Челябинск. 0:21">
-    <span class="poster" data-photo="rybnitskaya"><img src="art/voices/rybnitskaya.webp" alt=""></span>
+    <span class="poster" data-photo="rybnitskaya"><img src="art/voices/rybnitskaya.webp?v=97926452a33d" alt=""></span>
     <div class="speaker">
       <h2>Юлия Рыбницкая</h2>
       <p>Основатель и главный врач клиники «Ю-ДЕНТ»</p><span class="city">Челябинск</span>
@@ -65,7 +76,7 @@
     stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Смотреть видео</span><span class="duration">· 0:21</span></span>
   </a><a class="clip" href="https://vimeo.com/1016100742" target="_blank" rel="noopener noreferrer"
     aria-label="Смотреть видео на Vimeo. Михаил Волков. Владелец клиники «Мегаполис Дент», Санкт-Петербург. 0:21">
-    <span class="poster" data-photo="volkov"><img src="art/voices/volkov.webp" alt=""></span>
+    <span class="poster" data-photo="volkov"><img src="art/voices/volkov.webp?v=3664e3887551" alt=""></span>
     <div class="speaker">
       <h2>Михаил Волков</h2>
       <p>Владелец клиники «Мегаполис Дент»</p><span class="city">Санкт-Петербург</span>

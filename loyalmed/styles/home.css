@@ -1016,7 +1016,6 @@ main>section {padding-block:var(--pad)}
 .cost-link:hover {text-decoration:underline;text-underline-offset:.2em}
 
 /* 14 · Pricing */
-#start.cost-intro .wrap {grid-template-columns:45% 47.5%;gap:7.5%}
 .cost-breakdown>div {display:grid;grid-template-columns:68px 1fr;gap:24px;align-items:start}
 .cost-breakdown>div+div {margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
 .cost-breakdown svg {width:100%;height:auto}
@@ -1029,10 +1028,6 @@ main>section {padding-block:var(--pad)}
 
 /* 15 · Video testimonials. The first row uses the homepage framing. */
 .testimonial-intro,#library {--gutter:clamp(18px,2.2vw,32px)}
-#start.testimonial-intro {padding-bottom:var(--pad)}
-#start.testimonial-intro #intro {display:flex;align-items:center;justify-content:space-between;gap:24px}
-#start.testimonial-intro #intro .lead {margin:0;max-width:47.5%;text-wrap:pretty}
-#start.testimonial-intro #intro h1 em {display:inline-block}
 .testimonial-intro .speaker h2 {font-size:clamp(20px,1.65vw,25px);line-height:1.2}
 .testimonial-intro .clip:hover h2 {color:var(--accent)}
 .testimonial-intro .duration::before,#library .duration::before {content:none}
@@ -1057,11 +1052,7 @@ main>section {padding-block:var(--pad)}
   .cost-items dl {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:end}
   .cost-items dl>div+div {margin:0;border:0;padding:0}
   .cost-invite .lead {max-width:56ch}
-  #start.cost-intro .wrap {display:grid;grid-template-columns:1fr;gap:var(--gap)}
-  #start.cost-intro {padding-bottom:24px}
   .cost-notes {grid-template-columns:1fr;gap:var(--stack-gap)}
-  #start.testimonial-intro #intro {display:block;text-align:left}
-  #start.testimonial-intro #intro .lead {margin-top:24px;max-width:54ch}
 }
 @media(max-width:849px){
   .testimonial-intro .speaker h2 {font-size:clamp(18px,4vw,23px)}
@@ -1244,6 +1235,7 @@ form :is(input,button) {scroll-margin-block:14px}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important}
 }
+.check .document-tail {white-space:nowrap}
 .pin-kaliningrad {--left:7.133333333333334%;--top:22.756508422664623%}
 .pin-petersburg {--left:16.591666666666665%;--top:28.300153139356816%}
 .pin-moscow {--left:14.858333333333333%;--top:41.914241960183766%}

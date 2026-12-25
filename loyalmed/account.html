@@ -11,9 +11,9 @@
   <link rel="icon" href="art/mark.svg">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/common.css?v=792efdc26bbf">
-  <link rel="stylesheet" href="styles/scenario.css?v=fe5a7b9b6c35">
-  <script defer src="site.js?v=319e636bca82"></script>
-  <script defer src="form.js?v=6f23d6add6dd"></script>
+  <link rel="stylesheet" href="styles/scenario.css?v=5b1057e93ea5">
+  <script defer src="site.js?v=0ff78b6074ee"></script>
+  <script defer src="form.js?v=115f4f5adc4e"></script>
 </head>
 <body id="top" data-page="account" data-root="">
   <a class="skip" href="#main">К содержанию</a>
@@ -51,10 +51,14 @@
     stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
           </div>
         </div>
-        <figure id="scene" data-shot="account" aria-label="Пациент нажимает «Мои записи» и видит, что ближайший приём состоится завтра в 10:30."><div class="stage movie">
-        <video width="1280" height="960" aria-hidden="true" muted playsinline preload="none"></video>
-      </div>
-      <figcaption>Пациент выбрал «Мои записи»</figcaption></figure>
+        <figure id="scene" data-muse="account" data-shot="account">
+          <div class="hero-player stage">
+            <video id="hero-film" width="1280" height="960" poster="film/hero/account.webp" data-start="film/hero/account-start.webp"
+              data-film="film/hero/account.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="hero-playback" aria-label="Приостановить анимацию" aria-controls="hero-film" hidden></button>
+          </div>
+          <figcaption>В чате видно время приёма</figcaption>
+        </figure>
       </div>
     </section>
     <section id="messages"><div class="wrap">

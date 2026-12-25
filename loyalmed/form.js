@@ -453,7 +453,14 @@ for (const link of document.querySelectorAll('a[href="#demo"]')) {
     const ready=await load();
     const target=ready?(page==='contacts'?document.getElementById('phone'):title):sheet.querySelector('.form-retry');
     requestAnimationFrame(()=>{
-      if(stillHere()&&target?.isConnected)target.focus({preventScroll:true});
+      if(!stillHere()||!target?.isConnected)return;
+      target.focus({preventScroll:true});
+      // In landscape the section heading can leave the phone below the viewport.
+      if(page==='contacts'){
+        const {top,bottom}=target.getBoundingClientRect();
+        if(top<document.querySelector('.mast').offsetHeight||bottom>innerHeight)
+          target.scrollIntoView({block:'center',behavior:'instant'});
+      }
     });
   });
 }

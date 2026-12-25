@@ -11,9 +11,9 @@
   <link rel="icon" href="art/mark.svg">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/common.css?v=792efdc26bbf">
-  <link rel="stylesheet" href="styles/integrations.css?v=b53fc301dfd9">
-  <script defer src="site.js?v=319e636bca82"></script>
-  <script defer src="form.js?v=6f23d6add6dd"></script>
+  <link rel="stylesheet" href="styles/integrations.css?v=da8b9723fb05">
+  <script defer src="site.js?v=0ff78b6074ee"></script>
+  <script defer src="form.js?v=115f4f5adc4e"></script>
 </head>
 <body id="top" data-page="integrations" data-root="">
   <a class="skip" href="#main">К содержанию</a>
@@ -38,7 +38,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" id="start">
+    <section class="hero muse-hero" id="start">
       <div class="wrap">
         <div id="intro">
           <h1>Как подключить LoyalMed <em>к МИС клиники</em></h1>
@@ -48,22 +48,19 @@
             <a href="#systems">Выбрать МИС</a>
           </div>
         </div>
-        <div class="connection">
-          <div class="scheme" role="img" aria-label="LoyalMed связывает медицинскую информационную систему клиники и чат-бот пациента">
-    <div><i><svg class="motif-icon" data-motif="clinic" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="37" width="86" height="47" rx="5" fill="#CDEAFF"/><rect x="24" y="10" width="48" height="74" rx="6" fill="#145DCD"/><path d="M24 70H72V84H24Z" fill="#145DCD"/><path d="M39 84V63H57V84Z" fill="#FFF"/><path d="M48 23V45 M37 34H59" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50H15 M14 62H15 M81 50H82 M81 62H82" fill="none" stroke="#53B6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>МИС</div>
-    <span><svg class="lucide lucide-arrow-right-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg></span>
-    <img src="art/mark.svg" alt="LoyalMed">
-    <span><svg class="lucide lucide-arrow-right-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg></span>
-    <div><i><svg class="motif-icon" data-motif="chat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M33 12H79Q90 12 90 23V48Q90 59 79 59H78V71L59 59H33Q22 59 22 48V23Q22 12 33 12Z" fill="#CDEAFF"/><path d="M16 31H62Q73 31 73 42V64Q73 75 62 75H37L18 87V75H16Q6 75 6 65V42Q6 31 16 31Z" fill="#145DCD"/><circle cx="26.5" cy="53" r="3.8" fill="#FFF"/><circle cx="39.5" cy="53" r="3.8" fill="#FFF"/><circle cx="52.5" cy="53" r="3.8" fill="#FFF"/></svg></i>Чат‑бот</div></div>
-          <p>Пациент подтверждает визит в чате. Если МИС поддерживает смену статуса, администратор видит ответ в расписании.</p>
-          <a class="detail-link" href="reminders.html">Как подтвердить запись</a>
-        </div>
+        <figure data-muse="integrations" data-shot="integrations">
+          <div class="hero-player">
+            <video id="hero-film" width="1280" height="960" poster="film/hero/integrations.webp" data-start="film/hero/integrations-start.webp"
+              data-film="film/hero/integrations.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="hero-playback" aria-label="Приостановить анимацию" aria-controls="hero-film" hidden></button>
+          </div>
+        </figure>
       </div>
     </section>
+    <div class="wrap connection">
+      <p>Пациент подтверждает визит в чате. Если МИС поддерживает смену статуса, администратор видит ответ в расписании.</p>
+      <a class="detail-link" href="reminders.html">Как подтвердить запись</a>
+    </div>
     <section class="band" id="launch" aria-labelledby="systems-title"><div class="wrap" id="systems">
     <h2 id="systems-title">Выберите МИС клиники</h2>
     <ul class="system-logos" aria-labelledby="systems-title">

@@ -11,9 +11,9 @@
   <link rel="icon" href="art/mark.svg">
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/common.css?v=792efdc26bbf">
-  <link rel="stylesheet" href="styles/info.css?v=579254643d7c">
-  <script defer src="site.js?v=319e636bca82"></script>
-  <script defer src="form.js?v=6f23d6add6dd"></script>
+  <link rel="stylesheet" href="styles/info.css?v=5ceb84b412ec">
+  <script defer src="site.js?v=0ff78b6074ee"></script>
+  <script defer src="form.js?v=115f4f5adc4e"></script>
 </head>
 <body id="top" data-page="contacts" data-root="">
   <a class="skip" href="#main">К содержанию</a>
@@ -38,24 +38,32 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" id="start">
+    <section class="hero muse-hero" id="start">
       <div class="wrap">
         <div id="intro">
           <h1>Связаться <em>с LoyalMed</em></h1>
           <p class="lead">Есть вопрос о сервисе или подключении? Напишите нам.</p>
           <a class="mail" href="mailto:info@loyalmed.ru">info@loyalmed.ru</a>
-          <p class="after-request">Оставьте номер телефона. Специалист LoyalMed напишет вам в мессенджере, пришлёт презентацию в PDF и предложит показать сервис по видеосвязи.</p>
           <div class="actions">
             <a class="primary" href="#demo">Заполнить заявку</a>
             <a href="about.html">О компании</a>
           </div>
         </div>
-        <section id="demo" class="band" aria-labelledby="formTitle">
+        <figure data-muse="contacts" data-shot="contacts">
+          <div class="hero-player">
+            <video id="hero-film" width="1280" height="960" poster="film/hero/contacts.webp" data-start="film/hero/contacts-start.webp"
+              data-film="film/hero/contacts.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="hero-playback" aria-label="Приостановить анимацию" aria-controls="hero-film" hidden></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section id="demo" class="band" aria-labelledby="formTitle">
     <div class="wrap">
       <div class="invitation">
         <h2 tabindex="-1" id="formTitle">Заявка на демо</h2>
         <p class="lead">Обсудим задачи вашей клиники и покажем, как работает сервис.</p>
-        
+        <p class="after-request">Оставьте номер телефона. Специалист LoyalMed напишет вам в мессенджере, пришлёт презентацию в PDF и предложит показать сервис по видеосвязи.</p>
       </div>
       <div class="sheet" data-form="inline" aria-busy="true">
         <p role="status">Загружаем форму…</p>
@@ -63,8 +71,6 @@
       </div>
     </div>
   </section>
-      </div>
-    </section>
     <section class="wrap" id="details" aria-labelledby="details-title">    <div class="detail-title"><svg class="motif-icon" data-motif="documents" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M22 8H56L78 30V80Q78 88 70 88H22Q14 88 14 80V16Q14 8 22 8Z" fill="#CDEAFF"/><path d="M56 8V24Q56 30 62 30H78Z" fill="#53B6EF"/><path d="M28 42H58 M28 56H44 M28 70H40" fill="none" stroke="#145DCD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="70" r="19" fill="#FFF"/><circle cx="70" cy="70" r="15" fill="#145DCD"/><path d="M63 70l5 5 9-10" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg> <h2 id="details-title">Реквизиты</h2></div>
     <div>
       <h3>ООО «Лоялмед»</h3>

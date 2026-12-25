@@ -428,7 +428,15 @@ function followFilm(figure,film,id,onFailure){
   film.preload='none';
   const diagram=figure.id==='journey';
   const portrait=figure.classList.contains('guide-art');
-  let inView=false,disposed=false,blocked=false,lead,primedAt=0;
+  const control=figure.querySelector('.hero-playback');
+  let inView=false,disposed=false,blocked=false,pausedByUser=false,lead,primedAt=0;
+  function toggle(){
+    pausedByUser=!pausedByUser;
+    control.toggleAttribute('data-paused',pausedByUser);
+    control.setAttribute('aria-label',pausedByUser?'Продолжить анимацию':'Приостановить анимацию');
+    sync();
+  }
+  control?.addEventListener('click',toggle);
   function stop(unload=false){
     clearTimeout(lead);
     film.autoplay=false;
@@ -441,13 +449,15 @@ function followFilm(figure,film,id,onFailure){
   function fallback(){
     if(disposed||!film.hasAttribute('src'))return;
     blocked=true;
+    if(control)control.hidden=true;
     stop(true);
     onFailure?.();
   }
   function sync(){
     clearTimeout(lead);
     if(disposed||blocked)return;
-    if(showMotion.matches||!inView||document.hidden||figure.hasAttribute('data-in-chat')||document.querySelector('dialog[open]')){
+    if(control)control.hidden=showMotion.matches||!inView;
+    if(showMotion.matches||pausedByUser||!inView||document.hidden||figure.hasAttribute('data-in-chat')||document.querySelector('dialog[open]')){
       stop(showMotion.matches);
       return;
     }
@@ -460,7 +470,7 @@ function followFilm(figure,film,id,onFailure){
     const delay=diagram||portrait?primedAt-performance.now():figure.closest('.hero')?pageMotion.demoDelay():0;
     if(fresh){
       film.preload='auto';
-      film.src=assetRoot+'film/'+id+'.mp4';
+      film.src=film.dataset.film||assetRoot+'film/'+id+'.mp4';
       if(delay>0)film.currentTime=.001;
     }
     if(delay>0){
@@ -470,6 +480,12 @@ function followFilm(figure,film,id,onFailure){
     film.autoplay=true;
     film.play().catch(err=>{if(err.name!=='AbortError')fallback()});
   }
+  // A native loop can land beyond its first frame on a busy decoder.
+  // stop() clears autoplay for every intentional pause, including a hidden tab.
+  function repeat(){
+    if(film.autoplay&&film.loop&&film.paused)sync();
+  }
+  film.addEventListener('seeked',repeat);
   film.onerror=fallback;
   const observer='IntersectionObserver' in window?new IntersectionObserver(([entry])=>{
     // Let visitors see the first caption before the 25-second diagram starts.
@@ -479,7 +495,7 @@ function followFilm(figure,film,id,onFailure){
     inView=entry.isIntersecting&&entry.intersectionRatio>=threshold;
     sync();
   },{threshold:[0,.38,.85]}):null;
-  if(observer)observer.observe(figure);
+  if(observer)observer.observe(control?film:figure);
   else {inView=true;sync()}
   const visibility=new MutationObserver(sync);
   visibility.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
@@ -490,8 +506,10 @@ function followFilm(figure,film,id,onFailure){
     disposed=true;
     observer?.disconnect();
     visibility.disconnect();
+    control?.removeEventListener('click',toggle);
     showMotion.removeEventListener('change',sync);
     document.removeEventListener('visibilitychange',sync);
+    film.removeEventListener('seeked',repeat);
     film.onerror=null;
     stop(true);
   };
@@ -504,12 +522,14 @@ function mountFilm(figure, resume=0) {
     film.currentTime=resume%film.duration;
   },{once:true});
   const base=assetRoot+'film/'+id;
-  const choosePoster=()=>{film.poster=base+(showMotion.matches?'.webp':'-start.webp')};
+  const still=figure.hasAttribute('data-muse')?film.getAttribute('poster'):base+'.webp';
+  const start=film.dataset.start||base+'-start.webp';
+  const choosePoster=()=>{film.poster=showMotion.matches?still:start};
   choosePoster();
   showMotion.addEventListener('change',choosePoster);
   const release=followFilm(figure,film,id,()=>{
     showMotion.removeEventListener('change',choosePoster);
-    film.poster=base+'.webp';
+    film.poster=still;
   });
   return ()=>{
     showMotion.removeEventListener('change',choosePoster);
@@ -1011,8 +1031,8 @@ if(pageId==='home'){
 } else if(pageId==='reminders'){
   const scene=select('#scene');
   animateVisit(scene,connectCards(scene));
-} else if(select('#scene[data-shot]')){
-  mountFilm(select('#scene'));
+} else if(select('[data-muse]')){
+  mountFilm(select('[data-muse]'));
 }
 if(pageId!=='contacts'){
   mountDemoGuide(select('#demo .wrap'),pageId==='home'

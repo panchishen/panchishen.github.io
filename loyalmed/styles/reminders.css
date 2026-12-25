@@ -521,3 +521,4 @@ form :is(input,button) {scroll-margin-block:14px}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important}
 }
+.check .document-tail {white-space:nowrap}
